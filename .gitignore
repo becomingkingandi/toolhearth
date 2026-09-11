@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+*.pyc
+.vercel
+graphify-out/
+*.pre-knolyz-promo
+*.dark-bak
