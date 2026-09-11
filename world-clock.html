@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>World Clock — Current Time in Cities Worldwide</title>
+<meta name="description" content="See the current time in 10 major world cities simultaneously. Add custom timezones. Auto-updates every second.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/world-clock">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="World Clock — Current Time in Cities Worldwide">
+<meta property="og:description" content="See the current time in 10 major world cities simultaneously. Add custom timezones. Auto-updates every second.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/world-clock">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Clock — Current Time in Cities Worldwide">
+<meta name="twitter:description" content="See the current time in 10 major world cities simultaneously. Add custom timezones. Auto-updates every second.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"World Clock \u2014 Current Time in Cities Worldwide","description":"See the current time in 10 major world cities simultaneously. Add custom timezones. Auto-updates every second.","url":"https://toolhearth.com/world-clock","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"World Clock","item":"https://toolhearth.com/world-clock"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#timers-clocks">Timers & Clocks</a><span class="sep">/</span>
+  <span class="current">World Clock</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="world-clock" data-category="timers-clocks">
+<div class="workbench-kicker"><span>Timers &amp; Clocks</span><span>Module / WORLD-CLOCK</span></div>
+<h1>World Clock</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+<div class="add-form">
+<input type="text" id="customTz" placeholder="e.g. America/Chicago, Asia/Seoul" list="tzlist">
+<datalist id="tzlist"></datalist>
+<button onclick="addCustomTimezone()">Add Timezone</button>
+</div>
+<div class="note">Use IANA timezone names — or just type a city name and we'll try to resolve it.</div>
+<div class="clock-grid" id="clockGrid"></div>
+
+<script>
+const DEFAULT_CITIES = [
+  {label:'New York',tz:'America/New_York'},
+  {label:'London',tz:'Europe/London'},
+  {label:'Tokyo',tz:'Asia/Tokyo'},
+  {label:'Sydney',tz:'Australia/Sydney'},
+  {label:'Dubai',tz:'Asia/Dubai'},
+  {label:'Paris',tz:'Europe/Paris'},
+  {label:'Singapore',tz:'Asia/Singapore'},
+  {label:'Los Angeles',tz:'America/Los_Angeles'},
+  {label:'Berlin',tz:'Europe/Berlin'},
+  {label:'Mumbai',tz:'Asia/Kolkata'}
+];
+
+const TZ_ALIASES = {
+  'chicago':'America/Chicago','denver':'America/Denver','phoenix':'America/Phoenix',
+  'houston':'America/Chicago','miami':'America/New_York','seattle':'America/Los_Angeles',
+  'toronto':'America/Toronto','vancouver':'America/Vancouver','mexico city':'America/Mexico_City',
+  'sao paulo':'America/Sao_Paulo','buenos aires':'America/Argentina/Buenos_Aires',
+  'lagos':'Africa/Lagos','cairo':'Africa/Cairo','cape town':'Africa/Johannesburg',
+  'nairobi':'Africa/Nairobi','casablanca':'Africa/Casablanca',
+  'beijing':'Asia/Shanghai','seoul':'Asia/Seoul','bangkok':'Asia/Bangkok',
+  'hong kong':'Asia/Hong_Kong','kuala lumpur':'Asia/Kuala_Lumpur','jakarta':'Asia/Jakarta',
+  'manila':'Asia/Manila','dhaka':'Asia/Dhaka','karachi':'Asia/Karachi',
+  'kolkata':'Asia/Kolkata','delhi':'Asia/Kolkata','chennai':'Asia/Kolkata',
+  'istanbul':'Europe/Istanbul','moscow':'Europe/Moscow','madrid':'Europe/Madrid',
+  'rome':'Europe/Rome','amsterdam':'Europe/Amsterdam','stockholm':'Europe/Stockholm',
+  'oslo':'Europe/Oslo','zurich':'Europe/Zurich','dublin':'Europe/Dublin',
+  'auckland':'Pacific/Auckland','honolulu':'Pacific/Honolulu','anchorage':'America/Anchorage'
+};
+
+const formatter = new Intl.DateTimeFormat('en-US', { timeStyle:'medium', hour12:false });
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  weekday:'short', year:'numeric', month:'short', day:'numeric'
+});
+
+function getTimezoneInfo(tz) {
+  const now = new Date();
+  const opts = { timeZone:tz, timeZoneName:'shortOffset' };
+  let offset;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', opts).formatToParts(now);
+    const tzName = parts.find(p => p.type === 'timeZoneName');
+    offset = tzName ? tzName.value : '';
+  } catch { offset = ''; }
+  return { offset };
+}
+
+function updateClock(entry) {
+  const now = new Date();
+  let timeStr, dateStr;
+  try {
+    timeStr = formatter.formatToParts(now).map(p => p.value).join('');
+    dateStr = dateFormatter.format(now);
+  } catch {
+    timeStr = '—';
+    dateStr = '—';
+  }
+  return { time: timeStr, date: dateStr };
+}
+
+function renderClocks() {
+  const stored = JSON.parse(localStorage.getItem('wc_cities') || '[]');
+  const cities = stored.length ? stored : DEFAULT_CITIES;
+  const grid = document.getElementById('clockGrid');
+  grid.innerHTML = '';
+  cities.forEach((c, i) => {
+    const info = getTimezoneInfo(c.tz);
+    const clock = updateClock(c.tz);
+    const card = document.createElement('div');
+    card.className = 'clock-card';
+    card.id = 'card-'+i;
+    card.innerHTML = `
+      <button class="remove-btn" data-idx="${i}"></button>
+      <div class="city-name">${c.label}</div>
+      <div class="city-date">${clock.date}</div>
+      <div class="city-time" id="time-${i}">${clock.time}</div>
+      <div class="city-offset">${info.offset}</div>
+    `;
+    card.querySelector('.remove-btn').onclick = () => removeCity(i);
+    grid.appendChild(card);
+  });
+}
+
+function tickClocks() {
+  const stored = JSON.parse(localStorage.getItem('wc_cities') || '[]');
+  const cities = stored.length ? stored : DEFAULT_CITIES;
+  cities.forEach((c, i) => {
+    const el = document.getElementById('time-'+i);
+    if (!el) return;
+    const now = new Date();
+    try {
+      const t = new Intl.DateTimeFormat('en-US', {
+        timeZone:c.tz, timeStyle:'medium', hour12:false
+      }).format(now);
+      el.textContent = t;
+    } catch {}
+    const dateEl = el.parentElement.querySelector('.city-date');
+    if (dateEl) {
+      try {
+        dateEl.textContent = new Intl.DateTimeFormat('en-US', {
+          timeZone:c.tz, weekday:'short', year:'numeric', month:'short', day:'numeric'
+        }).format(now);
+      } catch {}
+    }
+    const offEl = el.parentElement.querySelector('.city-offset');
+    if (offEl) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone:c.tz, timeZoneName:'shortOffset'
+        }).formatToParts(now);
+        const tzName = parts.find(p => p.type === 'timeZoneName');
+        offEl.textContent = tzName ? tzName.value : '';
+      } catch {}
+    }
+  });
+}
+
+function addCustomTimezone() {
+  const input = document.getElementById('customTz');
+  let val = input.value.trim();
+  if (!val) return;
+  const stored = JSON.parse(localStorage.getItem('wc_cities') || '[]');
+  const base = stored.length ? stored : [...DEFAULT_CITIES];
+  // Check if it looks like a city name (no slash)
+  let tz = val;
+  if (!val.includes('/')) {
+    const key = val.toLowerCase().trim();
+    if (TZ_ALIASES[key]) {
+      tz = TZ_ALIASES[key];
+    } else {
+      // Try as city name -> capitalize first letter, guess IANA
+      const cap = val.charAt(0).toUpperCase() + val.slice(1).toLowerCase();
+      const continents = ['America','Europe','Asia','Africa','Australia','Pacific','Indian','Atlantic'];
+      // Just use as-is, Intl will throw if invalid
+    }
+  }
+  const label = val.includes('/') ? val.split('/').pop().replace(/_/g,' ') : val;
+  // Validate
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone:tz }).format(new Date());
+  } catch {
+    alert('Invalid timezone: "'+val+'". Use IANA format like "America/Chicago" or "Asia/Seoul".');
+    return;
+  }
+  if (base.some(c => c.tz === tz)) { alert('Timezone already shown.'); return; }
+  base.push({ label, tz });
+  localStorage.setItem('wc_cities', JSON.stringify(base));
+  renderClocks();
+  input.value = '';
+}
+
+function removeCity(idx) {
+  const stored = JSON.parse(localStorage.getItem('wc_cities') || '[]');
+  if (stored.length <= 1) return;
+  stored.splice(idx, 1);
+  localStorage.setItem('wc_cities', JSON.stringify(stored));
+  renderClocks();
+}
+
+// Init
+renderClocks();
+setInterval(tickClocks, 1000);
+
+// Populate datalist with common IANA zones for autocomplete
+const COMMON_TZS = [
+  'America/New_York','America/Chicago','America/Denver','America/Los_Angeles',
+  'America/Toronto','America/Vancouver','America/Mexico_City','America/Sao_Paulo',
+  'America/Argentina/Buenos_Aires','America/Anchorage','America/Phoenix',
+  'Europe/London','Europe/Paris','Europe/Berlin','Europe/Madrid','Europe/Rome',
+  'Europe/Amsterdam','Europe/Stockholm','Europe/Moscow','Europe/Istanbul','Europe/Dublin',
+  'Asia/Tokyo','Asia/Shanghai','Asia/Seoul','Asia/Singapore','Asia/Dubai',
+  'Asia/Kolkata','Asia/Bangkok','Asia/Hong_Kong','Asia/Karachi','Asia/Jakarta','Asia/Manila',
+  'Australia/Sydney','Australia/Melbourne','Australia/Perth',
+  'Africa/Cairo','Africa/Johannesburg','Africa/Lagos','Africa/Nairobi',
+  'Pacific/Auckland','Pacific/Honolulu','Pacific/Fiji'
+];
+const dl = document.getElementById('tzlist');
+COMMON_TZS.forEach(t => { const o = document.createElement('option'); o.value = t; dl.appendChild(o); });
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/pomodoro-timer.html" class="cat-link" data-tool="pomodoro-timer">Pomodoro Timer</a>
+    <a href="/timer.html" class="cat-link" data-tool="timer">Timer</a>
+    <a href="/stopwatch.html" class="cat-link" data-tool="stopwatch">Stopwatch</a>
+    <a href="/metronome.html" class="cat-link" data-tool="metronome">Metronome</a>
+    <a href="/countdown-timer.html" class="cat-link" data-tool="countdown-timer">Countdown Timer</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

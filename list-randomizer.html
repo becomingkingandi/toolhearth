@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>List Randomizer — Shuffle &amp; Randomly Pick Items</title>
+<meta name="description" content="Randomize any list, pick random items, or draw names. Enter items one per line and shuffle, pick one, or pick N.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/list-randomizer">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="List Randomizer — Shuffle &amp; Randomly Pick Items">
+<meta property="og:description" content="Randomize any list, pick random items, or draw names. Enter items one per line and shuffle, pick one, or pick N.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/list-randomizer">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="List Randomizer — Shuffle &amp; Randomly Pick Items">
+<meta name="twitter:description" content="Randomize any list, pick random items, or draw names. Enter items one per line and shuffle, pick one, or pick N.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"List Randomizer \u2014 Shuffle & Randomly Pick Items","description":"Randomize any list, pick random items, or draw names. Enter items one per line and shuffle, pick one, or pick N.","url":"https://toolhearth.com/list-randomizer","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"List Randomizer","item":"https://toolhearth.com/list-randomizer"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#generators">Generators</a><span class="sep">/</span>
+  <span class="current">List Randomizer</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="list-randomizer" data-category="generators">
+<div class="workbench-kicker"><span>Generators</span><span>Module / LIST-RANDOMIZER</span></div>
+<div class="container">
+<h1>List Randomizer</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+<p class="sub">Enter one item per line, then randomize or pick</p>
+<textarea id="input" placeholder="Enter one item per line&#10;e.g.:&#10;Apple&#10;Banana&#10;Cherry&#10;Durian" oninput="updateCount()"></textarea>
+<div id="itemCount" class="item-count">Items: 0</div>
+<div class="btn-group">
+<button class="btn primary" onclick="randomize()">Randomize</button>
+<button class="btn" onclick="pickOne()">Pick Random</button>
+</div>
+<div class="pick-n-row">
+<button class="btn" onclick="pickN()">Pick N:</button>
+<input type="number" id="pickNInput" value="3" min="1" max="100">
+</div>
+<div id="results"><div class="empty">Results will appear here</div></div>
+</div>
+<footer>List Randomizer &mdash; Free Online Tool</footer>
+<script>
+function getItems(){
+  return document.getElementById('input').value.split('\n').filter(s=>s.trim().length>0).map(s=>s.trim());
+}
+function updateCount(){
+  const items=getItems();
+  document.getElementById('itemCount').textContent='Items: '+items.length;
+}
+function randomize(){
+  const items=getItems();
+  const results=document.getElementById('results');
+  if(!items.length){results.innerHTML='<div class="empty">Please enter at least one item</div>';return}
+  const shuffled=[...items];
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  results.innerHTML=shuffled.map((item,i)=>'<div class="result-item'+(i===0?' highlight':'')+'">'+(i+1)+'. '+escapeHtml(item)+'</div>').join('');
+}
+function pickOne(){
+  const items=getItems();
+  const results=document.getElementById('results');
+  if(!items.length){results.innerHTML='<div class="empty">Please enter at least one item</div>';return}
+  const pick=items[Math.floor(Math.random()*items.length)];
+  results.innerHTML='<div class="result-item highlight"> '+escapeHtml(pick)+'</div>';
+}
+function pickN(){
+  const items=getItems();
+  const results=document.getElementById('results');
+  if(!items.length){results.innerHTML='<div class="empty">Please enter at least one item</div>';return}
+  let n=parseInt(document.getElementById('pickNInput').value)||1;
+  if(n>items.length)n=items.length;
+  if(n<1)n=1;
+  const shuffled=[...items];
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  const picked=shuffled.slice(0,n);
+  results.innerHTML=picked.map((item,i)=>'<div class="result-item'+(i===0?' highlight':'')+'">'+(i+1)+'. '+escapeHtml(item)+'</div>').join('');
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/qr-generator.html" class="cat-link" data-tool="qr-generator">QR Code Generator</a>
+    <a href="/random-number.html" class="cat-link" data-tool="random-number">Random Number Generator</a>
+    <a href="/random-quote.html" class="cat-link" data-tool="random-quote">Random Quote Generator</a>
+    <a href="/random-fact.html" class="cat-link" data-tool="random-fact">Random Fact Generator</a>
+    <a href="/random-name-generator.html" class="cat-link" data-tool="random-name-generator">Random Name Generator</a>
+    <a href="/password-generator.html" class="cat-link" data-tool="password-generator">Password Generator</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

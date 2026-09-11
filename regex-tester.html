@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>Regex Tester — Test Regular Expressions Online</title>
+<meta name="description" content="Test and debug regular expressions with real-time matching. Flags support, match highlighting, and cheat sheet included.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/regex-tester">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="Regex Tester — Test Regular Expressions Online">
+<meta property="og:description" content="Test and debug regular expressions with real-time matching. Flags support, match highlighting, and cheat sheet included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/regex-tester">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex Tester — Test Regular Expressions Online">
+<meta name="twitter:description" content="Test and debug regular expressions with real-time matching. Flags support, match highlighting, and cheat sheet included.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Regex Tester \u2014 Test Regular Expressions Online","description":"Test and debug regular expressions with real-time matching. Flags support, match highlighting, and cheat sheet included.","url":"https://toolhearth.com/regex-tester","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Regex Tester","item":"https://toolhearth.com/regex-tester"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#developer-tools">Developer Tools</a><span class="sep">/</span>
+  <span class="current">Regex Tester</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="regex-tester" data-category="developer-tools">
+<div class="workbench-kicker"><span>Developer Tools</span><span>Module / REGEX-TESTER</span></div>
+<div class="top">
+  <h1><a href="index.html" style="color:var(--muted);text-decoration:none"></a>.* Regex Tester &amp; Reference</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  <span class="ref-toggle" onclick="toggleRef()">Cheat Sheet</span>
+</div>
+
+<div class="input-row">
+  <label>Pattern /<input type="text" id="pattern" value="\b\w+@\w+\.\w+\b" spellcheck="false" oninput="testRegex()"></label>/<span id="flagDisplay" style="font-size:.9rem;color:var(--muted)"></span>
+  <div class="flags">
+    <label><input type="checkbox" id="flagG" checked onchange="testRegex()">g</label>
+    <label><input type="checkbox" id="flagI" onchange="testRegex()">i</label>
+    <label><input type="checkbox" id="flagM" onchange="testRegex()">m</label>
+    <label><input type="checkbox" id="flagS" onchange="testRegex()">s</label>
+    <label><input type="checkbox" id="flagU" onchange="testRegex()">u</label>
+  </div>
+</div>
+
+<div class="panels">
+  <div class="panel">
+    <div class="panel-head">
+      <span>Test Text</span>
+      <span id="textLen" style="color:var(--muted)">0 chars</span>
+    </div>
+    <textarea id="testText" placeholder="Enter text to test against the regex…" spellcheck="false">The quick brown fox jumps over the lazy dog.
+Contact: support@example.com or call (555) 123-4567.
+Visit https://example.com for more info.
+Hello World! hello-world hello_world</textarea>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="tab-bar">
+        <button id="tabMatch" class="active" onclick="switchTab('match')">Matches</button>
+        <button id="tabHL" onclick="switchTab('hl')">Highlight</button>
+      </div>
+      <span id="matchCount" style="color:var(--muted)">0</span>
+    </div>
+    <div id="matches"></div>
+    <div id="hlPreview"></div>
+  </div>
+</div>
+
+<div class="info-bar">
+  <span id="status">Pattern OK</span>
+  <span id="matchInfo">0 matches</span>
+</div>
+
+<div id="refSheet">
+  <table>
+    <tr><td>.</td><td>Any character (except newline unless s flag)</td></tr>
+    <tr><td>\w</td><td>Word character [a-zA-Z0-9_]</td></tr>
+    <tr><td>\W</td><td>Non-word character</td></tr>
+    <tr><td>\d</td><td>Digit [0-9]</td></tr>
+    <tr><td>\D</td><td>Non-digit</td></tr>
+    <tr><td>\s</td><td>Whitespace [ \t\n\r\f\v]</td></tr>
+    <tr><td>\S</td><td>Non-whitespace</td></tr>
+    <tr><td>\b</td><td>Word boundary</td></tr>
+    <tr><td>\B</td><td>Non-word boundary</td></tr>
+    <tr><td>^</td><td>Start of string / line (m flag)</td></tr>
+    <tr><td>$</td><td>End of string / line (m flag)</td></tr>
+    <tr><td>*</td><td>0 or more</td></tr>
+    <tr><td>+</td><td>1 or more</td></tr>
+    <tr><td>?</td><td>0 or 1 (optional)</td></tr>
+    <tr><td>{n,m}</td><td>Quantifier: n to m times</td></tr>
+    <tr><td>(x)</td><td>Capturing group</td></tr>
+    <tr><td>(?:x)</td><td>Non-capturing group</td></tr>
+    <tr><td>(?=x)</td><td>Lookahead</td></tr>
+    <tr><td>(?!x)</td><td>Negative lookahead</td></tr>
+    <tr><td>(?&lt;=x)</td><td>Lookbehind</td></tr>
+    <tr><td>(?&lt;!x)</td><td>Negative lookbehind</td></tr>
+    <tr><td>[abc]</td><td>Character class</td></tr>
+    <tr><td>[^abc]</td><td>Negated character class</td></tr>
+    <tr><td>\|</td><td>Alternation (OR)</td></tr>
+    <tr><td>\1, \2...</td><td>Backreference</td></tr>
+  </table>
+</div>
+
+<script>
+const pattern = document.getElementById('pattern');
+const testText = document.getElementById('testText');
+const matchesDiv = document.getElementById('matches');
+const hlPreview = document.getElementById('hlPreview');
+const matchCount = document.getElementById('matchCount');
+const status = document.getElementById('status');
+const matchInfo = document.getElementById('matchInfo');
+const textLen = document.getElementById('textLen');
+const flagG = document.getElementById('flagG');
+const flagI = document.getElementById('flagI');
+const flagM = document.getElementById('flagM');
+const flagS = document.getElementById('flagS');
+const flagU = document.getElementById('flagU');
+const flagDisplay = document.getElementById('flagDisplay');
+
+function getFlags() {
+  let f = '';
+  if (flagG.checked) f+='g';
+  if (flagI.checked) f+='i';
+  if (flagM.checked) f+='m';
+  if (flagS.checked) f+='s';
+  if (flagU.checked) f+='u';
+  return f || 'g';
+}
+
+function switchTab(tab) {
+  document.getElementById('tabMatch').className = tab === 'match' ? 'active' : '';
+  document.getElementById('tabHL').className = tab === 'hl' ? 'active' : '';
+  matchesDiv.style.display = tab === 'match' ? 'block' : 'none';
+  hlPreview.style.display = tab === 'hl' ? 'block' : 'none';
+}
+
+function testRegex() {
+  const pat = pattern.value;
+  const text = testText.value;
+  const flags = getFlags();
+  flagDisplay.textContent = flags;
+  textLen.textContent = `${text.length} chars`;
+
+  if (!pat) {
+    matchesDiv.innerHTML = '<div class="no-match">Type a pattern to test</div>';
+    hlPreview.textContent = text || '';
+    status.textContent = ' Enter pattern';
+    matchCount.textContent = '0';
+    matchInfo.textContent = ' 0 matches';
+    return;
+  }
+
+  let regex;
+  try {
+    regex = new RegExp(pat, flags);
+    status.innerHTML = ' Pattern OK';
+    pattern.className = '';
+  } catch(e) {
+    matchesDiv.innerHTML = `<div class="no-match" style="color:var(--red)"> ${e.message}</div>`;
+    hlPreview.textContent = text || '';
+    status.innerHTML = ' Invalid';
+    pattern.className = 'err';
+    matchCount.textContent = '—';
+    matchInfo.textContent = ' error';
+    return;
+  }
+
+  // Collect all matches
+  const allMatches = [];
+  const hasG = flags.includes('g');
+  const re = new RegExp(pat, flags);
+  let m;
+  let totalGroups = 0;
+
+  if (hasG) {
+    while ((m = re.exec(text)) !== null) {
+      allMatches.push(m);
+      totalGroups += m.length - 1;
+      if (m[0].length === 0) { re.lastIndex++; }
+    }
+  } else {
+    m = regex.exec(text);
+    if (m) allMatches.push(m);
+    totalGroups += m ? m.length - 1 : 0;
+  }
+
+  // Build matches list
+  if (allMatches.length === 0) {
+    matchesDiv.innerHTML = '<div class="no-match">No matches found</div>';
+    matchCount.textContent = '0';
+    matchInfo.textContent = ' 0 matches';
+  } else {
+    let html = '';
+    allMatches.forEach((m, i) => {
+      html += `<div class="match-item"><span class="match-idx">#${i+1}</span> <span class="match-val">${esc(m[0])}</span>`;
+      if (m.length > 1) {
+        html += '<div class="match-groups">';
+        for (let g = 1; g < m.length; g++) {
+          if (m[g] !== undefined) {
+            html += `<strong>$${g}:</strong> ${esc(m[g])}`;
+            if (g < m.length - 1) html += ' &middot; ';
+          }
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    matchesDiv.innerHTML = html;
+    matchCount.textContent = `${allMatches.length}`;
+    matchInfo.textContent = ` ${allMatches.length} match${allMatches.length!==1?'es':''}`;
+  }
+
+  // Build highlighted preview
+  if (allMatches.length === 0) {
+    hlPreview.textContent = text;
+  } else {
+    const groupColors = ['mark','mark-g1','mark-g2'];
+    let result = '';
+    let lastIdx = 0;
+    const re2 = new RegExp(pat, flags);
+    if (hasG) {
+      let m2;
+      while ((m2 = re2.exec(text)) !== null) {
+        if (m2.index > lastIdx) result += esc(text.slice(lastIdx, m2.index));
+        const mlen = m2[0].length;
+        if (mlen > 0) {
+          result += `<span class="mark">${esc(m2[0])}</span>`;
+          lastIdx = re2.lastIndex;
+        } else {
+          result += esc(text[m2.index] || '');
+          lastIdx = m2.index + 1;
+        }
+        if (m2[0].length === 0 && lastIdx >= text.length) break;
+      }
+      if (lastIdx < text.length) result += esc(text.slice(lastIdx));
+    } else {
+      m = regex.exec(text);
+      if (m) {
+        if (m.index > 0) result += esc(text.slice(0, m.index));
+        result += `<span class="mark">${esc(m[0])}</span>`;
+        const end = m.index + m[0].length;
+        if (end < text.length) result += esc(text.slice(end));
+      } else {
+        result = esc(text);
+      }
+    }
+    hlPreview.innerHTML = result;
+  }
+}
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toggleRef() { document.getElementById('refSheet').classList.toggle('open'); }
+
+testText.addEventListener('input', testRegex);
+pattern.addEventListener('input', testRegex);
+flagG.addEventListener('change', testRegex);
+flagI.addEventListener('change', testRegex);
+flagM.addEventListener('change', testRegex);
+flagS.addEventListener('change', testRegex);
+flagU.addEventListener('change', testRegex);
+
+// Init
+testRegex();
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+<aside class="commercial-funnel" aria-label="Recommended next step">
+  <div>
+    <span class="commercial-eyebrow">Recommended next step</span>
+    <h2>Build on your result</h2>
+    <p>Compare tools for publishing, marketing, and growing your work.</p>
+  </div>
+  <a class="commercial-cta" href="/affiliate-best-ai-marketing-tools.html" data-commercial-cta="affiliate-best-ai-marketing-tools">Explore the guide</a>
+</aside>
+<div class="ad-slot" data-ad-slot="tool-after-content" hidden aria-hidden="true"></div>
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/seo-meta-generator.html" class="cat-link" data-tool="seo-meta-generator">SEO Meta Tag Generator</a>
+    <a href="/json-formatter.html" class="cat-link" data-tool="json-formatter">JSON Formatter</a>
+    <a href="/yaml-json-converter.html" class="cat-link" data-tool="yaml-json-converter">YAML to JSON Converter</a>
+    <a href="/sql-formatter.html" class="cat-link" data-tool="sql-formatter">SQL Formatter</a>
+    <a href="/markdown-preview.html" class="cat-link" data-tool="markdown-preview">Markdown Preview</a>
+    <a href="/base64.html" class="cat-link" data-tool="base64">Base64</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

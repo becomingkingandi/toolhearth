@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>HTML Entity Reference — Complete Character Entities</title>
+<meta name="description" content="Browse and search HTML character entities by category. Shows entity name, decimal code, hex code, and character.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/html-entity-reference">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="HTML Entity Reference — Complete Character Entities">
+<meta property="og:description" content="Browse and search HTML character entities by category. Shows entity name, decimal code, hex code, and character.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/html-entity-reference">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML Entity Reference — Complete Character Entities">
+<meta name="twitter:description" content="Browse and search HTML character entities by category. Shows entity name, decimal code, hex code, and character.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTML Entity Reference \u2014 Complete Character Entities","description":"Browse and search HTML character entities by category. Shows entity name, decimal code, hex code, and character.","url":"https://toolhearth.com/html-entity-reference","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Html Entity Reference","item":"https://toolhearth.com/html-entity-reference"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <span class="current">Html Entity Reference</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="html-entity-reference" data-category="utility">
+<div class="workbench-kicker"><span>ToolHearth Utility</span><span>Module / HTML-ENTITY-REFERENCE</span></div>
+<div class="container">
+<h1>HTML Entity Reference</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+<p class="subtitle">Complete HTML entity reference table</p>
+
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Search by entity name, character, code, or description..." oninput="filterTable()">
+</div>
+
+<div class="tabs" id="categoryTabs">
+<div class="tab active" data-cat="all">All</div>
+<div class="tab" data-cat="iso">ISO-8859-1</div>
+<div class="tab" data-cat="symbols">Symbols</div>
+<div class="tab" data-cat="math">Math</div>
+<div class="tab" data-cat="greek">Greek</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Char</th><th>Entity</th><th>Decimal</th><th>Hex</th><th>Description</th></tr></thead>
+<tbody id="entityTable"></tbody>
+</table>
+</div>
+<div class="count" id="entityCount">Showing 0 entities
+<script>
+const entities = [
+{char:'&nbsp;', ent:'&amp;nbsp;', dec:'&#160;', hex:'&#xA0;', desc:'Non-breaking space', cat:'iso'},
+{char:'¡', ent:'&amp;iexcl;', dec:'&#161;', hex:'&#xA1;', desc:'Inverted exclamation mark', cat:'iso'},
+{char:'¢', ent:'&amp;cent;', dec:'&#162;', hex:'&#xA2;', desc:'Cent sign', cat:'iso'},
+{char:'£', ent:'&amp;pound;', dec:'&#163;', hex:'&#xA3;', desc:'Pound sign', cat:'iso'},
+{char:'¤', ent:'&amp;curren;', dec:'&#164;', hex:'&#xA4;', desc:'Currency sign', cat:'iso'},
+{char:'¥', ent:'&amp;yen;', dec:'&#165;', hex:'&#xA5;', desc:'Yen sign', cat:'iso'},
+{char:'¦', ent:'&amp;brvbar;', dec:'&#166;', hex:'&#xA6;', desc:'Broken bar', cat:'iso'},
+{char:'§', ent:'&amp;sect;', dec:'&#167;', hex:'&#xA7;', desc:'Section sign', cat:'iso'},
+{char:'¨', ent:'&amp;uml;', dec:'&#168;', hex:'&#xA8;', desc:'Diaeresis', cat:'iso'},
+{char:'©', ent:'&amp;copy;', dec:'&#169;', hex:'&#xA9;', desc:'Copyright sign', cat:'iso'},
+{char:'ª', ent:'&amp;ordf;', dec:'&#170;', hex:'&#xAA;', desc:'Feminine ordinal indicator', cat:'iso'},
+{char:'«', ent:'&amp;laquo;', dec:'&#171;', hex:'&#xAB;', desc:'Left-pointing double angle quotation mark', cat:'iso'},
+{char:'¬', ent:'&amp;not;', dec:'&#172;', hex:'&#xAC;', desc:'Not sign', cat:'iso'},
+{char:'­', ent:'&amp;shy;', dec:'&#173;', hex:'&#xAD;', desc:'Soft hyphen', cat:'iso'},
+{char:'®', ent:'&amp;reg;', dec:'&#174;', hex:'&#xAE;', desc:'Registered sign', cat:'iso'},
+{char:'¯', ent:'&amp;macr;', dec:'&#175;', hex:'&#xAF;', desc:'Macron', cat:'iso'},
+{char:'°', ent:'&amp;deg;', dec:'&#176;', hex:'&#xB0;', desc:'Degree sign', cat:'iso'},
+{char:'±', ent:'&amp;plusmn;', dec:'&#177;', hex:'&#xB1;', desc:'Plus-minus sign', cat:'iso'},
+{char:'²', ent:'&amp;sup2;', dec:'&#178;', hex:'&#xB2;', desc:'Superscript two', cat:'iso'},
+{char:'³', ent:'&amp;sup3;', dec:'&#179;', hex:'&#xB3;', desc:'Superscript three', cat:'iso'},
+{char:'´', ent:'&amp;acute;', dec:'&#180;', hex:'&#xB4;', desc:'Acute accent', cat:'iso'},
+{char:'µ', ent:'&amp;micro;', dec:'&#181;', hex:'&#xB5;', desc:'Micro sign', cat:'iso'},
+{char:'¶', ent:'&amp;para;', dec:'&#182;', hex:'&#xB6;', desc:'Pilcrow sign', cat:'iso'},
+{char:'·', ent:'&amp;middot;', dec:'&#183;', hex:'&#xB7;', desc:'Middle dot', cat:'iso'},
+{char:'¸', ent:'&amp;cedil;', dec:'&#184;', hex:'&#xB8;', desc:'Cedilla', cat:'iso'},
+{char:'¹', ent:'&amp;sup1;', dec:'&#185;', hex:'&#xB9;', desc:'Superscript one', cat:'iso'},
+{char:'º', ent:'&amp;ordm;', dec:'&#186;', hex:'&#xBA;', desc:'Masculine ordinal indicator', cat:'iso'},
+{char:'»', ent:'&amp;raquo;', dec:'&#187;', hex:'&#xBB;', desc:'Right-pointing double angle quotation mark', cat:'iso'},
+{char:'¼', ent:'&amp;frac14;', dec:'&#188;', hex:'&#xBC;', desc:'Vulgar fraction one quarter', cat:'iso'},
+{char:'½', ent:'&amp;frac12;', dec:'&#189;', hex:'&#xBD;', desc:'Vulgar fraction one half', cat:'iso'},
+{char:'¾', ent:'&amp;frac34;', dec:'&#190;', hex:'&#xBE;', desc:'Vulgar fraction three quarters', cat:'iso'},
+{char:'¿', ent:'&amp;iquest;', dec:'&#191;', hex:'&#xBF;', desc:'Inverted question mark', cat:'iso'},
+{char:'À', ent:'&amp;Agrave;', dec:'&#192;', hex:'&#xC0;', desc:'Latin A with grave', cat:'iso'},
+{char:'Á', ent:'&amp;Aacute;', dec:'&#193;', hex:'&#xC1;', desc:'Latin A with acute', cat:'iso'},
+{char:'Â', ent:'&amp;Acirc;', dec:'&#194;', hex:'&#xC2;', desc:'Latin A with circumflex', cat:'iso'},
+{char:'Ã', ent:'&amp;Atilde;', dec:'&#195;', hex:'&#xC3;', desc:'Latin A with tilde', cat:'iso'},
+{char:'Ä', ent:'&amp;Auml;', dec:'&#196;', hex:'&#xC4;', desc:'Latin A with diaeresis', cat:'iso'},
+{char:'Å', ent:'&amp;Aring;', dec:'&#197;', hex:'&#xC5;', desc:'Latin A with ring', cat:'iso'},
+{char:'Æ', ent:'&amp;AElig;', dec:'&#198;', hex:'&#xC6;', desc:'Latin AE', cat:'iso'},
+{char:'Ç', ent:'&amp;Ccedil;', dec:'&#199;', hex:'&#xC7;', desc:'Latin C with cedilla', cat:'iso'},
+{char:'È', ent:'&amp;Egrave;', dec:'&#200;', hex:'&#xC8;', desc:'Latin E with grave', cat:'iso'},
+{char:'É', ent:'&amp;Eacute;', dec:'&#201;', hex:'&#xC9;', desc:'Latin E with acute', cat:'iso'},
+{char:'Ê', ent:'&amp;Ecirc;', dec:'&#202;', hex:'&#xCA;', desc:'Latin E with circumflex', cat:'iso'},
+{char:'Ë', ent:'&amp;Euml;', dec:'&#203;', hex:'&#xCB;', desc:'Latin E with diaeresis', cat:'iso'},
+{char:'Ì', ent:'&amp;Igrave;', dec:'&#204;', hex:'&#xCC;', desc:'Latin I with grave', cat:'iso'},
+{char:'Í', ent:'&amp;Iacute;', dec:'&#205;', hex:'&#xCD;', desc:'Latin I with acute', cat:'iso'},
+{char:'Î', ent:'&amp;Icirc;', dec:'&#206;', hex:'&#xCE;', desc:'Latin I with circumflex', cat:'iso'},
+{char:'Ï', ent:'&amp;Iuml;', dec:'&#207;', hex:'&#xCF;', desc:'Latin I with diaeresis', cat:'iso'},
+{char:'Ð', ent:'&amp;ETH;', dec:'&#208;', hex:'&#xD0;', desc:'Latin Eth', cat:'iso'},
+{char:'Ñ', ent:'&amp;Ntilde;', dec:'&#209;', hex:'&#xD1;', desc:'Latin N with tilde', cat:'iso'},
+{char:'Ò', ent:'&amp;Ograve;', dec:'&#210;', hex:'&#xD2;', desc:'Latin O with grave', cat:'iso'},
+{char:'Ó', ent:'&amp;Oacute;', dec:'&#211;', hex:'&#xD3;', desc:'Latin O with acute', cat:'iso'},
+{char:'Ô', ent:'&amp;Ocirc;', dec:'&#212;', hex:'&#xD4;', desc:'Latin O with circumflex', cat:'iso'},
+{char:'Õ', ent:'&amp;Otilde;', dec:'&#213;', hex:'&#xD5;', desc:'Latin O with tilde', cat:'iso'},
+{char:'Ö', ent:'&amp;Ouml;', dec:'&#214;', hex:'&#xD6;', desc:'Latin O with diaeresis', cat:'iso'},
+{char:'×', ent:'&amp;times;', dec:'&#215;', hex:'&#xD7;', desc:'Multiplication sign', cat:'iso'},
+{char:'Ø', ent:'&amp;Oslash;', dec:'&#216;', hex:'&#xD8;', desc:'Latin O with stroke', cat:'iso'},
+{char:'Ù', ent:'&amp;Ugrave;', dec:'&#217;', hex:'&#xD9;', desc:'Latin U with grave', cat:'iso'},
+{char:'Ú', ent:'&amp;Uacute;', dec:'&#218;', hex:'&#xDA;', desc:'Latin U with acute', cat:'iso'},
+{char:'Û', ent:'&amp;Ucirc;', dec:'&#219;', hex:'&#xDB;', desc:'Latin U with circumflex', cat:'iso'},
+{char:'Ü', ent:'&amp;Uuml;', dec:'&#220;', hex:'&#xDC;', desc:'Latin U with diaeresis', cat:'iso'},
+{char:'Ý', ent:'&amp;Yacute;', dec:'&#221;', hex:'&#xDD;', desc:'Latin Y with acute', cat:'iso'},
+{char:'Þ', ent:'&amp;THORN;', dec:'&#222;', hex:'&#xDE;', desc:'Latin Thorn', cat:'iso'},
+{char:'ß', ent:'&amp;szlig;', dec:'&#223;', hex:'&#xDF;', desc:'Latin sharp s', cat:'iso'},
+{char:'à', ent:'&amp;agrave;', dec:'&#224;', hex:'&#xE0;', desc:'Latin a with grave', cat:'iso'},
+{char:'á', ent:'&amp;aacute;', dec:'&#225;', hex:'&#xE1;', desc:'Latin a with acute', cat:'iso'},
+{char:'â', ent:'&amp;acirc;', dec:'&#226;', hex:'&#xE2;', desc:'Latin a with circumflex', cat:'iso'},
+{char:'ã', ent:'&amp;atilde;', dec:'&#227;', hex:'&#xE3;', desc:'Latin a with tilde', cat:'iso'},
+{char:'ä', ent:'&amp;auml;', dec:'&#228;', hex:'&#xE4;', desc:'Latin a with diaeresis', cat:'iso'},
+{char:'å', ent:'&amp;aring;', dec:'&#229;', hex:'&#xE5;', desc:'Latin a with ring', cat:'iso'},
+{char:'æ', ent:'&amp;aelig;', dec:'&#230;', hex:'&#xE6;', desc:'Latin ae', cat:'iso'},
+{char:'ç', ent:'&amp;ccedil;', dec:'&#231;', hex:'&#xE7;', desc:'Latin c with cedilla', cat:'iso'},
+{char:'è', ent:'&amp;egrave;', dec:'&#232;', hex:'&#xE8;', desc:'Latin e with grave', cat:'iso'},
+{char:'é', ent:'&amp;eacute;', dec:'&#233;', hex:'&#xE9;', desc:'Latin e with acute', cat:'iso'},
+{char:'ê', ent:'&amp;ecirc;', dec:'&#234;', hex:'&#xEA;', desc:'Latin e with circumflex', cat:'iso'},
+{char:'ë', ent:'&amp;euml;', dec:'&#235;', hex:'&#xEB;', desc:'Latin e with diaeresis', cat:'iso'},
+{char:'ì', ent:'&amp;igrave;', dec:'&#236;', hex:'&#xEC;', desc:'Latin i with grave', cat:'iso'},
+{char:'í', ent:'&amp;iacute;', dec:'&#237;', hex:'&#xED;', desc:'Latin i with acute', cat:'iso'},
+{char:'î', ent:'&amp;icirc;', dec:'&#238;', hex:'&#xEE;', desc:'Latin i with circumflex', cat:'iso'},
+{char:'ï', ent:'&amp;iuml;', dec:'&#239;', hex:'&#xEF;', desc:'Latin i with diaeresis', cat:'iso'},
+{char:'ð', ent:'&amp;eth;', dec:'&#240;', hex:'&#xF0;', desc:'Latin eth', cat:'iso'},
+{char:'ñ', ent:'&amp;ntilde;', dec:'&#241;', hex:'&#xF1;', desc:'Latin n with tilde', cat:'iso'},
+{char:'ò', ent:'&amp;ograve;', dec:'&#242;', hex:'&#xF2;', desc:'Latin o with grave', cat:'iso'},
+{char:'ó', ent:'&amp;oacute;', dec:'&#243;', hex:'&#xF3;', desc:'Latin o with acute', cat:'iso'},
+{char:'ô', ent:'&amp;ocirc;', dec:'&#244;', hex:'&#xF4;', desc:'Latin o with circumflex', cat:'iso'},
+{char:'õ', ent:'&amp;otilde;', dec:'&#245;', hex:'&#xF5;', desc:'Latin o with tilde', cat:'iso'},
+{char:'ö', ent:'&amp;ouml;', dec:'&#246;', hex:'&#xF6;', desc:'Latin o with diaeresis', cat:'iso'},
+{char:'÷', ent:'&amp;divide;', dec:'&#247;', hex:'&#xF7;', desc:'Division sign', cat:'iso'},
+{char:'ø', ent:'&amp;oslash;', dec:'&#248;', hex:'&#xF8;', desc:'Latin o with stroke', cat:'iso'},
+{char:'ù', ent:'&amp;ugrave;', dec:'&#249;', hex:'&#xF9;', desc:'Latin u with grave', cat:'iso'},
+{char:'ú', ent:'&amp;uacute;', dec:'&#250;', hex:'&#xFA;', desc:'Latin u with acute', cat:'iso'},
+{char:'û', ent:'&amp;ucirc;', dec:'&#251;', hex:'&#xFB;', desc:'Latin u with circumflex', cat:'iso'},
+{char:'ü', ent:'&amp;uuml;', dec:'&#252;', hex:'&#xFC;', desc:'Latin u with diaeresis', cat:'iso'},
+{char:'ý', ent:'&amp;yacute;', dec:'&#253;', hex:'&#xFD;', desc:'Latin y with acute', cat:'iso'},
+{char:'þ', ent:'&amp;thorn;', dec:'&#254;', hex:'&#xFE;', desc:'Latin thorn', cat:'iso'},
+{char:'ÿ', ent:'&amp;yuml;', dec:'&#255;', hex:'&#xFF;', desc:'Latin y with diaeresis', cat:'iso'},
+{char:'ƒ', ent:'&amp;fnof;', dec:'&#402;', hex:'&#x192;', desc:'Latin f with hook', cat:'iso'},
+{char:'–', ent:'&amp;ndash;', dec:'&#8211;', hex:'&#x2013;', desc:'En dash', cat:'symbols'},
+{char:'—', ent:'&amp;mdash;', dec:'&#8212;', hex:'&#x2014;', desc:'Em dash', cat:'symbols'},
+{char:'‘', ent:'&amp;lsquo;', dec:'&#8216;', hex:'&#x2018;', desc:'Left single quotation mark', cat:'symbols'},
+{char:'’', ent:'&amp;rsquo;', dec:'&#8217;', hex:'&#x2019;', desc:'Right single quotation mark', cat:'symbols'},
+{char:'‚', ent:'&amp;sbquo;', dec:'&#8218;', hex:'&#x201A;', desc:'Single low-9 quotation mark', cat:'symbols'},
+{char:'“', ent:'&amp;ldquo;', dec:'&#8220;', hex:'&#x201C;', desc:'Left double quotation mark', cat:'symbols'},
+{char:'”', ent:'&amp;rdquo;', dec:'&#8221;', hex:'&#x201D;', desc:'Right double quotation mark', cat:'symbols'},
+{char:'„', ent:'&amp;bdquo;', dec:'&#8222;', hex:'&#x201E;', desc:'Double low-9 quotation mark', cat:'symbols'},
+{char:'†', ent:'&amp;dagger;', dec:'&#8224;', hex:'&#x2020;', desc:'Dagger', cat:'symbols'},
+{char:'‡', ent:'&amp;Dagger;', dec:'&#8225;', hex:'&#x2021;', desc:'Double dagger', cat:'symbols'},
+{char:'•', ent:'&amp;bull;', dec:'&#8226;', hex:'&#x2022;', desc:'Bullet', cat:'symbols'},
+{char:'…', ent:'&amp;hellip;', dec:'&#8230;', hex:'&#x2026;', desc:'Horizontal ellipsis', cat:'symbols'},
+{char:'‰', ent:'&amp;permil;', dec:'&#8240;', hex:'&#x2030;', desc:'Per mille sign', cat:'symbols'},
+{char:'′', ent:'&amp;prime;', dec:'&#8242;', hex:'&#x2032;', desc:'Prime (minutes, feet)', cat:'symbols'},
+{char:'″', ent:'&amp;Prime;', dec:'&#8243;', hex:'&#x2033;', desc:'Double prime (seconds, inches)', cat:'symbols'},
+{char:'‹', ent:'&amp;lsaquo;', dec:'&#8249;', hex:'&#x2039;', desc:'Single left-pointing angle quotation mark', cat:'symbols'},
+{char:'›', ent:'&amp;rsaquo;', dec:'&#8250;', hex:'&#x203A;', desc:'Single right-pointing angle quotation mark', cat:'symbols'},
+{char:'€', ent:'&amp;euro;', dec:'&#8364;', hex:'&#x20AC;', desc:'Euro sign', cat:'symbols'},
+{char:'', ent:'&amp;trade;', dec:'&#8482;', hex:'&#x2122;', desc:'Trademark sign', cat:'symbols'},
+{char:'', ent:'&amp;larr;', dec:'', hex:'', desc:'Leftwards arrow', cat:'symbols'},
+{char:'', ent:'&amp;uarr;', dec:'', hex:'', desc:'Upwards arrow', cat:'symbols'},
+{char:'', ent:'&amp;rarr;', dec:'', hex:'', desc:'Rightwards arrow', cat:'symbols'},
+{char:'', ent:'&amp;darr;', dec:'', hex:'', desc:'Downwards arrow', cat:'symbols'},
+{char:'', ent:'&amp;harr;', dec:'', hex:'', desc:'Left right arrow', cat:'symbols'},
+{char:'', ent:'&amp;crarr;', dec:'', hex:'', desc:'Downwards arrow with corner leftwards (carriage return)', cat:'symbols'},
+{char:'◊', ent:'&amp;loz;', dec:'&#9674;', hex:'&#x25CA;', desc:'Lozenge', cat:'symbols'},
+{char:'', ent:'&amp;spades;', dec:'', hex:'', desc:'Black spade suit', cat:'symbols'},
+{char:'', ent:'&amp;clubs;', dec:'', hex:'', desc:'Black club suit', cat:'symbols'},
+{char:'', ent:'&amp;hearts;', dec:'', hex:'', desc:'Black heart suit', cat:'symbols'},
+{char:'', ent:'&amp;diams;', dec:'', hex:'', desc:'Black diamond suit', cat:'symbols'},
+{char:'∀', ent:'&amp;forall;', dec:'&#8704;', hex:'&#x2200;', desc:'For all', cat:'math'},
+{char:'∂', ent:'&amp;part;', dec:'&#8706;', hex:'&#x2202;', desc:'Partial differential', cat:'math'},
+{char:'∃', ent:'&amp;exist;', dec:'&#8707;', hex:'&#x2203;', desc:'There exists', cat:'math'},
+{char:'∅', ent:'&amp;empty;', dec:'&#8709;', hex:'&#x2205;', desc:'Empty set', cat:'math'},
+{char:'∇', ent:'&amp;nabla;', dec:'&#8711;', hex:'&#x2207;', desc:'Nabla (gradient)', cat:'math'},
+{char:'∈', ent:'&amp;isin;', dec:'&#8712;', hex:'&#x2208;', desc:'Element of', cat:'math'},
+{char:'∉', ent:'&amp;notin;', dec:'&#8713;', hex:'&#x2209;', desc:'Not an element of', cat:'math'},
+{char:'∋', ent:'&amp;ni;', dec:'&#8715;', hex:'&#x220B;', desc:'Contains as member', cat:'math'},
+{char:'∏', ent:'&amp;prod;', dec:'&#8719;', hex:'&#x220F;', desc:'N-ary product', cat:'math'},
+{char:'∑', ent:'&amp;sum;', dec:'&#8721;', hex:'&#x2211;', desc:'N-ary summation', cat:'math'},
+{char:'−', ent:'&amp;minus;', dec:'&#8722;', hex:'&#x2212;', desc:'Minus sign', cat:'math'},
+{char:'∗', ent:'&amp;lowast;', dec:'&#8727;', hex:'&#x2217;', desc:'Asterisk operator', cat:'math'},
+{char:'√', ent:'&amp;radic;', dec:'&#8730;', hex:'&#x221A;', desc:'Square root', cat:'math'},
+{char:'∝', ent:'&amp;prop;', dec:'&#8733;', hex:'&#x221D;', desc:'Proportional to', cat:'math'},
+{char:'∞', ent:'&amp;infin;', dec:'&#8734;', hex:'&#x221E;', desc:'Infinity', cat:'math'},
+{char:'∠', ent:'&amp;ang;', dec:'&#8736;', hex:'&#x2220;', desc:'Angle', cat:'math'},
+{char:'∧', ent:'&amp;and;', dec:'&#8743;', hex:'&#x2227;', desc:'Logical AND (wedge)', cat:'math'},
+{char:'∨', ent:'&amp;or;', dec:'&#8744;', hex:'&#x2228;', desc:'Logical OR (vee)', cat:'math'},
+{char:'∩', ent:'&amp;cap;', dec:'&#8745;', hex:'&#x2229;', desc:'Intersection', cat:'math'},
+{char:'∪', ent:'&amp;cup;', dec:'&#8746;', hex:'&#x222A;', desc:'Union', cat:'math'},
+{char:'∫', ent:'&amp;int;', dec:'&#8747;', hex:'&#x222B;', desc:'Integral', cat:'math'},
+{char:'∴', ent:'&amp;there4;', dec:'&#8756;', hex:'&#x2234;', desc:'Therefore', cat:'math'},
+{char:'∼', ent:'&amp;sim;', dec:'&#8764;', hex:'&#x223C;', desc:'Tilde operator (similar to)', cat:'math'},
+{char:'≅', ent:'&amp;cong;', dec:'&#8773;', hex:'&#x2245;', desc:'Approximately equal to', cat:'math'},
+{char:'≈', ent:'&amp;asymp;', dec:'&#8776;', hex:'&#x2248;', desc:'Almost equal to', cat:'math'},
+{char:'≠', ent:'&amp;ne;', dec:'&#8800;', hex:'&#x2260;', desc:'Not equal to', cat:'math'},
+{char:'≡', ent:'&amp;equiv;', dec:'&#8801;', hex:'&#x2261;', desc:'Identical to', cat:'math'},
+{char:'≤', ent:'&amp;le;', dec:'&#8804;', hex:'&#x2264;', desc:'Less-than or equal to', cat:'math'},
+{char:'≥', ent:'&amp;ge;', dec:'&#8805;', hex:'&#x2265;', desc:'Greater-than or equal to', cat:'math'},
+{char:'⊂', ent:'&amp;sub;', dec:'&#8834;', hex:'&#x2282;', desc:'Subset of', cat:'math'},
+{char:'⊃', ent:'&amp;sup;', dec:'&#8835;', hex:'&#x2283;', desc:'Superset of', cat:'math'},
+{char:'⊄', ent:'&amp;nsub;', dec:'&#8836;', hex:'&#x2284;', desc:'Not a subset of', cat:'math'},
+{char:'⊆', ent:'&amp;sube;', dec:'&#8838;', hex:'&#x2286;', desc:'Subset of or equal to', cat:'math'},
+{char:'⊇', ent:'&amp;supe;', dec:'&#8839;', hex:'&#x2287;', desc:'Superset of or equal to', cat:'math'},
+{char:'⊕', ent:'&amp;oplus;', dec:'&#8853;', hex:'&#x2295;', desc:'Circled plus (direct sum)', cat:'math'},
+{char:'⊗', ent:'&amp;otimes;', dec:'&#8855;', hex:'&#x2297;', desc:'Circled times (tensor product)', cat:'math'},
+{char:'⊥', ent:'&amp;perp;', dec:'&#8869;', hex:'&#x22A5;', desc:'Up tack (perpendicular)', cat:'math'},
+{char:'⋅', ent:'&amp;sdot;', dec:'&#8901;', hex:'&#x22C5;', desc:'Dot operator', cat:'math'},
+{char:'Α', ent:'&amp;Alpha;', dec:'&#913;', hex:'&#x391;', desc:'Greek capital letter Alpha', cat:'greek'},
+{char:'Β', ent:'&amp;Beta;', dec:'&#914;', hex:'&#x392;', desc:'Greek capital letter Beta', cat:'greek'},
+{char:'Γ', ent:'&amp;Gamma;', dec:'&#915;', hex:'&#x393;', desc:'Greek capital letter Gamma', cat:'greek'},
+{char:'Δ', ent:'&amp;Delta;', dec:'&#916;', hex:'&#x394;', desc:'Greek capital letter Delta', cat:'greek'},
+{char:'Ε', ent:'&amp;Epsilon;', dec:'&#917;', hex:'&#x395;', desc:'Greek capital letter Epsilon', cat:'greek'},
+{char:'Ζ', ent:'&amp;Zeta;', dec:'&#918;', hex:'&#x396;', desc:'Greek capital letter Zeta', cat:'greek'},
+{char:'Η', ent:'&amp;Eta;', dec:'&#919;', hex:'&#x397;', desc:'Greek capital letter Eta', cat:'greek'},
+{char:'Θ', ent:'&amp;Theta;', dec:'&#920;', hex:'&#x398;', desc:'Greek capital letter Theta', cat:'greek'},
+{char:'Ι', ent:'&amp;Iota;', dec:'&#921;', hex:'&#x399;', desc:'Greek capital letter Iota', cat:'greek'},
+{char:'Κ', ent:'&amp;Kappa;', dec:'&#922;', hex:'&#x39A;', desc:'Greek capital letter Kappa', cat:'greek'},
+{char:'Λ', ent:'&amp;Lambda;', dec:'&#923;', hex:'&#x39B;', desc:'Greek capital letter Lambda', cat:'greek'},
+{char:'Μ', ent:'&amp;Mu;', dec:'&#924;', hex:'&#x39C;', desc:'Greek capital letter Mu', cat:'greek'},
+{char:'Ν', ent:'&amp;Nu;', dec:'&#925;', hex:'&#x39D;', desc:'Greek capital letter Nu', cat:'greek'},
+{char:'Ξ', ent:'&amp;Xi;', dec:'&#926;', hex:'&#x39E;', desc:'Greek capital letter Xi', cat:'greek'},
+{char:'Ο', ent:'&amp;Omicron;', dec:'&#927;', hex:'&#x39F;', desc:'Greek capital letter Omicron', cat:'greek'},
+{char:'Π', ent:'&amp;Pi;', dec:'&#928;', hex:'&#x3A0;', desc:'Greek capital letter Pi', cat:'greek'},
+{char:'Ρ', ent:'&amp;Rho;', dec:'&#929;', hex:'&#x3A1;', desc:'Greek capital letter Rho', cat:'greek'},
+{char:'Σ', ent:'&amp;Sigma;', dec:'&#931;', hex:'&#x3A3;', desc:'Greek capital letter Sigma', cat:'greek'},
+{char:'Τ', ent:'&amp;Tau;', dec:'&#932;', hex:'&#x3A4;', desc:'Greek capital letter Tau', cat:'greek'},
+{char:'Υ', ent:'&amp;Upsilon;', dec:'&#933;', hex:'&#x3A5;', desc:'Greek capital letter Upsilon', cat:'greek'},
+{char:'Φ', ent:'&amp;Phi;', dec:'&#934;', hex:'&#x3A6;', desc:'Greek capital letter Phi', cat:'greek'},
+{char:'Χ', ent:'&amp;Chi;', dec:'&#935;', hex:'&#x3A7;', desc:'Greek capital letter Chi', cat:'greek'},
+{char:'Ψ', ent:'&amp;Psi;', dec:'&#936;', hex:'&#x3A8;', desc:'Greek capital letter Psi', cat:'greek'},
+{char:'Ω', ent:'&amp;Omega;', dec:'&#937;', hex:'&#x3A9;', desc:'Greek capital letter Omega', cat:'greek'},
+{char:'α', ent:'&amp;alpha;', dec:'&#945;', hex:'&#x3B1;', desc:'Greek small letter alpha', cat:'greek'},
+{char:'β', ent:'&amp;beta;', dec:'&#946;', hex:'&#x3B2;', desc:'Greek small letter beta', cat:'greek'},
+{char:'γ', ent:'&amp;gamma;', dec:'&#947;', hex:'&#x3B3;', desc:'Greek small letter gamma', cat:'greek'},
+{char:'δ', ent:'&amp;delta;', dec:'&#948;', hex:'&#x3B4;', desc:'Greek small letter delta', cat:'greek'},
+{char:'ε', ent:'&amp;epsilon;', dec:'&#949;', hex:'&#x3B5;', desc:'Greek small letter epsilon', cat:'greek'},
+{char:'ζ', ent:'&amp;zeta;', dec:'&#950;', hex:'&#x3B6;', desc:'Greek small letter zeta', cat:'greek'},
+{char:'η', ent:'&amp;eta;', dec:'&#951;', hex:'&#x3B7;', desc:'Greek small letter eta', cat:'greek'},
+{char:'θ', ent:'&amp;theta;', dec:'&#952;', hex:'&#x3B8;', desc:'Greek small letter theta', cat:'greek'},
+{char:'ι', ent:'&amp;iota;', dec:'&#953;', hex:'&#x3B9;', desc:'Greek small letter iota', cat:'greek'},
+{char:'κ', ent:'&amp;kappa;', dec:'&#954;', hex:'&#x3BA;', desc:'Greek small letter kappa', cat:'greek'},
+{char:'λ', ent:'&amp;lambda;', dec:'&#955;', hex:'&#x3BB;', desc:'Greek small letter lambda', cat:'greek'},
+{char:'μ', ent:'&amp;mu;', dec:'&#956;', hex:'&#x3BC;', desc:'Greek small letter mu', cat:'greek'},
+{char:'ν', ent:'&amp;nu;', dec:'&#957;', hex:'&#x3BD;', desc:'Greek small letter nu', cat:'greek'},
+{char:'ξ', ent:'&amp;xi;', dec:'&#958;', hex:'&#x3BE;', desc:'Greek small letter xi', cat:'greek'},
+{char:'ο', ent:'&amp;omicron;', dec:'&#959;', hex:'&#x3BF;', desc:'Greek small letter omicron', cat:'greek'},
+{char:'π', ent:'&amp;pi;', dec:'&#960;', hex:'&#x3C0;', desc:'Greek small letter pi', cat:'greek'},
+{char:'ρ', ent:'&amp;rho;', dec:'&#961;', hex:'&#x3C1;', desc:'Greek small letter rho', cat:'greek'},
+{char:'σ', ent:'&amp;sigma;', dec:'&#963;', hex:'&#x3C3;', desc:'Greek small letter sigma', cat:'greek'},
+{char:'τ', ent:'&amp;tau;', dec:'&#964;', hex:'&#x3C4;', desc:'Greek small letter tau', cat:'greek'},
+{char:'υ', ent:'&amp;upsilon;', dec:'&#965;', hex:'&#x3C5;', desc:'Greek small letter upsilon', cat:'greek'},
+{char:'φ', ent:'&amp;phi;', dec:'&#966;', hex:'&#x3C6;', desc:'Greek small letter phi', cat:'greek'},
+{char:'χ', ent:'&amp;chi;', dec:'&#967;', hex:'&#x3C7;', desc:'Greek small letter chi', cat:'greek'},
+{char:'ψ', ent:'&amp;psi;', dec:'&#968;', hex:'&#x3C8;', desc:'Greek small letter psi', cat:'greek'},
+{char:'ω', ent:'&amp;omega;', dec:'&#969;', hex:'&#x3C9;', desc:'Greek small letter omega', cat:'greek'},
+];
+
+let currentCat = 'all';
+
+document.querySelectorAll('.tab').forEach(tab => {
+tab.addEventListener('click', function() {
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+this.classList.add('active');
+currentCat = this.dataset.cat;
+filterTable();
+});
+});
+
+function filterTable() {
+const q = document.getElementById('searchInput').value.toLowerCase().trim();
+const tbody = document.getElementById('entityTable');
+tbody.innerHTML = '';
+let count = 0;
+
+entities.forEach(e => {
+if (currentCat !== 'all' && e.cat !== currentCat) return;
+if (q && !e.ent.toLowerCase().includes(q) && !e.desc.toLowerCase().includes(q) && !e.dec.toLowerCase().includes(q) && !e.hex.toLowerCase().includes(q) && e.char.toLowerCase().includes(q) === false) return;
+if (q && !e.ent.toLowerCase().includes(q) && !e.desc.toLowerCase().includes(q) && !e.dec.toLowerCase().includes(q) && !e.hex.toLowerCase().includes(q) && !e.char.toLowerCase().includes(q)) return;
+
+count++;
+const tr = document.createElement('tr');
+tr.innerHTML = `<td class="ent-char">${e.char}</td><td class="ent-name">${e.ent}</td><td class="ent-code">${e.dec}</td><td class="ent-code">${e.hex}</td><td class="ent-desc">${e.desc}</td>`;
+tbody.appendChild(tr);
+});
+
+document.getElementById('entityCount').textContent = `Showing ${count} entities`;
+}
+
+filterTable();
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

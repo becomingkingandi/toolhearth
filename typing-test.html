@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>Free Typing Test — Check Your WPM Speed &amp; Accuracy</title>
+<meta name="description" content="Test your typing speed and accuracy with a 60-second timed test. Get your WPM, accuracy percentage, and character count.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/typing-test">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="Free Typing Test — Check Your WPM Speed &amp; Accuracy">
+<meta property="og:description" content="Test your typing speed and accuracy with a 60-second timed test. Get your WPM, accuracy percentage, and character count.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/typing-test">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Typing Test — Check Your WPM Speed &amp; Accuracy">
+<meta name="twitter:description" content="Test your typing speed and accuracy with a 60-second timed test. Get your WPM, accuracy percentage, and character count.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free Typing Test \u2014 Check Your WPM Speed & Accuracy","description":"Test your typing speed and accuracy with a 60-second timed test. Get your WPM, accuracy percentage, and character count.","url":"https://toolhearth.com/typing-test","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Typing Test","item":"https://toolhearth.com/typing-test"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <span class="current">Typing Test</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="typing-test" data-category="utility">
+<div class="workbench-kicker"><span>ToolHearth Utility</span><span>Module / TYPING-TEST</span></div>
+<div class="container">
+        <h1>Typing Test</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+        <div class="controls">
+            <select id="categorySelect">
+                <option value="">— Select Category —</option>
+            </select>
+            <button id="restartBtn" class="btn btn-secondary">Restart</button>
+        </div>
+
+        <div class="timer" id="timerDisplay">60s</div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="label">WPM</div>
+                <div class="value" id="wpmStat">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Raw WPM</div>
+                <div class="value" id="rawWpmStat">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Accuracy</div>
+                <div class="value" id="accStat">100%</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Chars</div>
+                <div class="value" id="charStat">0</div>
+            </div>
+        </div>
+
+        <div class="text-display" id="textDisplay"></div>
+
+        <textarea class="text-input" id="textInput" placeholder="Type here when the timer starts…" rows="1" disabled></textarea>
+
+        <div class="actions">
+            <button id="startBtn" class="btn btn-primary">▶ Start Test</button>
+        </div>
+
+        <footer>Free Typing Test — Improve your speed and accuracy</footer>
+    </div>
+
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal">
+            <h2>Test Complete!</h2>
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="label">WPM</div>
+                    <div class="value accent-green" id="modalWpm">0</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">Accuracy</div>
+                    <div class="value" id="modalAcc">0%</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">Time</div>
+                    <div class="value" id="modalTime">60s</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">Characters</div>
+                    <div class="value" id="modalChars">0</div>
+                </div>
+            </div>
+            <button id="modalRestartBtn" class="btn btn-primary">Try Again</button>
+<script>
+    (function(){
+        'use strict';
+
+        // ── Text Samples ──────────────────────────────────────────────
+        const texts = {
+            tech: [
+                'The only way to learn a new programming language is by writing programs in it. Practice is the key to mastery in software development.',
+                'An algorithm is a precise sequence of instructions for solving a problem. Every piece of code is built on algorithms and data structures working together.',
+                'In the world of technology, change is the only constant. Innovations emerge daily, reshaping how we communicate, work, and live.',
+                'Debugging is twice as hard as writing the code in the first place. Therefore, if you write code as cleverly as possible, you are by definition not smart enough to debug it.',
+                'Open source software is built on collaboration and transparency. When developers share code freely, the entire ecosystem advances faster than any single company could achieve alone.'
+            ],
+            nature: [
+                'The forest awakens with the first light of dawn. Dew clings to every leaf as birds begin their morning chorus among the towering pines.',
+                'Rivers carve their paths through ancient stone over millennia, shaping valleys and canyons with patient persistence that outlasts mountains.',
+                'In the depths of the ocean, life thrives in total darkness. Strange creatures bioluminesce, creating an underwater galaxy of living light.',
+                'A single seed contains the blueprint of an entire tree. From that tiny beginning, roots spread deep and branches reach for the sun over decades.',
+                'The desert at night reveals a sky unpolluted by city lights, where every star burns with clarity and the Milky Way pours across the darkness like a river of diamonds.'
+            ],
+            business: [
+                'Successful businesses are built on solving real problems for real people. The most valuable companies are those that make life easier or better for their customers.',
+                'Effective leadership is not about being in charge. It is about taking care of those in your charge and empowering them to do their best work every day.',
+                'In business, your brand is what people say about you when you are not in the room. Reputation is built through consistent delivery of quality and trust.',
+                'Innovation distinguishes between a leader and a follower. Companies that fail to adapt to changing markets risk being left behind by more agile competitors.',
+                'The customer experience is the new marketing battleground. In an era of endless choice, how you make people feel determines whether they return.'
+            ],
+            literature: [
+                'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.',
+                'All happy families are alike; each unhappy family is unhappy in its own way. This simple observation captures the complexity of human relationships.',
+                'Call me Ishmael. Some years ago, having little or no money in my purse, I thought I would sail about a little and see the watery part of the world.',
+                'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness. It was the spring of hope and the winter of despair.',
+                'So we beat on, boats against the current, borne back ceaselessly into the past. The green light stretches across the water, a dream forever out of reach.'
+            ],
+            random: [
+                'A watched pot never boils, but a clock watched seems to slow down. Time has a curious way of behaving differently depending on our attention.',
+                'The average person walks the equivalent of five times around the Earth in a lifetime. Every step counts, even when the destination is just the kitchen.',
+                'Bananas are technically berries, but strawberries are not. Nature has a quirky classification system that often defies common sense and expectation.',
+                'Human beings share about sixty percent of their DNA with bananas. This surprising genetic overlap reminds us of the deep connections across all life on Earth.',
+                'Octopuses have three hearts, blue blood, and nine brains. One heart stops beating when they swim, which explains why these creatures prefer crawling along the ocean floor.'
+            ]
+        };
+
+        // ── DOM refs ──────────────────────────────────────────────────
+        const categorySelect = document.getElementById('categorySelect');
+        const textDisplay = document.getElementById('textDisplay');
+        const textInput = document.getElementById('textInput');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const wpmStat = document.getElementById('wpmStat');
+        const rawWpmStat = document.getElementById('rawWpmStat');
+        const accStat = document.getElementById('accStat');
+        const charStat = document.getElementById('charStat');
+        const modal = document.getElementById('resultsModal');
+        const modalWpm = document.getElementById('modalWpm');
+        const modalAcc = document.getElementById('modalAcc');
+        const modalTime = document.getElementById('modalTime');
+        const modalChars = document.getElementById('modalChars');
+        const modalRestartBtn = document.getElementById('modalRestartBtn');
+
+        // ── State ─────────────────────────────────────────────────────
+        let currentText = '';
+        let charNodes = [];
+        let timer = null;
+        let timeLeft = 60;
+        let isRunning = false;
+        let isFinished = false;
+        let startTime = null;
+        let totalKeystrokes = 0;
+        let correctKeystrokes = 0;
+        let incorrectKeystrokes = 0;
+        let currentIndex = 0;
+
+        // ── Populate categories ──────────────────────────────────────
+        const categoryLabels = {
+            tech: 'Technology',
+            nature: 'Nature',
+            business: 'Business',
+            literature: 'Literature',
+            random: 'Random'
+        };
+
+        Object.keys(texts).forEach(key => {
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = categoryLabels[key] || key;
+            categorySelect.appendChild(opt);
+        });
+
+        // ── Helpers ───────────────────────────────────────────────────
+        function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function renderText(text) {
+            textDisplay.innerHTML = '';
+            charNodes = [];
+            for (let i = 0; i < text.length; i++) {
+                const span = document.createElement('span');
+                span.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+                if (text[i] === ' ') span.className = 'untyped space';
+                else span.className = 'untyped';
+                textDisplay.appendChild(span);
+                charNodes.push(span);
+            }
+            if (charNodes.length > 0) {
+                charNodes[0].classList.add('current');
+            }
+            textDisplay.scrollTop = 0;
+        }
+
+        function resetState() {
+            if (timer) { clearInterval(timer); timer = null; }
+            isRunning = false;
+            isFinished = false;
+            timeLeft = 60;
+            totalKeystrokes = 0;
+            correctKeystrokes = 0;
+            incorrectKeystrokes = 0;
+            currentIndex = 0;
+            startTime = null;
+            timerDisplay.textContent = '60s';
+            timerDisplay.className = 'timer';
+            wpmStat.textContent = '0';
+            rawWpmStat.textContent = '0';
+            accStat.textContent = '100%';
+            charStat.textContent = '0';
+            textInput.value = '';
+            textInput.disabled = true;
+            textInput.placeholder = 'Select a category and press Start…';
+            startBtn.textContent = '▶ Start Test';
+            modal.classList.remove('active');
+        }
+
+        function loadRandomText(category) {
+            const pool = texts[category];
+            if (!pool) return '';
+            let t = pickRandom(pool);
+            // avoid consecutive repeats if possible
+            if (t === currentText && pool.length > 1) {
+                t = pickRandom(pool);
+            }
+            return t;
+        }
+
+        function loadText() {
+            const cat = categorySelect.value;
+            if (!cat) {
+                textDisplay.innerHTML = '<span class="untyped">Please select a category above.</span>';
+                return;
+            }
+            currentText = loadRandomText(cat);
+            renderText(currentText);
+        }
+
+        function startTest() {
+            const cat = categorySelect.value;
+            if (!cat) {
+                categorySelect.focus();
+                return;
+            }
+
+            loadText();
+            resetState();
+            modal.classList.remove('active');
+
+            isRunning = true;
+            timeLeft = 60;
+            currentIndex = 0;
+            startTime = Date.now();
+            textInput.disabled = false;
+            textInput.value = '';
+            textInput.placeholder = 'Start typing…';
+            textInput.focus();
+            startBtn.textContent = ' Testing…';
+
+            // Reset char highlighting
+            charNodes.forEach((n, i) => {
+                n.className = 'untyped';
+                if (i === 0) n.classList.add('current');
+            });
+            textDisplay.scrollTop = 0;
+
+            totalKeystrokes = 0;
+            correctKeystrokes = 0;
+            incorrectKeystrokes = 0;
+
+            timer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft + 's';
+                if (timeLeft <= 10) timerDisplay.className = 'timer danger';
+                else if (timeLeft <= 20) timerDisplay.className = 'timer warning';
+                else timerDisplay.className = 'timer';
+
+                if (timeLeft <= 0) {
+                    endTest();
+                }
+            }, 1000);
+
+            updateStats();
+        }
+
+        function endTest() {
+            isRunning = false;
+            isFinished = true;
+            if (timer) { clearInterval(timer); timer = null; }
+            textInput.disabled = true;
+            startBtn.textContent = '▶ Start Test';
+            timerDisplay.textContent = '0s';
+            timerDisplay.className = 'timer danger';
+
+            const elapsed = Math.max((Date.now() - startTime) / 1000 / 60, 1/60);
+            const wordsTyped = correctKeystrokes / 5;
+            const totalWords = totalKeystrokes / 5;
+            const accuracy = totalKeystrokes > 0 ? (correctKeystrokes / totalKeystrokes) * 100 : 0;
+
+            const finalWpm = Math.round(wordsTyped / elapsed);
+            const finalRawWpm = Math.round(totalWords / elapsed);
+            const finalAcc = Math.round(accuracy);
+
+            // Update results modal
+            modalWpm.textContent = finalWpm;
+            modalAcc.textContent = finalAcc + '%';
+            modalTime.textContent = '60s';
+            modalChars.textContent = correctKeystrokes;
+            modal.classList.add('active');
+
+            // Also update live stats one last time
+            wpmStat.textContent = finalWpm;
+            rawWpmStat.textContent = finalRawWpm;
+            accStat.textContent = finalAcc + '%';
+            charStat.textContent = correctKeystrokes;
+        }
+
+        function updateStats() {
+            if (!isRunning && !isFinished) return;
+            const elapsed = Math.max((Date.now() - startTime) / 1000 / 60, 1/60);
+            const wordsTyped = correctKeystrokes / 5;
+            const totalWords = totalKeystrokes / 5;
+            const accuracy = totalKeystrokes > 0 ? (correctKeystrokes / totalKeystrokes) * 100 : 0;
+
+            wpmStat.textContent = Math.round(wordsTyped / elapsed);
+            rawWpmStat.textContent = Math.round(totalWords / elapsed);
+            accStat.textContent = Math.round(accuracy) + '%';
+            charStat.textContent = correctKeystrokes;
+        }
+
+        function handleInput() {
+            if (!isRunning || isFinished) return;
+
+            const val = textInput.value;
+            const typedLen = val.length;
+
+            // If they deleted, reset everything
+            if (typedLen < currentIndex) {
+                // Re-highlight from the deletion point
+                for (let i = typedLen; i < charNodes.length; i++) {
+                    charNodes[i].className = 'untyped';
+                }
+                if (typedLen < charNodes.length) {
+                    charNodes[typedLen].classList.add('current');
+                }
+                currentIndex = typedLen;
+                // Don't penalize for deletions
+                updateStats();
+                return;
+            }
+
+            // Process new characters
+            const newChars = val.slice(currentIndex);
+            for (let i = 0; i < newChars.length; i++) {
+                const idx = currentIndex + i;
+                if (idx >= charNodes.length) break;
+
+                const typedChar = newChars[i];
+                const expectedChar = currentText[idx];
+                const isCorrect = typedChar === expectedChar;
+
+                totalKeystrokes++;
+                if (isCorrect) {
+                    correctKeystrokes++;
+                    charNodes[idx].className = 'correct';
+                } else {
+                    incorrectKeystrokes++;
+                    charNodes[idx].className = 'incorrect';
+                }
+
+                // Remove current marker from this char
+                charNodes[idx].classList.remove('current');
+                // Set current on next char
+                if (idx + 1 < charNodes.length) {
+                    charNodes[idx + 1].classList.add('current');
+                }
+
+                currentIndex = idx + 1;
+
+                // Auto-scroll the text display
+                if (idx > 0 && idx % 5 === 0) {
+                    const active = charNodes[idx];
+                    if (active) {
+                        const rect = active.getBoundingClientRect();
+                        const containerRect = textDisplay.getBoundingClientRect();
+                        if (rect.bottom > containerRect.bottom - 30) {
+                            textDisplay.scrollTop += rect.height + 4;
+                        }
+                    }
+                }
+            }
+
+            // Check if they finished the text
+            if (currentIndex >= charNodes.length) {
+                endTest();
+                return;
+            }
+
+            updateStats();
+        }
+
+        function restart() {
+            modal.classList.remove('active');
+            if (timer) { clearInterval(timer); timer = null; }
+            const cat = categorySelect.value;
+            if (cat) {
+                currentText = loadRandomText(cat);
+                renderText(currentText);
+            } else {
+                textDisplay.innerHTML = '<span class="untyped">Please select a category above.</span>';
+            }
+            resetState();
+        }
+
+        // ── Event listeners ───────────────────────────────────────────
+        categorySelect.addEventListener('change', function() {
+            if (isRunning || isFinished) {
+                if (!confirm('Changing the category will reset the current test. Continue?')) {
+                    this.value = this.dataset.prev || '';
+                    return;
+                }
+            }
+            this.dataset.prev = this.value;
+            restart();
+        });
+
+        startBtn.addEventListener('click', startTest);
+
+        restartBtn.addEventListener('click', restart);
+
+        modalRestartBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+            restart();
+        });
+
+        textInput.addEventListener('input', handleInput);
+
+        // Prevent paste in input
+        textInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+        });
+
+        // Keyboard shortcut: Ctrl+Enter or Cmd+Enter to start
+        textInput.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                if (!isRunning && !isFinished) startTest();
+            }
+        });
+
+        // Click on text display focuses the input
+        textDisplay.addEventListener('click', function() {
+            if (isRunning && !isFinished) textInput.focus();
+        });
+
+        // ── Init ──────────────────────────────────────────────────────
+        // Select first category by default
+        categorySelect.value = 'tech';
+        categorySelect.dataset.prev = 'tech';
+        currentText = loadRandomText('tech');
+        renderText(currentText);
+        resetState();
+    })();
+    </script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

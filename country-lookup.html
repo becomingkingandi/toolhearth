@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>Country Lookup — Find Country Information &amp; Flags</title>
+<meta name="description" content="Look up 50+ countries with flag emoji, capital, currency, and calling code. Search and filter by any field.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/country-lookup">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="Country Lookup — Find Country Information &amp; Flags">
+<meta property="og:description" content="Look up 50+ countries with flag emoji, capital, currency, and calling code. Search and filter by any field.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/country-lookup">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Country Lookup — Find Country Information &amp; Flags">
+<meta name="twitter:description" content="Look up 50+ countries with flag emoji, capital, currency, and calling code. Search and filter by any field.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Country Lookup \u2014 Find Country Information & Flags","description":"Look up 50+ countries with flag emoji, capital, currency, and calling code. Search and filter by any field.","url":"https://toolhearth.com/country-lookup","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Country Lookup","item":"https://toolhearth.com/country-lookup"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#generators">Generators</a><span class="sep">/</span>
+  <span class="current">Country Lookup</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="country-lookup" data-category="generators">
+<div class="workbench-kicker"><span>Generators</span><span>Module / COUNTRY-LOOKUP</span></div>
+<h1>Country Lookup</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+<div class="container">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search by name, capital, currency, code..." oninput="filterCountries()" autofocus>
+  </div>
+  <div class="count" id="countDisplay">Showing 50 countries</div>
+  <ul class="country-list" id="countryList"></ul>
+  <div class="detail-card" id="detailCard">
+<script>
+const COUNTRIES = [
+  {name:"United States",capital:"Washington, D.C.",currency:"USD ($)",calling:"+1",flag:""},
+  {name:"Canada",capital:"Ottawa",currency:"CAD ($)",calling:"+1",flag:""},
+  {name:"United Kingdom",capital:"London",currency:"GBP (£)",calling:"+44",flag:""},
+  {name:"Germany",capital:"Berlin",currency:"EUR (€)",calling:"+49",flag:""},
+  {name:"France",capital:"Paris",currency:"EUR (€)",calling:"+33",flag:""},
+  {name:"Italy",capital:"Rome",currency:"EUR (€)",calling:"+39",flag:""},
+  {name:"Spain",capital:"Madrid",currency:"EUR (€)",calling:"+34",flag:""},
+  {name:"Portugal",capital:"Lisbon",currency:"EUR (€)",calling:"+351",flag:""},
+  {name:"Netherlands",capital:"Amsterdam",currency:"EUR (€)",calling:"+31",flag:""},
+  {name:"Belgium",capital:"Brussels",currency:"EUR (€)",calling:"+32",flag:""},
+  {name:"Switzerland",capital:"Bern",currency:"CHF",calling:"+41",flag:""},
+  {name:"Sweden",capital:"Stockholm",currency:"SEK (kr)",calling:"+46",flag:""},
+  {name:"Norway",capital:"Oslo",currency:"NOK (kr)",calling:"+47",flag:""},
+  {name:"Denmark",capital:"Copenhagen",currency:"DKK (kr)",calling:"+45",flag:""},
+  {name:"Finland",capital:"Helsinki",currency:"EUR (€)",calling:"+358",flag:""},
+  {name:"Poland",capital:"Warsaw",currency:"PLN (zł)",calling:"+48",flag:""},
+  {name:"Russia",capital:"Moscow",currency:"RUB (₽)",calling:"+7",flag:""},
+  {name:"China",capital:"Beijing",currency:"CNY (¥)",calling:"+86",flag:""},
+  {name:"Japan",capital:"Tokyo",currency:"JPY (¥)",calling:"+81",flag:""},
+  {name:"South Korea",capital:"Seoul",currency:"KRW (₩)",calling:"+82",flag:""},
+  {name:"India",capital:"New Delhi",currency:"INR (₹)",calling:"+91",flag:""},
+  {name:"Indonesia",capital:"Jakarta",currency:"IDR (Rp)",calling:"+62",flag:""},
+  {name:"Thailand",capital:"Bangkok",currency:"THB (฿)",calling:"+66",flag:""},
+  {name:"Vietnam",capital:"Hanoi",currency:"VND (₫)",calling:"+84",flag:""},
+  {name:"Singapore",capital:"Singapore",currency:"SGD ($)",calling:"+65",flag:""},
+  {name:"Malaysia",capital:"Kuala Lumpur",currency:"MYR (RM)",calling:"+60",flag:""},
+  {name:"Philippines",capital:"Manila",currency:"PHP (₱)",calling:"+63",flag:""},
+  {name:"Australia",capital:"Canberra",currency:"AUD ($)",calling:"+61",flag:""},
+  {name:"New Zealand",capital:"Wellington",currency:"NZD ($)",calling:"+64",flag:""},
+  {name:"Brazil",capital:"Brasília",currency:"BRL (R$)",calling:"+55",flag:""},
+  {name:"Argentina",capital:"Buenos Aires",currency:"ARS ($)",calling:"+54",flag:""},
+  {name:"Mexico",capital:"Mexico City",currency:"MXN ($)",calling:"+52",flag:""},
+  {name:"South Africa",capital:"Pretoria",currency:"ZAR (R)",calling:"+27",flag:""},
+  {name:"Nigeria",capital:"Abuja",currency:"NGN (₦)",calling:"+234",flag:""},
+  {name:"Egypt",capital:"Cairo",currency:"EGP (£)",calling:"+20",flag:""},
+  {name:"Kenya",capital:"Nairobi",currency:"KES (KSh)",calling:"+254",flag:""},
+  {name:"Turkey",capital:"Ankara",currency:"TRY (₺)",calling:"+90",flag:""},
+  {name:"United Arab Emirates",capital:"Abu Dhabi",currency:"AED (د.إ)",calling:"+971",flag:""},
+  {name:"Saudi Arabia",capital:"Riyadh",currency:"SAR (﷼)",calling:"+966",flag:""},
+  {name:"Israel",capital:"Jerusalem",currency:"ILS (₪)",calling:"+972",flag:""},
+  {name:"Pakistan",capital:"Islamabad",currency:"PKR (₨)",calling:"+92",flag:""},
+  {name:"Bangladesh",capital:"Dhaka",currency:"BDT (৳)",calling:"+880",flag:""},
+  {name:"Greece",capital:"Athens",currency:"EUR (€)",calling:"+30",flag:""},
+  {name:"Ireland",capital:"Dublin",currency:"EUR (€)",calling:"+353",flag:""},
+  {name:"Czech Republic",capital:"Prague",currency:"CZK (Kč)",calling:"+420",flag:""},
+  {name:"Romania",capital:"Bucharest",currency:"RON (lei)",calling:"+40",flag:""},
+  {name:"Ukraine",capital:"Kyiv",currency:"UAH (₴)",calling:"+380",flag:""},
+  {name:"Colombia",capital:"Bogotá",currency:"COP ($)",calling:"+57",flag:""},
+  {name:"Chile",capital:"Santiago",currency:"CLP ($)",calling:"+56",flag:""},
+  {name:"Peru",capital:"Lima",currency:"PEN (S/)",calling:"+51",flag:""}
+];
+
+function filterCountries() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const list = document.getElementById('countryList');
+  const countDisplay = document.getElementById('countDisplay');
+  const detail = document.getElementById('detailCard');
+  detail.style.display = 'none';
+
+  const filtered = q ? COUNTRIES.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.capital.toLowerCase().includes(q) ||
+    c.currency.toLowerCase().includes(q) ||
+    c.calling.includes(q) ||
+    c.flag.includes(q)
+  ) : COUNTRIES;
+
+  countDisplay.textContent = `Showing ${filtered.length} country${filtered.length!==1?'ies':'y'}`;
+  list.innerHTML = '';
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="no-results">No countries match your search.</div>';
+    return;
+  }
+  filtered.forEach(c => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="flag">${c.flag}</span><span class="name">${c.name}</span>`;
+    li.onclick = () => showDetail(c);
+    list.appendChild(li);
+  });
+}
+
+function showDetail(c) {
+  const card = document.getElementById('detailCard');
+  card.style.display = 'block';
+  card.innerHTML = `
+    <div class="flag-big">${c.flag}</div>
+    <h2>${c.name}</h2>
+    <div class="info-row"><span class="label">Capital</span><span class="value">${c.capital}</span></div>
+    <div class="info-row"><span class="label">Currency</span><span class="value">${c.currency}</span></div>
+    <div class="info-row"><span class="label">Calling Code</span><span class="value">${c.calling}</span></div>
+    <div class="info-row"><span class="label">Flag Emoji</span><span class="value" style="font-size:1.3rem">${c.flag}</span></div>
+    <button class="close-btn" onclick="document.getElementById('detailCard').style.display='none'">Close</button>
+  `;
+  card.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+filterCountries();
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/qr-generator.html" class="cat-link" data-tool="qr-generator">QR Code Generator</a>
+    <a href="/random-number.html" class="cat-link" data-tool="random-number">Random Number Generator</a>
+    <a href="/random-quote.html" class="cat-link" data-tool="random-quote">Random Quote Generator</a>
+    <a href="/random-fact.html" class="cat-link" data-tool="random-fact">Random Fact Generator</a>
+    <a href="/random-name-generator.html" class="cat-link" data-tool="random-name-generator">Random Name Generator</a>
+    <a href="/password-generator.html" class="cat-link" data-tool="password-generator">Password Generator</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

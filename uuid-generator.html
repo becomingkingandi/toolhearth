@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>UUID Generator — Generate UUID v4 Identifiers Online</title>
+<meta name="description" content="Generate random UUID v4 identifiers. Supports batch generation of 1, 5, 10, or 25 UUIDs at once with uppercase/lowercase option.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/uuid-generator">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="UUID Generator — Generate UUID v4 Identifiers Online">
+<meta property="og:description" content="Generate random UUID v4 identifiers. Supports batch generation of 1, 5, 10, or 25 UUIDs at once with uppercase/lowercase option.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/uuid-generator">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UUID Generator — Generate UUID v4 Identifiers Online">
+<meta name="twitter:description" content="Generate random UUID v4 identifiers. Supports batch generation of 1, 5, 10, or 25 UUIDs at once with uppercase/lowercase option.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"UUID Generator \u2014 Generate UUID v4 Identifiers Online","description":"Generate random UUID v4 identifiers. Supports batch generation of 1, 5, 10, or 25 UUIDs at once with uppercase/lowercase option.","url":"https://toolhearth.com/uuid-generator","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"UUID Generator","item":"https://toolhearth.com/uuid-generator"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#developer-tools">Developer Tools</a><span class="sep">/</span>
+  <span class="current">UUID Generator</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="uuid-generator" data-category="developer-tools">
+<div class="workbench-kicker"><span>Developer Tools</span><span>Module / UUID-GENERATOR</span></div>
+<div class="container">
+<h1>UUID Generator</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+<p class="sub">Generate UUID v4 identifiers</p>
+<div class="card">
+<div class="uuid-display" id="uuidDisplay">Click Generate</div>
+<div class="uuid-list" id="uuidList"></div>
+<div class="controls">
+<div class="field">
+<label>Quantity</label>
+<select id="countSelect">
+<option value="1">1</option>
+<option value="5">5</option>
+<option value="10">10</option>
+<option value="25">25</option>
+</select>
+</div>
+</div>
+<div class="toggle-row">
+<div class="toggle" id="caseToggle">
+<div class="knob"></div>
+</div>
+<div class="toggle-label">Case: <span id="caseLabel">UPPERCASE</span></div>
+</div>
+<div class="btn-group">
+<button class="btn" id="generateBtn">Generate</button>
+<button class="btn btn-outline" id="copyBtn">Copy</button>
+</div>
+</div>
+</div>
+<footer>UUID Generator</footer>
+<div class="toast" id="toast"></div>
+<script>
+let uppercase=true;
+const uuidDisplay=document.getElementById('uuidDisplay');
+const uuidList=document.getElementById('uuidList');
+const countSelect=document.getElementById('countSelect');
+const caseToggle=document.getElementById('caseToggle');
+const caseLabel=document.getElementById('caseLabel');
+const generateBtn=document.getElementById('generateBtn');
+const copyBtn=document.getElementById('copyBtn');
+const toast=document.getElementById('toast');
+
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000)}
+function uuidv4(){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&0x3|0x8)).toString(16)})}
+function formatUUID(u){return uppercase?u.toUpperCase():u.toLowerCase()}
+function generate(){
+const count=parseInt(countSelect.value);
+const uuids=[];
+for(let i=0;i<count;i++)uuids.push(formatUUID(uuidv4()));
+if(count===1){uuidDisplay.textContent=uuids[0];uuidList.classList.remove('show');uuidDisplay.style.display='flex'}
+else{uuidDisplay.style.display='none';uuidList.innerHTML=uuids.map(u=>'<div class="uuid-item">'+u+'</div>').join('');uuidList.classList.add('show')}
+showToast('Generated '+count+' UUID'+(count>1?'s':''));
+}
+function copyAll(){
+let text;
+const count=parseInt(countSelect.value);
+if(count===1){text=uuidDisplay.textContent;if(text==='Click Generate'){showToast('Nothing to copy');return}}
+else{const items=uuidList.querySelectorAll('.uuid-item');if(!items.length){showToast('Nothing to copy');return};text=Array.from(items).map(el=>el.textContent).join('\n')}
+navigator.clipboard.writeText(text).then(()=>showToast('Copied!')).catch(()=>showToast('Copied!'))
+}
+
+generateBtn.addEventListener('click',generate);
+copyBtn.addEventListener('click',copyAll);
+caseToggle.addEventListener('click',()=>{
+uppercase=!uppercase;caseToggle.classList.toggle('active');
+caseLabel.textContent=uppercase?'UPPERCASE':'lowercase';
+const count=parseInt(countSelect.value);
+if((count===1&&uuidDisplay.textContent!=='Click Generate')||uuidList.querySelector('.uuid-item')){
+let currentIds;
+if(count===1)currentIds=[uuidDisplay.textContent];else currentIds=Array.from(uuidList.querySelectorAll('.uuid-item')).map(el=>el.textContent);
+const reformatted=currentIds.map(u=>formatUUID(u));
+if(count===1){uuidDisplay.textContent=reformatted[0]}else{
+uuidList.innerHTML=reformatted.map(u=>'<div class="uuid-item">'+u+'</div>').join('')}
+}
+});
+countSelect.addEventListener('change',()=>{
+if(uuidList.classList.contains('show')||uuidDisplay.textContent!=='Click Generate')generate();
+});
+// init
+caseToggle.classList.add('active');caseLabel.textContent='UPPERCASE';
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+<aside class="commercial-funnel" aria-label="Recommended next step">
+  <div>
+    <span class="commercial-eyebrow">Recommended next step</span>
+    <h2>Build on your result</h2>
+    <p>Compare tools for publishing, marketing, and growing your work.</p>
+  </div>
+  <a class="commercial-cta" href="/affiliate-best-ai-marketing-tools.html" data-commercial-cta="affiliate-best-ai-marketing-tools">Explore the guide</a>
+</aside>
+<div class="ad-slot" data-ad-slot="tool-after-content" hidden aria-hidden="true"></div>
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/seo-meta-generator.html" class="cat-link" data-tool="seo-meta-generator">SEO Meta Tag Generator</a>
+    <a href="/json-formatter.html" class="cat-link" data-tool="json-formatter">JSON Formatter</a>
+    <a href="/yaml-json-converter.html" class="cat-link" data-tool="yaml-json-converter">YAML to JSON Converter</a>
+    <a href="/sql-formatter.html" class="cat-link" data-tool="sql-formatter">SQL Formatter</a>
+    <a href="/markdown-preview.html" class="cat-link" data-tool="markdown-preview">Markdown Preview</a>
+    <a href="/regex-tester.html" class="cat-link" data-tool="regex-tester">Regex Tester</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

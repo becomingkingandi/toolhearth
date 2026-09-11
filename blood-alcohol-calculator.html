@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>BAC Calculator — Blood Alcohol Content Estimator (Widmark Formula)</title>
+<meta name="description" content="Estimate your blood alcohol content based on drinks consumed, weight, and time. Uses the Widmark formula with legal limit indicators.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/blood-alcohol-calculator">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="BAC Calculator — Blood Alcohol Content Estimator (Widmark Formula)">
+<meta property="og:description" content="Estimate your blood alcohol content based on drinks consumed, weight, and time. Uses the Widmark formula with legal limit indicators.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/blood-alcohol-calculator">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BAC Calculator — Blood Alcohol Content Estimator (Widmark Formula)">
+<meta name="twitter:description" content="Estimate your blood alcohol content based on drinks consumed, weight, and time. Uses the Widmark formula with legal limit indicators.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BAC Calculator \u2014 Blood Alcohol Content Estimator (Widmark Formula)","description":"Estimate your blood alcohol content based on drinks consumed, weight, and time. Uses the Widmark formula with legal limit indicators.","url":"https://toolhearth.com/blood-alcohol-calculator","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Blood Alcohol Calculator","item":"https://toolhearth.com/blood-alcohol-calculator"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/#calculators">Calculators</a><span class="sep">/</span>
+  <span class="current">Blood Alcohol Calculator</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="blood-alcohol-calculator" data-category="calculators">
+<div class="workbench-kicker"><span>Calculators</span><span>Module / BLOOD-ALCOHOL-CALCULATOR</span></div>
+<div class="container">
+  <h1> <span>BAC</span>Calculator</h1>
+
+<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+  <div class="card">
+    <h2>Drinking Info</h2>
+    <div class="input-grid">
+      <div class="input-group">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Weight (lbs)</label>
+        <input type="number" id="weight" value="180" min="80" max="500" step="1">
+      </div>
+      <div class="input-group">
+        <label>Number of Drinks</label>
+        <input type="number" id="drinks" value="3" min="0" max="50" step="0.5">
+      </div>
+      <div class="input-group">
+        <label>Drink Type</label>
+        <select id="drinkType">
+          <option value="beer">Beer (5% ABV)</option>
+          <option value="wine">Wine (12% ABV)</option>
+          <option value="liquor">Liquor (40% ABV)</option>
+        </select>
+      </div>
+      <div class="input-group full">
+        <label>Drink Size</label>
+        <select id="drinkSizeType">
+          <option value="standard">Standard (1 drink)</option>
+          <option value="custom">Custom (oz)</option>
+        </select>
+      </div>
+      <div class="input-group full" id="customSizeWrap" style="display:none;">
+        <label>Custom Drink Size (oz per drink)</label>
+        <input type="number" id="customOz" value="12" min="0.1" max="128" step="0.5">
+      </div>
+      <div class="input-group full">
+        <label>Hours Since First Drink</label>
+        <input type="number" id="hours" value="1" min="0" max="24" step="0.25">
+      </div>
+    </div>
+    <button id="calcBtn">Calculate BAC</button>
+  </div>
+
+  <div class="card">
+    <h2>Results</h2>
+
+    <div class="bac-display green" id="bacDisplay">
+      <div class="label">Estimated Blood Alcohol Content</div>
+      <div class="value" id="bacValue">0.000%</div>
+      <div class="status" id="bacStatus">Under legal limit</div>
+    </div>
+
+    <div class="bar-container">
+      <div class="bar-label">
+        <span>0.00%</span>
+        <span>0.08% (limit)</span>
+        <span>0.15%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill under" id="bacBar" style="width:0%"></div>
+      </div>
+      <div class="bar-markers">
+        <div class="marker" style="left:53.33%"><span>0.08%</span></div>
+        <div class="marker" style="left:100%"><span>0.15%</span></div>
+      </div>
+    </div>
+
+    <div class="result-grid" style="margin-top:16px;">
+      <div class="result-item">
+        <div class="label">Alcohol Consumed</div>
+        <div class="value accent" id="alcoholGrams">0 g</div>
+      </div>
+      <div class="result-item">
+        <div class="label">Hours Until Zero BAC</div>
+        <div class="value accent" id="hoursToZero">0 hrs</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <span class="lbl">Legal Limit (US)</span>
+      <span class="val" style="color:#ff9500;">0.08%</span>
+    </div>
+    <div class="info-row">
+      <span class="lbl">Widmark Factor (r)</span>
+      <span class="val" id="widmarkFactor">0.73</span>
+    </div>
+    <div class="info-row">
+      <span class="lbl">Status</span>
+      <span class="val" id="legalStatus" style="color:#4cd964;">Under limit </span>
+    </div>
+
+    <div class="legal-note">
+      <strong>Disclaimer:</strong>This calculator provides estimates only. BAC depends on many factors including metabolism, food intake, and individual physiology. Do not drink and drive.
+ </div>
+  </div>
+
+  <footer>Free Blood Alcohol Content Calculator — Widmark Formula</footer>
+</div>
+
+<script>
+(function() {
+  const genderEl = document.getElementById('gender');
+  const weightEl = document.getElementById('weight');
+  const drinksEl = document.getElementById('drinks');
+  const drinkTypeEl = document.getElementById('drinkType');
+  const drinkSizeTypeEl = document.getElementById('drinkSizeType');
+  const customOzEl = document.getElementById('customOz');
+  const customSizeWrap = document.getElementById('customSizeWrap');
+  const hoursEl = document.getElementById('hours');
+  const calcBtn = document.getElementById('calcBtn');
+
+  const bacValue = document.getElementById('bacValue');
+  const bacStatus = document.getElementById('bacStatus');
+  const bacDisplay = document.getElementById('bacDisplay');
+  const bacBar = document.getElementById('bacBar');
+  const alcoholGrams = document.getElementById('alcoholGrams');
+  const hoursToZero = document.getElementById('hoursToZero');
+  const widmarkFactor = document.getElementById('widmarkFactor');
+  const legalStatus = document.getElementById('legalStatus');
+
+  // Standard drink alcohol content by type
+  const ABV = { beer: 0.05, wine: 0.12, liquor: 0.40 };
+  const STD_OZ = { beer: 12, wine: 5, liquor: 1.5 };
+
+  drinkSizeTypeEl.addEventListener('change', function() {
+    customSizeWrap.style.display = this.value === 'custom' ? 'block' : 'none';
+  });
+
+  function calc() {
+    const gender = genderEl.value;
+    const weight = parseFloat(weightEl.value) || 180;
+    const numDrinks = parseFloat(drinksEl.value) || 0;
+    const drinkType = drinkTypeEl.value;
+    const hours = parseFloat(hoursEl.value) || 0;
+    const sizeMode = drinkSizeTypeEl.value;
+
+    // Widmark factor
+    const r = gender === 'male' ? 0.73 : 0.66;
+    widmarkFactor.textContent = r.toFixed(2);
+
+    // Alcohol per drink in grams
+    let ozPerDrink;
+    if (sizeMode === 'standard') {
+      ozPerDrink = STD_OZ[drinkType];
+    } else {
+      ozPerDrink = parseFloat(customOzEl.value) || 12;
+    }
+    const abv = ABV[drinkType];
+    const ethanolOz = ozPerDrink * abv;
+    const alcoholPerDrinkG = ethanolOz * 23.36;
+    const totalAlcoholG = alcoholPerDrinkG * numDrinks;
+
+    alcoholGrams.textContent = totalAlcoholG.toFixed(1) + ' g';
+
+    // Widmark formula: BAC% = A / (W * r * 4.536) - 0.015 * H
+    // A = total alcohol in grams, W = weight in lbs, r = Widmark factor
+    // 4.536 = 0.4536 * 10 (lb-to-kg * g/dL conversion)
+    // 0.015 = elimination rate per hour
+    const bacPctCorrect = Math.max(0, totalAlcoholG / (weight * r * 4.536) - 0.015 * hours);
+
+    bacValue.textContent = bacPctCorrect.toFixed(3) + '%';
+
+    bacDisplay.className = 'bac-display';
+    bacBar.className = 'bar-fill';
+
+    if (bacPctCorrect < 0.08) {
+      bacDisplay.classList.add('green');
+      bacBar.classList.add('under');
+      bacStatus.textContent = ' Under legal limit (0.08%)';
+      legalStatus.textContent = 'Under limit ';
+      legalStatus.style.color = '#4cd964';
+    } else if (bacPctCorrect <= 0.15) {
+      bacDisplay.classList.add('yellow');
+      bacBar.classList.add('at');
+      bacStatus.textContent = ' Over legal limit — Do not drive';
+      legalStatus.textContent = 'Over limit ';
+      legalStatus.style.color = '#ff9500';
+    } else {
+      bacDisplay.classList.add('red');
+      bacBar.classList.add('over');
+      bacStatus.textContent = ' High BAC — Serious impairment risk';
+      legalStatus.textContent = 'High BAC ';
+      legalStatus.style.color = '#ff3b30';
+    }
+
+    // Bar: scale 0 to 0.20 (max displayed)
+    const barPct = Math.min(100, (bacPctCorrect / 0.20) * 100);
+    bacBar.style.width = barPct + '%';
+
+    // Hours until zero BAC (elimination rate: 0.015% per hour)
+    if (bacPctCorrect > 0) {
+      const hrs = Math.ceil(bacPctCorrect / 0.015 * 10) / 10;
+      hoursToZero.textContent = hrs + ' hrs';
+    } else {
+      hoursToZero.textContent = '0 hrs';
+    }
+  }
+
+  calcBtn.addEventListener('click', calc);
+  calc();
+})();
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+
+<section class="card related-box" aria-labelledby="related-tools">
+  <h2 id="related-tools">Related Tools</h2>
+  <p class="text-muted">More tools in the same category that people often use next.</p>
+  <div class="cat-grid">
+    <a href="/bmi-calculator.html" class="cat-link" data-tool="bmi-calculator">BMI Calculator</a>
+    <a href="/body-fat-calculator.html" class="cat-link" data-tool="body-fat-calculator">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html" class="cat-link" data-tool="bmr-calculator">BMR Calculator</a>
+    <a href="/calorie-calculator.html" class="cat-link" data-tool="calorie-calculator">Calorie Calculator</a>
+    <a href="/macro-calculator.html" class="cat-link" data-tool="macro-calculator">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html" class="cat-link" data-tool="ideal-weight-calculator">Ideal Weight Calculator</a>
+  </div>
+</section>
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>

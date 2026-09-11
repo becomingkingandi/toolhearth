@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a4b2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- toolhearth.com -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/hc-design.css">
+<link rel="stylesheet" href="/tool-suite.css">
+<title>White Screen Tool — Full Screen Color Display</title>
+<meta name="description" content="Display any color full-screen on your monitor. Preset colors, custom color picker, and automatic slideshow mode.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://toolhearth.com/white-screen">
+<meta property="og:site_name" content="toolhearth.com">
+<meta property="og:title" content="White Screen Tool — Full Screen Color Display">
+<meta property="og:description" content="Display any color full-screen on your monitor. Preset colors, custom color picker, and automatic slideshow mode.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolhearth.com/white-screen">
+<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="White Screen Tool — Full Screen Color Display">
+<meta name="twitter:description" content="Display any color full-screen on your monitor. Preset colors, custom color picker, and automatic slideshow mode.">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"White Screen Tool \u2014 Full Screen Color Display","description":"Display any color full-screen on your monitor. Preset colors, custom color picker, and automatic slideshow mode.","url":"https://toolhearth.com/white-screen","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"White Screen","item":"https://toolhearth.com/white-screen"}]}}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
+    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/#converters">Converters</a>
+      <a href="/#developer-tools">Dev Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="container" id="main-content">
+<div class="breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <span class="current">White Screen</span>
+</div>
+<div class="tool-content tool-workbench" data-tool="white-screen" data-category="utility">
+<div class="workbench-kicker"><span>ToolHearth Utility</span><span>Module / WHITE-SCREEN</span></div>
+<h1 class="sr-only">White Screen Tool — Full Screen Color Display</h1>
+<div id="panel">
+  <div id="panel-inner">
+    <div class="section">
+      <span class="label">Presets</span>
+      <button class="clr-btn" data-color="#ffffff">White</button>
+      <button class="clr-btn" data-color="#000000">Black</button>
+      <button class="clr-btn" data-color="#ff0000">Red</button>
+      <button class="clr-btn" data-color="#00ff00">Green</button>
+      <button class="clr-btn" data-color="#0000ff">Blue</button>
+      <button class="clr-btn" data-color="#ffff00">Yellow</button>
+      <button class="clr-btn" data-color="#800080">Purple</button>
+      <button class="clr-btn" data-color="#ffa500">Orange</button>
+      <button class="clr-btn" data-color="#ff69b4">Pink</button>
+      <button class="clr-btn" data-color="#808080">Gray</button>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="section">
+      <span class="label">Pick</span>
+      <input type="color" id="color-picker" value="#ffffff">
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="section">
+      <span id="hex-display">#FFFFFF</span>
+      <button class="action-btn" id="copy-btn">Copy Hex</button>
+      <button class="action-btn" id="slideshow-btn">Start Slideshow</button>
+    </div>
+  </div>
+</div>
+
+<footer>Free Full-Screen Color Tool — Great for monitors, testing, pranks</footer>
+
+<script>
+(function() {
+  const body = document.body;
+  const hexDisplay = document.getElementById('hex-display');
+  const colorPicker = document.getElementById('color-picker');
+  const copyBtn = document.getElementById('copy-btn');
+  const slideshowBtn = document.getElementById('slideshow-btn');
+
+  let slideshowTimer = null;
+  let slideshowColors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#800080', '#ffa500', '#ff69b4', '#ffffff', '#000000', '#808080'];
+  let slideshowIndex = 0;
+  let slideshowActive = false;
+
+  function setColor(hex) {
+    body.style.background = hex;
+    hexDisplay.textContent = hex.toUpperCase();
+    colorPicker.value = hex;
+  }
+
+  // render hex value used by the page: strip # from display
+  function setColorFromPicker(hex) {
+    body.style.background = hex;
+    hexDisplay.textContent = hex.toUpperCase();
+  }
+
+  // preset button clicks
+  document.querySelectorAll('.clr-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (slideshowActive) stopSlideshow();
+      setColor(this.getAttribute('data-color'));
+    });
+  });
+
+  // color picker
+  colorPicker.addEventListener('input', function() {
+    if (slideshowActive) stopSlideshow();
+    setColorFromPicker(this.value);
+  });
+
+  // copy hex
+  copyBtn.addEventListener('click', function() {
+    var hex = hexDisplay.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(hex).then(function() {
+        flashCopied();
+      }).catch(function() {
+        fallbackCopy(hex);
+      });
+    } else {
+      fallbackCopy(hex);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flashCopied(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  function flashCopied() {
+    var orig = copyBtn.textContent;
+    copyBtn.textContent = 'Copied!';
+    copyBtn.classList.add('copied');
+    setTimeout(function() {
+      copyBtn.textContent = orig;
+      copyBtn.classList.remove('copied');
+    }, 1500);
+  }
+
+  // slideshow
+  slideshowBtn.addEventListener('click', function() {
+    if (slideshowActive) {
+      stopSlideshow();
+    } else {
+      startSlideshow();
+    }
+  });
+
+  function startSlideshow() {
+    slideshowActive = true;
+    slideshowBtn.textContent = 'Stop Slideshow';
+    slideshowBtn.classList.add('active');
+    slideshowIndex = 0;
+    setColor(slideshowColors[slideshowIndex]);
+    slideshowTimer = setInterval(function() {
+      slideshowIndex = (slideshowIndex + 1) % slideshowColors.length;
+      setColor(slideshowColors[slideshowIndex]);
+    }, 3000);
+  }
+
+  function stopSlideshow() {
+    slideshowActive = false;
+    slideshowBtn.textContent = 'Start Slideshow';
+    slideshowBtn.classList.remove('active');
+    if (slideshowTimer) {
+      clearInterval(slideshowTimer);
+      slideshowTimer = null;
+    }
+  }
+
+  // init
+  setColor('#ffffff');
+})();
+</script>
+<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+</div>
+</div><!-- /container -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+  <div class="footer-col">
+    <h4>Calculators</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Converters</h4>
+    <a href="/unit-converter.html">Unit Converter</a>
+    <a href="/currency-converter.html">Currency Converter</a>
+    <a href="/inches-to-feet.html">Inches to Feet</a>
+    <a href="/km-to-miles.html">KM to Miles</a>
+    <a href="/mm-to-inches.html">MM to Inches</a>
+    <a href="/temperature-converter.html">Temperature Converter</a>
+    <a href="/timezone-converter.html">Timezone Converter</a>
+    <a href="/text-case-converter.html">Text Case Converter</a>
+  </div>
+  <div class="footer-col">
+    <h4>Developer Tools</h4>
+    <a href="/ascii-table.html">ASCII Table</a>
+    <a href="/regex-tester.html">Regex Tester</a>
+    <a href="/uuid-generator.html">UUID Generator</a>
+    <a href="/jwt-decoder.html">JWT Decoder</a>
+    <a href="/html-preview.html">HTML Preview</a>
+    <a href="/diff-checker.html">Diff Checker</a>
+    <a href="/csv-viewer.html">CSV Viewer</a>
+    <a href="/mime-types.html">MIME Types Reference</a>
+  </div>
+  <div class="footer-col">
+    <h4>Generators</h4>
+    <a href="/qr-generator.html">QR Code Generator</a>
+    <a href="/random-number.html">Random Number Generator</a>
+    <a href="/random-quote.html">Random Quote Generator</a>
+    <a href="/random-fact.html">Random Fact Generator</a>
+    <a href="/random-name-generator.html">Random Name Generator</a>
+    <a href="/password-generator.html">Password Generator</a>
+    <a href="/list-randomizer.html">List Randomizer</a>
+    <a href="/decision-maker.html">Decision Maker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Timers & Clocks</h4>
+    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+    <a href="/timer.html">Timer</a>
+    <a href="/stopwatch.html">Stopwatch</a>
+    <a href="/metronome.html">Metronome</a>
+    <a href="/world-clock.html">World Clock</a>
+    <a href="/countdown-timer.html">Countdown Timer</a>
+  </div>
+  <div class="footer-col">
+    <h4>Health & Fitness</h4>
+    <a href="/bmi-calculator.html">BMI Calculator</a>
+    <a href="/calorie-calculator.html">Calorie Calculator</a>
+    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+    <a href="/bmr-calculator.html">BMR Calculator</a>
+    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+    <a href="/macro-calculator.html">Macro Calculator</a>
+    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+    <a href="/sleep-calculator.html">Sleep Calculator</a>
+  </div>
+  <div class="footer-col">
+    <h4>Money Pages</h4>
+    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+    <a href="/template-marketplace.html">Template Marketplace</a>
+    <a href="/pdf-compress.html">PDF Compress</a>
+    <a href="/pdf-to-word.html">PDF to Word</a>
+    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+    <a href="/retirement-calculator.html">Retirement Calculator</a>
+  </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+
+      <nav class="footer-trust" aria-label="Company and legal">
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <a href="/">Tools</a>
+  <a href="/#calculators">Calc</a>
+  <a href="/#generators">Generate</a>
+  <a href="/blog/">Learn</a>
+</nav>
+<script src="/analytics.js" defer></script>
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  if (!header || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = header.dataset.menuOpen !== "true";
+    header.dataset.menuOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    header.dataset.menuOpen = "false";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+})();
+</script>
+<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
+</body>
+</html>
