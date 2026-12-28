@@ -30,7 +30,11 @@ jobs:
           echo "$(wc -l < now.txt) pages in the sitemap, $(wc -l < new.txt) new"
           if [ -s new.txt ]; then
             jq -Rn --arg host toolhearth.com --arg key 965cbfee3398563c39507042e0f02a0b '{host:$host,key:$key,keyLocation:("https://"+$host+"/"+$key+".txt"),urlList:[inputs]}' new.txt > body.json
-            code=$(curl -sS -o reply.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+            for wait in 0 60 180 300; do
+              sleep $wait
+              code=$(curl -sS -o reply.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+              [ "$code" = 403 ] || break
+            done
             echo "IndexNow answered $code"; cat reply.txt
             case "$code" in 200|202) ;; *) exit 1 ;; esac
           fi
