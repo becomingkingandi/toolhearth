@@ -58,9 +58,6 @@
 <div class="top">
   <h1><a href="index.html" style="color:var(--muted);text-decoration:none"></a>{ } JSON Formatter</h1>
 
-<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
-<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
-<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
   <div class="actions">
     <button onclick="format()">Format</button>
     <button onclick="minify()">Minify</button>
@@ -168,9 +165,6 @@ function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 input.addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey) && e.key==='Enter') format(); });
 input.addEventListener('input', () => { charCount.textContent = `${input.value.length} chars`; });
 </script>
-<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
-<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
-<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
 
 <aside class="commercial-funnel" aria-label="Recommended next step">
   <div>
@@ -180,7 +174,6 @@ input.addEventListener('input', () => { charCount.textContent = `${input.value.l
   </div>
   <a class="commercial-cta" href="/affiliate-best-ai-marketing-tools.html" data-commercial-cta="affiliate-best-ai-marketing-tools">Explore the guide</a>
 </aside>
-<div class="ad-slot" data-ad-slot="tool-after-content" hidden aria-hidden="true"></div>
 
 
 <section class="card related-box" aria-labelledby="related-tools">
@@ -314,5 +307,6 @@ input.addEventListener('input', () => { charCount.textContent = `${input.value.l
   }));
 })();
 </script>
+<script src="/ads.js" defer></script>
 </body>
 </html>

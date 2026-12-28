@@ -643,7 +643,6 @@ def make_commercial_funnel(slug, category):
   </div>
   <a class="commercial-cta" href="/{html_escape(target)}.html" data-commercial-cta="{html_escape(target)}">Explore the guide</a>
 </aside>
-<div class="ad-slot" data-ad-slot="tool-after-content" hidden aria-hidden="true"></div>
 '''
 
 FOOTER = f'''</div><!-- /container -->
@@ -665,6 +664,7 @@ FOOTER = f'''</div><!-- /container -->
   <a href="/blog/">Learn</a>
 </nav>
 <script src="/analytics.js" defer></script>
+<script src="/ads.js" defer></script>
 <script>
 (() => {{
   const header = document.querySelector(".site-header");
