@@ -19,14 +19,14 @@
 <meta property="og:description" content="Read the ToolHearth privacy policy to learn what information we collect, how it is used, and how browser-based tools protect your data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolhearth.com/privacy">
-<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image" content="https://toolhearth.com/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy — toolhearth.com">
 <meta name="twitter:description" content="Read the ToolHearth privacy policy to learn what information we collect, how it is used, and how browser-based tools protect your data.">
-<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy \u2014 toolhearth.com","description":"Read the ToolHearth privacy policy to learn what information we collect, how it is used, and how browser-based tools protect your data.","url":"https://toolhearth.com/privacy","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://toolhearth.com/privacy"}]}}</script>
 
 </head>
@@ -56,48 +56,24 @@
 <div class="workbench-kicker"><span>ToolHearth Utility</span><span>Module / PRIVACY</span></div>
 <div class="container" style="max-width:800px">
 <h1>Privacy Policy</h1>
-<p><strong>Last updated: August 12, 2026</strong></p>
+<p><strong>Last updated: December 28, 2026</strong></p>
 
-<h2>1. Information We Collect</h2>
-<p>We collect the following information:</p>
+<h2>1. What we collect</h2>
 <ul>
-<li><strong>Usage data:</strong> Pages visited, time on site, clicks (via Google Analytics)</li>
-<li><strong>Email addresses:</strong> Only if you voluntarily subscribe to our newsletter</li>
-<li><strong>Device/browser info:</strong> Browser type, OS, IP address (for analytics)</li>
+<li><strong>Your email address,</strong> only if you sign up or write to us.</li>
+<li><strong>Page visits and button clicks,</strong> counted by Vercel Web Analytics, which does not use cookies. We use it to see which tools people need.</li>
+<li><strong>Technical data</strong> such as IP address and browser type, kept briefly by our hosting company to run and protect the site.</li>
 </ul>
-
-<h2>2. How We Use Your Data</h2>
-<ul>
-<li>To provide and improve our tools</li>
-<li>To send you newsletter content (if subscribed)</li>
-<li>To display personalized ads (via Google AdSense)</li>
-<li>To analyze site usage and performance</li>
-</ul>
-
+<h2>2. What stays on your device</h2>
+<p>Most tools work in your browser and do not send us what you type. Tools that look something up, such as weather, currency or DNS, send that request to the service that has the answer.</p>
 <h2>3. Cookies</h2>
-<p>We use cookies for analytics and ad personalization. A banner on first visit lets you control this.</p>
-
-<h2>4. Third-Party Services</h2>
-<ul>
-<li><strong>Google Analytics</strong> — anonymized usage tracking</li>
-<li><strong>Google AdSense</strong> — contextual ads</li>
-<li><strong>Email service provider</strong> — newsletter delivery</li>
-</ul>
-
-<h2>5. Data Retention</h2>
-<ul>
-<li>Analytics: 14 months</li>
-<li>Email list: Until you unsubscribe</li>
-<li>Cookies: 1 year</li>
-</ul>
-
-<h2>6. Your Rights</h2>
-<ul>
-<li>Unsubscribe from email anytime (link in every email)</li>
-<li>Request data deletion: privacy@toolhearth.com</li>
-<li>Opt out of personalized ads in your Google account</li>
-</ul>
-
+<p>ToolHearth does not set advertising cookies today. If we add an ad network that uses them, we will update this page first and ask for consent where the law requires it.</p>
+<h2>4. Ads and affiliate links</h2>
+<p>Ads on ToolHearth are for our own companies and are labeled. Some pages may use affiliate links. Those pages say so at the top. The company you visit may use its own cookies to credit the sale to us.</p>
+<h2>5. Who we share with</h2>
+<p>Email signups are stored in the contact system of Nyvolz, one of our companies. Our hosting company processes visits. We do not sell your information.</p>
+<h2>6. Your choices</h2>
+<p>You can unsubscribe at any time, and you can ask us to show or delete what we hold about you.</p>
 <h2>7. Contact</h2>
 <p>Questions: <a href="mailto:privacy@toolhearth.com">privacy@toolhearth.com</a></p>
 <p>Mail: 3800 Camp Creek Pkwy, Building 1400, Ste 116B #63, Atlanta, GA 30331, USA</p>
@@ -105,10 +81,6 @@
 </div>
 </div>
 
-<div id="cookie-consent" style="position:fixed;bottom:0;left:0;right:0;background:#ffffff;color:#fff;padding:16px;z-index:10000;border-top:1px solid #333;font-size:13px;display:none">
-  <div style="max-width:1200px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <span>We use a cookie to remember this choice. By continuing, you agree to our <a href="/privacy.html" style="color:#d97706">Privacy Policy</a>.</span>
-    <button id="cookie-accept" style="padding:6px 16px;background:#d97706;border:none;color:#fff;border-radius:4px;cursor:pointer;font-size:13px;white-space:nowrap">Accept All</button>
 <script>
 const emailForm = document.getElementById("email-form");
 if (emailForm) {
@@ -185,20 +157,7 @@ if (contactForm) {
   });
 }
 
-const cookieConsent = document.getElementById("cookie-consent");
-const cookieAccept = document.getElementById("cookie-accept");
-if (cookieConsent && cookieAccept && !document.cookie.includes("consent=yes")) {
-  cookieConsent.style.display = "flex";
-  cookieAccept.onclick = function() {
-    document.cookie = "consent=yes; path=/; max-age=31536000";
-    cookieConsent.style.display = "none";
-  };
-}
 </script>
-
-
-</div>
-</div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">

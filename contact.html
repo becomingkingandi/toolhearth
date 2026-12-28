@@ -19,14 +19,14 @@
 <meta property="og:description" content="Contact toolhearth. Send us feedback, feature requests, or bug reports.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolhearth.com/contact">
-<meta property="og:image" content="https://toolhearth.com/social-preview.svg">
+<meta property="og:image" content="https://toolhearth.com/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact — toolhearth.com">
 <meta name="twitter:description" content="Contact toolhearth. Send us feedback, feature requests, or bug reports.">
-<meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
+<meta name="twitter:image" content="https://toolhearth.com/social-preview.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact \u2014 toolhearth.com","description":"Contact toolhearth. Send us feedback, feature requests, or bug reports.","url":"https://toolhearth.com/contact","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://toolhearth.com/contact"}]}}</script>
 
 </head>
@@ -82,10 +82,6 @@
 </div>
 </div>
 
-<div id="cookie-consent" style="position:fixed;bottom:0;left:0;right:0;background:#ffffff;color:#fff;padding:16px;z-index:10000;border-top:1px solid #333;font-size:13px;display:none">
-  <div style="max-width:1200px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <span>We use a cookie to remember this choice. By continuing, you agree to our <a href="/privacy.html" style="color:#d97706">Privacy Policy</a>.</span>
-    <button id="cookie-accept" style="padding:6px 16px;background:#d97706;border:none;color:#fff;border-radius:4px;cursor:pointer;font-size:13px;white-space:nowrap">Accept All</button>
 <script>
 const emailForm = document.getElementById("email-form");
 if (emailForm) {
@@ -162,20 +158,7 @@ if (contactForm) {
   });
 }
 
-const cookieConsent = document.getElementById("cookie-consent");
-const cookieAccept = document.getElementById("cookie-accept");
-if (cookieConsent && cookieAccept && !document.cookie.includes("consent=yes")) {
-  cookieConsent.style.display = "flex";
-  cookieAccept.onclick = function() {
-    document.cookie = "consent=yes; path=/; max-age=31536000";
-    cookieConsent.style.display = "none";
-  };
-}
 </script>
-
-
-</div>
-</div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
