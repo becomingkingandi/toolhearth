@@ -95,7 +95,7 @@ async function fetchAPOD(dateStr){
     const r=await fetch(url,{signal:AbortSignal.timeout(12000)});
     if(!r.ok){const e=await r.json();throw new Error(e.msg||e.error?.message||'Error')}
     const d=await r.json();renderAPOD(d);
-  }catch(e){showStatus('Error: '+e.message);spinner.style.display='none'}
+  }catch(e){showStatus('NASA\'s picture service is not answering right now. You can see today\'s picture on NASA\'s own site: ');const l=document.createElement('a');l.href='https://apod.nasa.gov/apod/astropix.html';l.rel='noopener';l.textContent='apod.nasa.gov';spinner.parentElement.append(l);spinner.style.display='none'}
 }
 
 function renderAPOD(d){
