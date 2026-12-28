@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Investment Returns Calculator</title>
 <meta name="description" content="Estimate investment growth, annual returns, and future portfolio value with a free investment returns calculator.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -64,13 +65,13 @@
 
 <div class="card">
   <div class="tabs">
-    <div class="tab active" data-tab="lump-sum">Lump Sum</div>
-    <div class="tab" data-tab="dca">Dollar-Cost Avg</div>
-    <div class="tab" data-tab="compare">Compare Both</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-tab="lump-sum">Lump Sum</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="dca">Dollar-Cost Avg</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="compare">Compare Both</div>
   </div>
 
   <!-- Lump Sum Tab -->
-  <div class="tab-content active" id="tab-lump-sum">
+  <div class="tab-content active needs-active" id="tab-lump-sum">
     <div class="grid">
       <div class="field"><label>Initial Investment ($)</label><input type="number" id="lsPrincipal" value="50000" min="0" step="1000"></div>
       <div class="field"><label>Annual Return Rate (%)</label><input type="number" id="lsRate" value="8" step="0.25" min="0" max="100"></div>
@@ -93,7 +94,7 @@
   </div>
 
   <!-- DCA Tab -->
-  <div class="tab-content" id="tab-dca">
+  <div class="tab-content needs-active" id="tab-dca">
     <div class="grid">
       <div class="field"><label>Monthly Investment ($)</label><input type="number" id="dcaMonthly" value="500" min="0" step="50"></div>
       <div class="field"><label>Annual Return Rate (%)</label><input type="number" id="dcaRate" value="8" step="0.25" min="0" max="100"></div>
@@ -117,7 +118,7 @@
   </div>
 
   <!-- Compare Tab -->
-  <div class="tab-content" id="tab-compare">
+  <div class="tab-content needs-active" id="tab-compare">
     <div class="grid">
       <div class="field"><label>Lump Sum ($)</label><input type="number" id="cmpLump" value="50000" min="0" step="1000"></div>
       <div class="field"><label>Monthly DCA ($)</label><input type="number" id="cmpMonthly" value="500" min="0" step="50"></div>

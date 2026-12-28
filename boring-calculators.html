@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Calculator.net Style — 24 Free Online Calculators</title>
 <meta name="description" content="24 free online calculators across math, health, finance, conversion, and misc categories. BMI, loan, compound interest, and more.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -58,11 +59,11 @@
   <p class="subtitle">20+ free online calculators — accurate, no ads, no fluff. All run client-side.</p>
 
   <div class="tabs">
-    <div class="tab active" data-cat="math">Math</div>
-    <div class="tab" data-cat="health">Health</div>
-    <div class="tab" data-cat="finance">Finance</div>
-    <div class="tab" data-cat="conversion">Conversion</div>
-    <div class="tab" data-cat="misc">Misc</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-cat="math">Math</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-cat="health">Health</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-cat="finance">Finance</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-cat="conversion">Conversion</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-cat="misc">Misc</div>
   </div>
 
   <div id="calculators"></div>

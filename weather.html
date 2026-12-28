@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Weather Now — Current Temperature &amp; Conditions</title>
 <meta name="description" content="Get your current local weather based on your location. Shows temperature, wind speed, and conditions using free weather data.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -67,9 +68,9 @@
 </div>
 
 <div class="card">
-  <div class="status-msg" id="statusMsg">Getting your location...</div>
-  <div class="spinner" id="spinner"></div>
-  <div class="error-msg" id="errorMsg"></div>
+  <div class="status-msg needs-active" id="statusMsg">Getting your location...</div>
+  <div class="spinner needs-active" id="spinner"></div>
+  <div class="error-msg needs-active" id="errorMsg"></div>
 
   <div id="weatherDisplay" style="display:none">
     <div class="location-name" id="locationName"></div>

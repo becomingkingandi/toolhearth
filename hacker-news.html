@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Hacker News Reader — Top Stories, New, Show &amp; Ask</title>
 <meta name="description" content="Browse the latest Hacker News stories. Filter by top, new, show, and ask categories. Free HN reader.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -62,10 +63,10 @@
 <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
   <div class="subtitle">Top stories from the HN community</div>
   <div class="tabs">
-    <div class="tab active" data-endpoint="topstories">Top</div>
-    <div class="tab" data-endpoint="newstories">New</div>
-    <div class="tab" data-endpoint="showstories">Show</div>
-    <div class="tab" data-endpoint="askstories">Ask</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-endpoint="topstories">Top</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-endpoint="newstories">New</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-endpoint="showstories">Show</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-endpoint="askstories">Ask</div>
   </div>
   <div class="loading" id="loading">
     <div class="spinner"></div>

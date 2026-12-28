@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Country Lookup — Find Country Information &amp; Flags</title>
 <meta name="description" content="Look up 50+ countries with flag emoji, capital, currency, and calling code. Search and filter by any field.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -135,7 +136,7 @@ function filterCountries() {
     c.flag.includes(q)
   ) : COUNTRIES;
 
-  countDisplay.textContent = `Showing ${filtered.length} country${filtered.length!==1?'ies':'y'}`;
+  countDisplay.textContent = `Showing ${filtered.length} ${filtered.length!==1?'countries':'country'}`;
   list.innerHTML = '';
   if (filtered.length === 0) {
     list.innerHTML = '<div class="no-results">No countries match your search.</div>';

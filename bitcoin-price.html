@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Bitcoin Price — Live BTC, ETH &amp; SOL Prices</title>
 <meta name="description" content="Live cryptocurrency prices for Bitcoin, Ethereum, and Solana. Shows 24h change, high/low, and auto-refresh every 60 seconds.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -66,8 +67,8 @@
   <span class="auto-badge" id="autoBadge">Auto-refresh in 60s</span>
 </div>
 
-<div class="spinner" id="spinner"></div>
-<div class="error-msg" id="errorMsg"></div>
+<div class="spinner needs-active" id="spinner"></div>
+<div class="error-msg needs-active" id="errorMsg"></div>
 
 <div class="coin-grid" id="coinGrid" style="display:none">
   <div class="coin-card" id="btcCard">

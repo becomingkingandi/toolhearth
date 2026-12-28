@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Final Grade Calculator — What You Need on Your Final Exam</title>
 <meta name="description" content="Calculate the grade you need on your final exam to achieve your desired course grade. Two modes: what you need and what-if scoring.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -62,10 +63,10 @@
 <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
     <div class="card">
       <div class="tabs">
-        <div class="tab active" onclick="switchMode('need', this)">What I Need</div>
-        <div class="tab" onclick="switchMode('overall', this)">What If Score</div>
+        <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" onclick="switchMode('need', this)">What I Need</div>
+        <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" onclick="switchMode('overall', this)">What If Score</div>
       </div>
-      <div id="mode-need" class="mode-content active">
+      <div id="mode-need" class="mode-content active needs-active">
         <div class="input-group"><label>Current Grade (%)</label><input type="number" id="current1" value="85" min="0" max="100" step="0.1" oninput="calcNeed()"></div>
         <div class="input-group"><label>Desired Grade (%)</label><input type="number" id="desired" value="90" min="0" max="100" step="0.1" oninput="calcNeed()"></div>
         <div class="input-group"><label>Final Exam Weight (%)</label><input type="number" id="weight1" value="30" min="0" max="100" step="0.1" oninput="calcNeed()"></div>
@@ -75,7 +76,7 @@
           <div class="sub" id="needSub">Study hard!</div>
         </div>
       </div>
-      <div id="mode-overall" class="mode-content">
+      <div id="mode-overall" class="mode-content needs-active">
         <div class="input-group"><label>Current Grade (%)</label><input type="number" id="current2" value="85" min="0" max="100" step="0.1" oninput="calcOverall()"></div>
         <div class="input-group"><label>Final Exam Score (%)</label><input type="number" id="examScore" value="90" min="0" max="100" step="0.1" oninput="calcOverall()"></div>
         <div class="input-group"><label>Final Exam Weight (%)</label><input type="number" id="weight2" value="30" min="0" max="100" step="0.1" oninput="calcOverall()"></div>

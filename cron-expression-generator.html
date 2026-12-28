@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Cron Expression Generator — Visual Cron Job Builder</title>
 <meta name="description" content="Generate cron expressions visually with drop-down menus for minute, hour, day, month, and weekday. Also parses existing expressions.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -63,12 +64,12 @@
 <p class="subtitle">Build and parse cron expressions</p>
 
 <div class="tabs">
-<div class="tab active" data-tab="generator">Generator</div>
-<div class="tab" data-tab="parser">Parser</div>
-<div class="tab" data-tab="reference">Reference</div>
+<div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-tab="generator">Generator</div>
+<div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="parser">Parser</div>
+<div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="reference">Reference</div>
 </div>
 
-<div class="tab-content active" id="tab-generator">
+<div class="tab-content active needs-active" id="tab-generator">
 <div class="card">
 <h2>Build Cron Expression</h2>
 <div class="form-row">
@@ -102,7 +103,7 @@
 </div>
 </div>
 
-<div class="tab-content" id="tab-parser">
+<div class="tab-content needs-active" id="tab-parser">
 <div class="card">
 <h2>Parse Cron Expression</h2>
 <div class="parser-row">
@@ -114,7 +115,7 @@
 </div>
 </div>
 
-<div class="tab-content" id="tab-reference">
+<div class="tab-content needs-active" id="tab-reference">
 <div class="card">
 <h2>Common Cron Expressions</h2>
 <table class="ref-table">

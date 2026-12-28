@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Typography Tester — Preview Fonts &amp; Text Styles</title>
 <meta name="description" content="Test and preview typography with adjustable font weight, size, line-height, letter-spacing, and alignment. Live text preview.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -94,7 +95,7 @@
 
         <label>Text Color</label>
         <div class="color-grid" id="textColors">
-          <button aria-label="Colour #e4e6ef" style="background:#e4e6ef" data-color="#e4e6ef"></button>
+          <button aria-label="Colour #111113" style="background:#111113" data-color="#111113"></button>
           <button aria-label="Colour #ffffff" style="background:#ffffff" data-color="#ffffff"></button>
           <button aria-label="Colour #818cf8" style="background:#818cf8" data-color="#818cf8"></button>
           <button aria-label="Colour #f472b6" style="background:#f472b6" data-color="#f472b6"></button>
@@ -115,7 +116,7 @@
 
 Typography is the craft of arranging type to make written language legible, readable, and visually appealing. Good typography establishes a strong visual hierarchy and provides a great reading experience.</textarea>
         </div>
-        <div class="meta" id="metaDisplay">Font: Inter · 400 · 24px · 1.6 line-height · #e4e6ef
+        <div class="meta" id="metaDisplay">Font: Inter · 400 · 24px · 1.6 line-height · #111113
 <script>
     const weights = ['Thin','ExtraLight','Light','Regular','Medium','SemiBold','Bold','ExtraBold','Black'];
     const preview = document.getElementById('previewText');
@@ -127,7 +128,7 @@ Typography is the craft of arranging type to make written language legible, read
       const size = document.getElementById('sizeSlider').value;
       const lh = document.getElementById('lineHeightSlider').value;
       const ls = document.getElementById('letterSpacingSlider').value;
-      const color = document.querySelector('#textColors .active')?.dataset.color || '#e4e6ef';
+      const color = document.querySelector('#textColors .active')?.dataset.color || '#111113';
       const align = document.querySelector('#alignGrid .active')?.dataset.align || 'left';
 
       preview.style.fontFamily = font;

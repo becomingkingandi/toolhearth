@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Body Fat Percentage Calculator — US Navy Method &amp; Simple Method</title>
 <meta name="description" content="Estimate your body fat percentage using the US Navy circumference method or the simple height-waist method. Includes body fat category chart.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -62,10 +63,10 @@
 <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
 <div class="card">
 <div class="tabs" id="methodTabs">
-<div class="tab active" data-tab="navy">US Navy</div>
-<div class="tab" data-tab="simple">Simple</div>
+<div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-tab="navy">US Navy</div>
+<div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="simple">Simple</div>
 </div>
-<div id="tab-navy" class="tab-content active">
+<div id="tab-navy" class="tab-content active needs-active">
 <div class="form-group">
 <label>Gender</label>
 <select id="navyGender"><option value="male">Male</option><option value="female">Female</option></select>
@@ -88,7 +89,7 @@
 </div>
 <button class="btn" onclick="calcNavy()">Calculate (US Navy)</button>
 </div>
-<div id="tab-simple" class="tab-content">
+<div id="tab-simple" class="tab-content needs-active">
 <div class="form-group">
 <label>Gender</label>
 <select id="simpleGender"><option value="male">Male</option><option value="female">Female</option></select>

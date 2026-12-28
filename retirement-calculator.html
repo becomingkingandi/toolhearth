@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Retirement Calculator</title>
 <meta name="description" content="Estimate how much you may need for retirement and project savings growth with a free retirement calculator.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -64,13 +65,13 @@
 
 <div class="card">
   <div class="tabs">
-    <div class="tab active" data-tab="standard">Standard</div>
-    <div class="tab" data-tab="fire">FIRE</div>
-    <div class="tab" data-tab="withdrawal">Withdrawal</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab active" data-tab="standard">Standard</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="fire">FIRE</div>
+    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="tab" data-tab="withdrawal">Withdrawal</div>
   </div>
 
   <!-- Standard Tab -->
-  <div class="tab-content active" id="tab-standard">
+  <div class="tab-content active needs-active" id="tab-standard">
     <div class="grid">
       <div class="field"><label>Current Age</label><input type="number" id="stdAge" value="30" min="18" max="99"></div>
       <div class="field"><label>Retirement Age</label><input type="number" id="stdRetireAge" value="65" min="18" max="99"></div>
@@ -95,7 +96,7 @@
   </div>
 
   <!-- FIRE Tab -->
-  <div class="tab-content" id="tab-fire">
+  <div class="tab-content needs-active" id="tab-fire">
     <div class="grid">
       <div class="field"><label>Current Age</label><input type="number" id="fireAge" value="25" min="18" max="99"></div>
       <div class="field"><label>Current Savings ($)</label><input type="number" id="fireSavings" value="20000" min="0" step="5000"></div>
@@ -120,7 +121,7 @@
   </div>
 
   <!-- Withdrawal Tab -->
-  <div class="tab-content" id="tab-withdrawal">
+  <div class="tab-content needs-active" id="tab-withdrawal">
     <div class="grid">
       <div class="field"><label>Nest Egg ($)</label><input type="number" id="wdNest" value="1000000" min="0" step="100000"></div>
       <div class="field"><label>Annual Withdrawal ($)</label><input type="number" id="wdWithdraw" value="40000" min="0" step="5000"></div>

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 <title>Currency Converter — Live Exchange Rates (USD, EUR, GBP, JPY)</title>
 <meta name="description" content="Convert between 21 world currencies using live exchange rates. Auto-detects your local currency. Free currency converter.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -84,13 +85,13 @@
 
   <button class="convert-btn" id="convertBtn">Convert</button>
 
-  <div class="loading" id="loading">
+  <div class="loading needs-show" id="loading">
     <span class="spinner"></span>Fetching rates…
  </div>
 
-  <div class="error" id="error"></div>
+  <div class="error needs-show" id="error"></div>
 
-  <div class="result" id="result">
+  <div class="result needs-show" id="result">
     <div class="amount" id="convertedAmount"></div>
     <div class="rate" id="exchangeRate"></div>
   </div>
