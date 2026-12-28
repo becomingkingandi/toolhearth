@@ -501,6 +501,19 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--steel);outline-offse
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
+
+/* ===== PHONE LAYOUT (option 3, max-width 640px) ===== */
+@media (max-width:640px){
+  .nav{height:auto}
+  .nav-inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand mail" "links links";gap:6px;padding:10px 0 0}
+  .brand{grid-area:brand;font-size:13px;letter-spacing:.12em}
+  .nav-mail{grid-area:mail;justify-self:end;font-size:10px;letter-spacing:.12em}
+  .nav-links{grid-area:links;display:flex;justify-self:start;gap:18px;overflow-x:auto;max-width:100%;padding:2px 0 10px;scrollbar-width:none;-ms-overflow-style:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-link{font-size:10px;letter-spacing:.14em;padding:4px 0}
+  .hero-title{font-size:38px;line-height:1.04;letter-spacing:-.03em}
+  .hero-light{display:none}
+}
 </style>
 </head>
 <body>
