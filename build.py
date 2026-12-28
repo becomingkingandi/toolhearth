@@ -374,6 +374,7 @@ def make_header():
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
+<link rel="stylesheet" href="/tool-parts.css">
 '''
 
 def make_header_close():
