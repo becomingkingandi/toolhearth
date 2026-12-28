@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/hc-design.css">
 <link rel="stylesheet" href="/tool-suite.css">
-<title>Remote AI Jobs — Work from anywhere in AI</title>
-<meta name="description" content="Use Remote AI Jobs — Work from anywhere in AI online with a fast, free tool.">
+<title>Remote AI jobs: direct links to company careers pages</title>
+<meta name="description" content="Find remote AI roles on the official careers pages of leading AI companies, with tips for checking a posting before you apply.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://toolhearth.com/remote-ai-jobs-board">
 <meta property="og:site_name" content="toolhearth.com">
-<meta property="og:title" content="Remote AI Jobs — Work from anywhere in AI">
-<meta property="og:description" content="Use Remote AI Jobs — Work from anywhere in AI online with a fast, free tool.">
+<meta property="og:title" content="Remote AI jobs: direct links to company careers pages">
+<meta property="og:description" content="Find remote AI roles on the official careers pages of leading AI companies, with tips for checking a posting before you apply.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolhearth.com/remote-ai-jobs-board">
 <meta property="og:image" content="https://toolhearth.com/social-preview.svg">
@@ -23,10 +23,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="toolhearth.com — free online tools and calculators">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Remote AI Jobs — Work from anywhere in AI">
-<meta name="twitter:description" content="Use Remote AI Jobs — Work from anywhere in AI online with a fast, free tool.">
+<meta name="twitter:title" content="Remote AI jobs: direct links to company careers pages">
+<meta name="twitter:description" content="Find remote AI roles on the official careers pages of leading AI companies, with tips for checking a posting before you apply.">
 <meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Remote AI Jobs \u2014 Work from anywhere in AI","description":"Use Remote AI Jobs \u2014 Work from anywhere in AI online with a fast, free tool.","url":"https://toolhearth.com/remote-ai-jobs-board","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Remote Ai Jobs Board","item":"https://toolhearth.com/remote-ai-jobs-board"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Remote AI Jobs \u2014 Work from anywhere in AI","description":"Find remote AI roles on the official careers pages of leading AI companies, with tips for checking a posting before you apply.","url":"https://toolhearth.com/remote-ai-jobs-board","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhearth.com/"},{"@type":"ListItem","position":2,"name":"Remote Ai Jobs Board","item":"https://toolhearth.com/remote-ai-jobs-board"}]}}</script>
 
 </head>
 <body>
@@ -53,160 +53,13 @@
 </div>
 <div class="tool-content tool-workbench" data-tool="remote-ai-jobs-board" data-category="utility">
 <div class="workbench-kicker"><span>ToolHearth Utility</span><span>Module / REMOTE-AI-JOBS-BOARD</span></div>
-<!-- ===== HERO ===== -->
-  <section class="hero">
-    <h1>Remote AI Jobs</h1>
-
-<!-- Ad unit - above fold (placeholder, uncomment when approved) -->
-<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
-<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
-    <p>Work from anywhere in AI — curated roles in engineering, research, product, design &amp; data</p>
-  </section>
-
-  <!-- ===== FILTERS ===== -->
-  <section class="filters">
-    <div class="container">
-      <div class="search-wrap">
-        <span class="search-icon"></span>
-        <input type="text" id="searchInput" placeholder="Search jobs, companies, keywords…" oninput="filterJobs()">
-      </div>
-      <div class="salary-filter">
-        <label for="salarySelect">Min salary:</label>
-        <select id="salarySelect" onchange="filterJobs()">
-          <option value="0">Any</option>
-          <option value="80000">$80k+</option>
-          <option value="100000">$100k+</option>
-          <option value="130000">$130k+</option>
-          <option value="150000">$150k+</option>
-          <option value="180000">$180k+</option>
-          <option value="200000">$200k+</option>
-        </select>
-      </div>
-    </div>
-    <div class="container tabs">
-      <button class="tab-btn active" data-cat="all" onclick="switchTab('all', this)">All</button>
-      <button class="tab-btn" data-cat="Engineering" onclick="switchTab('Engineering', this)">Engineering</button>
-      <button class="tab-btn" data-cat="Research" onclick="switchTab('Research', this)">Research</button>
-      <button class="tab-btn" data-cat="Product" onclick="switchTab('Product', this)">Product</button>
-      <button class="tab-btn" data-cat="Design" onclick="switchTab('Design', this)">Design</button>
-      <button class="tab-btn" data-cat="Data" onclick="switchTab('Data', this)">Data</button>
-    </div>
-  </section>
-
-  <!-- ===== JOBS ===== -->
-  <main class="container">
-    <div class="results-count" id="resultsCount"></div>
-    <div class="jobs-grid" id="jobsGrid"></div>
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
- Listings curated from top remote AI companies
- </footer>
-
-  <script>
-    // ===== DATA =====
-    const jobs = [
-      { id:1,  title:'Machine Learning Engineer',   company:'Anthropic',        salaryMin:200000, salaryMax:350000, salary:'$200–350k', category:'Engineering', posted:'2 days ago',     logo:'' },
-      { id:2,  title:'AI Engineer',                  company:'OpenAI',          salaryMin:180000, salaryMax:320000, salary:'$180–320k', category:'Engineering', posted:'5 days ago',     logo:'' },
-      { id:3,  title:'ML Engineer',                  company:'Google DeepMind', salaryMin:160000, salaryMax:300000, salary:'$160–300k', category:'Engineering', posted:'1 week ago',    logo:'' },
-      { id:4,  title:'Research Scientist',           company:'Meta AI',         salaryMin:150000, salaryMax:280000, salary:'$150–280k', category:'Research',    posted:'3 days ago',    logo:'' },
-      { id:5,  title:'AI Product Manager',           company:'Microsoft',       salaryMin:140000, salaryMax:250000, salary:'$140–250k', category:'Product',     posted:'1 week ago',    logo:'' },
-      { id:6,  title:'Data Scientist',               company:'Stripe',          salaryMin:130000, salaryMax:220000, salary:'$130–220k', category:'Data',        posted:'4 days ago',    logo:'' },
-      { id:7,  title:'ML Ops Engineer',              company:'Spotify',         salaryMin:120000, salaryMax:200000, salary:'$120–200k', category:'Engineering', posted:'2 weeks ago',   logo:'' },
-      { id:8,  title:'AI Research Engineer',          company:'NVIDIA',          salaryMin:160000, salaryMax:300000, salary:'$160–300k', category:'Research',    posted:'6 days ago',    logo:'' },
-      { id:9,  title:'LLM Engineer',                 company:'Cohere',          salaryMin:150000, salaryMax:280000, salary:'$150–280k', category:'Engineering', posted:'1 week ago',    logo:'' },
-      { id:10, title:'Computer Vision Engineer',     company:'Tesla',           salaryMin:140000, salaryMax:260000, salary:'$140–260k', category:'Engineering', posted:'3 days ago',    logo:'' },
-      { id:11, title:'NLP Engineer',                 company:'Grammarly',       salaryMin:130000, salaryMax:240000, salary:'$130–240k', category:'Engineering', posted:'2 weeks ago',   logo:'' },
-      { id:12, title:'AI Ethics Researcher',          company:'ACLU',            salaryMin:100000, salaryMax:180000, salary:'$100–180k', category:'Research',    posted:'1 month ago',   logo:'' },
-      { id:13, title:'Prompt Engineer',              company:'Various',         salaryMin:80000,  salaryMax:150000, salary:'$80–150k',  category:'Engineering', posted:'1 week ago',    logo:'' },
-      { id:14, title:'AI Product Designer',          company:'Figma',           salaryMin:130000, salaryMax:220000, salary:'$130–220k', category:'Design',      posted:'5 days ago',    logo:'' },
-      { id:15, title:'ML Infrastructure Engineer',    company:'Databricks',      salaryMin:150000, salaryMax:270000, salary:'$150–270k', category:'Engineering', posted:'2 weeks ago',   logo:'' },
-      { id:16, title:'Applied Scientist',            company:'Amazon',          salaryMin:140000, salaryMax:260000, salary:'$140–260k', category:'Research',    posted:'1 week ago',    logo:'' },
-      { id:17, title:'AI Writer / Editor',           company:'Jasper',          salaryMin:90000,  salaryMax:160000, salary:'$90–160k',  category:'Design',      posted:'3 weeks ago',   logo:'' },
-      { id:18, title:'Deep Learning Engineer',       company:'Cruise',          salaryMin:150000, salaryMax:280000, salary:'$150–280k', category:'Engineering', posted:'4 days ago',    logo:'' },
-      { id:19, title:'AI Data Curator',              company:'Scale AI',        salaryMin:80000,  salaryMax:140000, salary:'$80–140k',  category:'Data',        posted:'2 weeks ago',   logo:'' },
-      { id:20, title:'Reinforcement Learning Eng.',   company:'DeepMind',        salaryMin:170000, salaryMax:320000, salary:'$170–320k', category:'Research',    posted:'1 week ago',    logo:'' },
-      { id:21, title:'AI Solutions Architect',       company:'Google Cloud',    salaryMin:160000, salaryMax:280000, salary:'$160–280k', category:'Engineering', posted:'3 days ago',    logo:'' },
-      { id:22, title:'Data Engineering Lead',        company:'Snowflake',       salaryMin:150000, salaryMax:260000, salary:'$150–260k', category:'Data',        posted:'1 week ago',    logo:'' },
-      { id:23, title:'AI Product Strategist',        company:'Notion',          salaryMin:130000, salaryMax:220000, salary:'$130–220k', category:'Product',     posted:'5 days ago',    logo:'' },
-    ];
-
-    // ===== STATE =====
-    let activeTab = 'all';
-    let salaryFloor = 0;
-    let searchQuery = '';
-
-    // ===== RENDER =====
-    function parseSalary(s) {
-      const m = s.match(/\$(\d+)/);
-      return m ? parseInt(m[1], 10) : 0;
-    }
-
-    function filterJobs() {
-      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
-      salaryFloor = parseInt(document.getElementById('salarySelect').value, 10);
-
-      const filtered = jobs.filter(job => {
-        // tab filter
-        if (activeTab !== 'all' && job.category !== activeTab) return false;
-        // salary filter (check min salary)
-        if (salaryFloor > 0 && job.salaryMin < salaryFloor) return false;
-        // search
-        if (searchQuery) {
-          const haystack = (job.title + ' ' + job.company + ' ' + job.category + ' ' + job.salary).toLowerCase();
-          if (!haystack.includes(searchQuery)) return false;
-        }
-        return true;
-      });
-
-      renderJobs(filtered);
-    }
-
-    function renderJobs(list) {
-      const grid = document.getElementById('jobsGrid');
-      const count = document.getElementById('resultsCount');
-
-      if (list.length === 0) {
-        count.textContent = '0 jobs found';
-        grid.innerHTML = '<div class="no-results"><h3>No jobs match your filters</h3><p>Try adjusting your search or salary range</p></div>';
-        return;
-      }
-
-      count.textContent = list.length + ' job' + (list.length !== 1 ? 's' : '') + ' found';
-      grid.innerHTML = list.map(job => `
-        <div class="job-card">
-          <div class="job-title">${job.logo || ''} ${job.title}</div>
-          <div class="job-company">${job.company} — Remote</div>
-          <div class="job-meta">
-            <span class="salary"> ${job.salary}</span>
-          </div>
-          <div class="job-tags">
-            <span class="tag tag-${job.category.toLowerCase()}">${job.category}</span>
-          </div>
-          <div class="job-footer">
-            <span class="job-posted"> ${job.posted}</span>
-            <button class="apply-btn" onclick="alert('Application link for ${job.title} at ${job.company}')">Apply Now</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function switchTab(cat, btn) {
-      activeTab = cat;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterJobs();
-    }
-
-    // ===== INIT =====
-    document.addEventListener('DOMContentLoaded', () => filterJobs());
-  </script>
-
-<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
-<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
-<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
-
+<h1>Remote AI jobs: where to look</h1>
+<p style="font-size:20px;max-width:640px">Open roles change every day, so we link straight to each company's own careers page. Use its location filter and choose remote.</p>
+<h2>AI companies</h2>
+<ul><li><a href="https://www.anthropic.com/careers" rel="noopener" target="_blank">Anthropic careers</a></li><li><a href="https://openai.com/careers" rel="noopener" target="_blank">OpenAI careers</a></li><li><a href="https://deepmind.google/careers" rel="noopener" target="_blank">Google DeepMind careers</a></li><li><a href="https://apply.workable.com/huggingface" rel="noopener" target="_blank">Hugging Face careers</a></li><li><a href="https://www.nvidia.com/en-us/about-nvidia/careers" rel="noopener" target="_blank">NVIDIA careers</a></li><li><a href="https://careers.microsoft.com" rel="noopener" target="_blank">Microsoft careers</a></li><li><a href="https://scale.com/careers" rel="noopener" target="_blank">Scale AI careers</a></li><li><a href="https://cohere.com/careers" rel="noopener" target="_blank">Cohere careers</a></li></ul>
+<h2>Before you apply</h2>
+<ul><li><strong>Check the country.</strong> Many remote roles are limited to certain places.</li><li><strong>Apply on the company's site.</strong> A real employer will not ask you to pay for equipment or training.</li><li><strong>Match your resume to the posting.</strong> The <a href="/keyword-density-checker.html">keyword checker</a> shows which words a posting repeats.</li></ul>
+<p>ToolHearth is not affiliated with these companies.</p>
 </div>
 </div><!-- /container -->
 <footer class="site-footer">
@@ -277,7 +130,7 @@
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -325,6 +178,5 @@
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

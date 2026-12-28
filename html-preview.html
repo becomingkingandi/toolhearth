@@ -61,47 +61,33 @@
 <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
 <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
 <div class="toolbar">
-<button class="btn" onclick="runPreview()">▶ Run</button>
-<button class="btn secondary" onclick="loadSample()">Sample</button>
-<button class="btn danger" onclick="clearAll()">Clear</button>
+<button class="btn" type="button" id="runBtn">Run</button>
+<button class="btn secondary" type="button" id="sampleBtn">Sample</button>
+<button class="btn danger" type="button" id="clearBtn">Clear</button>
 </div>
 <div class="panes">
 <div class="pane">
 <div class="pane-header"><span>HTML Input</span><span id="lineCount">0 lines</span></div>
-<textarea id="htmlInput" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;&lt;head&gt;&lt;title&gt;Page&lt;/title&gt;&lt;/head&gt;&#10;&lt;body&gt;&#10;  &lt;h1&gt;Hello, world!&lt;/h1&gt;&#10;&lt;/body&gt;&#10;&lt;/html&gt;"></textarea>
+<textarea id="htmlInput" spellcheck="false" rows="16" aria-label="HTML input" placeholder="&lt;h1&gt;Hello, world!&lt;/h1&gt;"></textarea>
 </div>
 <div class="pane">
-<div class="pane-header"><span>Preview</span><span id="previewStatus">Ready</span></div>
-<iframe id="previewFrame" sandbox="allow-scripts allow-same-origin" srcdoc="<html><body style='background:#fff;color:#333;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0'><p style='color:#999'>Preview will appear here</p>
-<!-- Ad unit - responsive display (placeholder, uncomment when approved) -->
-<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
-<!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
-
-<aside class="commercial-funnel" aria-label="Recommended next step">
-  <div>
-    <span class="commercial-eyebrow">Recommended next step</span>
-    <h2>Build on your result</h2>
-    <p>Compare tools for publishing, marketing, and growing your work.</p>
-  </div>
-  <a class="commercial-cta" href="/affiliate-best-ai-marketing-tools.html" data-commercial-cta="affiliate-best-ai-marketing-tools">Explore the guide</a>
-</aside>
-<div class="ad-slot" data-ad-slot="tool-after-content" hidden aria-hidden="true"></div>
-
-
-<section class="card related-box" aria-labelledby="related-tools">
-  <h2 id="related-tools">Related Tools</h2>
-  <p class="text-muted">More tools in the same category that people often use next.</p>
-  <div class="cat-grid">
-    <a href="/seo-meta-generator.html" class="cat-link" data-tool="seo-meta-generator">SEO Meta Tag Generator</a>
-    <a href="/json-formatter.html" class="cat-link" data-tool="json-formatter">JSON Formatter</a>
-    <a href="/yaml-json-converter.html" class="cat-link" data-tool="yaml-json-converter">YAML to JSON Converter</a>
-    <a href="/sql-formatter.html" class="cat-link" data-tool="sql-formatter">SQL Formatter</a>
-    <a href="/markdown-preview.html" class="cat-link" data-tool="markdown-preview">Markdown Preview</a>
-    <a href="/regex-tester.html" class="cat-link" data-tool="regex-tester">Regex Tester</a>
-  </div>
-</section>
-
+<div class="pane-header"><span>Preview</span><span id="previewStatus" role="status">Ready</span></div>
+<iframe id="previewFrame" title="Preview" sandbox="allow-scripts" style="width:100%;min-height:360px;border:1px solid #d9d3c8;border-radius:12px;background:#fff"></iframe>
 </div>
+</div>
+<script>
+(function () {
+  const input = document.getElementById('htmlInput'), frame = document.getElementById('previewFrame'), status = document.getElementById('previewStatus'), lines = document.getElementById('lineCount');
+  const count = () => { const n = input.value ? input.value.split('\n').length : 0; lines.textContent = n + (n === 1 ? ' line' : ' lines'); };
+  const run = () => { frame.srcdoc = input.value; status.textContent = input.value ? 'Showing your HTML' : 'Ready'; };
+  let timer; input.addEventListener('input', () => { count(); clearTimeout(timer); timer = setTimeout(run, 400); });
+  document.getElementById('runBtn').addEventListener('click', run);
+  document.getElementById('clearBtn').addEventListener('click', () => { input.value = ''; count(); run(); });
+  document.getElementById('sampleBtn').addEventListener('click', () => { input.value = '<style>\n  h1 { font-family: sans-serif; color: #80540F }\n</style>\n<h1>Hello, world!</h1>\n<p>Edit this and watch the preview change.</p>'; count(); run(); });
+})();
+</script>
+
+</div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -171,7 +157,7 @@
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -219,6 +205,5 @@
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

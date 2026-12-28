@@ -85,12 +85,12 @@ function showStatus(m){statusEl.textContent=m;quoteText.textContent='';character
 async function fetchQuote(){
   showStatus('Loading...');spinner.style.display='block';
   try{
-    const r=await fetch('https://animechan.xyz/api/random');
+    const r=await fetch('https://api.animechan.io/v1/quotes/random');
     if(!r.ok)throw new Error('API error');
-    const d=await r.json();
-    quoteText.textContent='"'+d.quote+'"';
-    character.textContent=d.character||'Unknown';
-    anime.textContent=d.anime||'Unknown';
+    const d=(await r.json()).data;
+    quoteText.textContent='"'+d.content+'"';
+    character.textContent=(d.character&&d.character.name)||'Unknown';
+    anime.textContent=(d.anime&&d.anime.name)||'Unknown';
     statusEl.textContent='';spinner.style.display='none'
   }catch(e){
     showStatus('Error loading quote.');spinner.style.display='none'
@@ -126,7 +126,7 @@ fetchQuote();
   </div>
 </section>
 
-</div>
+</div></div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -196,7 +196,7 @@ fetchQuote();
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -244,6 +244,5 @@ fetchQuote();
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

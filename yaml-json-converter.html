@@ -112,12 +112,12 @@ function switchMode(m) {
 }
 
 function convert() {
-  const input = document.getElementById('inputArea').value.trim();
+  const inputEl = document.getElementById('inputArea'), input = inputEl.value.trim();
   const output = document.getElementById('outputArea');
   const errorBox = document.getElementById('errorBox');
   errorBox.style.display = 'none';
   output.value = '';
-  input.classList.remove('error');
+  inputEl.classList.remove('error');
   if (!input) return;
   try {
     if (mode === 'yaml2json') {
@@ -130,7 +130,7 @@ function convert() {
   } catch(e) {
     errorBox.textContent = 'Error: ' + e.message;
     errorBox.style.display = 'block';
-    input.classList.add('error');
+    inputEl.classList.add('error');
   }
 }
 
@@ -511,7 +511,7 @@ function sampleJson() {
   </div>
 </section>
 
-</div>
+</div></div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -581,7 +581,7 @@ function sampleJson() {
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -629,6 +629,5 @@ function sampleJson() {
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

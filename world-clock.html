@@ -140,7 +140,7 @@ function renderClocks() {
     card.className = 'clock-card';
     card.id = 'card-'+i;
     card.innerHTML = `
-      <button class="remove-btn" data-idx="${i}"></button>
+      <button class="remove-btn" data-idx="${i}" aria-label="Remove">Remove</button>
       <div class="city-name">${c.label}</div>
       <div class="city-date">${clock.date}</div>
       <div class="city-time" id="time-${i}">${clock.time}</div>
@@ -334,7 +334,7 @@ COMMON_TZS.forEach(t => { const o = document.createElement('option'); o.value = 
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -382,6 +382,5 @@ COMMON_TZS.forEach(t => { const o = document.createElement('option'); o.value = 
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

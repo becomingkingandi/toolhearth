@@ -128,8 +128,8 @@
  Free online PDF tools — No upload to server, all client-side
  </footer>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="/vendor/pdf.min.js"></script>
+<script src="/vendor/jszip.min.js"></script>
 <script>
 (function() {
     const dropZone = document.getElementById('dropZone');
@@ -161,7 +161,7 @@
     let imagesData = []; // { blob, name }
 
     // Configure pdf.js
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.js';
 
     function formatSize(bytes) {
         if (bytes < 1024) return bytes + ' B';
@@ -445,7 +445,7 @@
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -493,6 +493,5 @@
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

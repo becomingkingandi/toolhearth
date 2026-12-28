@@ -67,13 +67,13 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="container">
-    <span class="hero-badge">16 Premium Templates</span>
+    <span class="hero-badge">16 templates in the works</span>
     <h1>Premium Templates for Modern Businesses</h1>
 
 <!-- Ad unit - above fold (placeholder, uncomment when approved) -->
 <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
 <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
-    <p>Professional-grade spreadsheets, planners, and trackers — designed for startups, freelancers, and growing teams. Instant download.</p>
+    <p>Spreadsheets, planners and trackers for startups, freelancers and growing teams. None are on sale yet. Join the list for launch pricing.</p>
   </div>
 </section>
 
@@ -110,22 +110,22 @@
 <!-- ===== DATA & SCRIPTS ===== -->
 <script>
 const templates = [
-  { id:1, name:"Monthly Budget Template",    category:"Business",  price:19, desc:"Track income, expenses, and savings across multiple accounts with auto-calculating sheets.", stars:5 },
-  { id:2, name:"Invoice Template",           category:"Business",  price:14, desc:"Professional invoicing with line items, taxes, payment tracking, and PDF export ready.", stars:4 },
-  { id:3, name:"Project Timeline",           category:"Business",  price:24, desc:"Gantt-chart style project planner with milestones, dependencies, and resource allocation.", stars:5 },
-  { id:4, name:"Meeting Notes Template",     category:"Business",  price:9,  desc:"Structured meeting agenda, action items, and follow-up tracker for productive teams.", stars:4 },
-  { id:5, name:"P&L Statement",             category:"Finance",    price:29, desc:"Profit and loss statement template with monthly, quarterly, and annual roll-ups.", stars:5 },
-  { id:6, name:"Cash Flow Tracker",          category:"Finance",    price:24, desc:"Monitor operating, investing, and financing cash flows with forecasting.", stars:4 },
-  { id:7, name:"Expense Report",             category:"Finance",    price:14, desc:"Log receipts, categorize spending, and generate expense summaries for reimbursement.", stars:4 },
-  { id:8, name:"Investment Tracker",         category:"Finance",    price:34, desc:"Portfolio dashboard with ROI, dividend tracking, and performance benchmarking.", stars:5 },
-  { id:9, name:"Content Calendar",           category:"Marketing",  price:19, desc:"Plan blog posts, social media, email campaigns on a visual editorial calendar.", stars:4 },
-  { id:10,name:"Social Media Planner",       category:"Marketing",  price:14, desc:"Schedule posts across platforms with hashtag libraries and engagement tracking.", stars:4 },
-  { id:11,name:"SEO Audit Template",         category:"Marketing",  price:39, desc:"Comprehensive site audit checklist, keyword mapping, and competitor gap analysis.", stars:5 },
-  { id:12,name:"Campaign Tracker",           category:"Marketing",  price:29, desc:"Track ad spend, conversions, CTR, and ROI across Google, Meta, and TikTok.", stars:5 },
-  { id:13,name:"Habit Tracker",              category:"Personal",   price:9,  desc:"Build daily routines with streak tracking, weekly reviews, and habit scoring.", stars:4 },
-  { id:14,name:"Budget Planner",             category:"Personal",   price:14, desc:"Personal finance planner with sinking funds, debt snowball, and savings goals.", stars:5 },
-  { id:15,name:"Goal Setting Workbook",      category:"Personal",   price:12, desc:"SMART goal framework with quarterly reviews, vision boards, and milestone maps.", stars:4 },
-  { id:16,name:"Meal Planner",               category:"Personal",   price:9,  desc:"Weekly meal prep with grocery lists, nutrition tracking, and recipe library.", stars:4 },
+  { id:1, name:"Monthly Budget Template",    category:"Business",  price:19, desc:"Track income, expenses, and savings across multiple accounts with auto-calculating sheets." },
+  { id:2, name:"Invoice Template",           category:"Business",  price:14, desc:"Professional invoicing with line items, taxes, payment tracking, and PDF export ready." },
+  { id:3, name:"Project Timeline",           category:"Business",  price:24, desc:"Gantt-chart style project planner with milestones, dependencies, and resource allocation." },
+  { id:4, name:"Meeting Notes Template",     category:"Business",  price:9,  desc:"Structured meeting agenda, action items, and follow-up tracker for productive teams." },
+  { id:5, name:"P&L Statement",             category:"Finance",    price:29, desc:"Profit and loss statement template with monthly, quarterly, and annual roll-ups." },
+  { id:6, name:"Cash Flow Tracker",          category:"Finance",    price:24, desc:"Monitor operating, investing, and financing cash flows with forecasting." },
+  { id:7, name:"Expense Report",             category:"Finance",    price:14, desc:"Log receipts, categorize spending, and generate expense summaries for reimbursement." },
+  { id:8, name:"Investment Tracker",         category:"Finance",    price:34, desc:"Portfolio dashboard with ROI, dividend tracking, and performance benchmarking." },
+  { id:9, name:"Content Calendar",           category:"Marketing",  price:19, desc:"Plan blog posts, social media, email campaigns on a visual editorial calendar." },
+  { id:10,name:"Social Media Planner",       category:"Marketing",  price:14, desc:"Schedule posts across platforms with hashtag libraries and engagement tracking." },
+  { id:11,name:"SEO Audit Template",         category:"Marketing",  price:39, desc:"Comprehensive site audit checklist, keyword mapping, and competitor gap analysis." },
+  { id:12,name:"Campaign Tracker",           category:"Marketing",  price:29, desc:"Track ad spend, conversions, CTR, and ROI across Google, Meta, and TikTok." },
+  { id:13,name:"Habit Tracker",              category:"Personal",   price:9,  desc:"Build daily routines with streak tracking, weekly reviews, and habit scoring." },
+  { id:14,name:"Budget Planner",             category:"Personal",   price:14, desc:"Personal finance planner with sinking funds, debt snowball, and savings goals." },
+  { id:15,name:"Goal Setting Workbook",      category:"Personal",   price:12, desc:"SMART goal framework with quarterly reviews, vision boards, and milestone maps." },
+  { id:16,name:"Meal Planner",               category:"Personal",   price:9,  desc:"Weekly meal prep with grocery lists, nutrition tracking, and recipe library." },
 ];
 
 /* ===== ICONS ===== */
@@ -170,7 +170,6 @@ function render() {
           <p class="desc">${t.desc}</p>
           <div class="card-meta">
             <span class="price">$${t.price}</span>
-            <span class="stars">${renderStars(t.stars)}</span>
           </div>
           <div class="card-actions">
             <button class="btn btn-preview" onclick="alert(' ${t.name}\\n\\n${t.desc}\\n\\nCategory: ${t.category}\\nPrice: \$${t.price}')">Preview</button>
@@ -269,7 +268,7 @@ document.getElementById('marketplace-launch-form').addEventListener('submit', as
   </div>
 </section>
 
-</div>
+</div></div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -339,7 +338,7 @@ document.getElementById('marketplace-launch-form').addEventListener('submit', as
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -387,6 +386,5 @@ document.getElementById('marketplace-launch-form').addEventListener('submit', as
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

@@ -138,11 +138,13 @@ async function fetchIP() {
     const ip = ipData.ip;
     ipEl.textContent = ip;
 
-    // Step 2: Fetch geo/ISP details from ip-api.com
+    // Step 2: Fetch geo/ISP details from ipwho.is
     statusText.textContent = 'Fetching location & ISP data\u2026';
-    const geoResp = await fetch('https://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,message,isp,as,org,city,region,regionName,country,countryCode,lat,lon,timezone,query');
+    const geoResp = await fetch('https://ipwho.is/' + encodeURIComponent(ip));
     if (!geoResp.ok) throw new Error('Failed to fetch location data (HTTP ' + geoResp.status + ')');
-    const geo = await geoResp.json();
+    const g = await geoResp.json();
+    const c = g.connection || {};
+    const geo = { status: g.success === false ? 'fail' : 'ok', message: g.message, isp: c.isp, as: c.asn ? 'AS' + c.asn : '', org: c.org, city: g.city, regionName: g.region, country: g.country, countryCode: g.country_code, lat: g.latitude, lon: g.longitude, timezone: g.timezone && g.timezone.id };
 
     if (geo.status === 'fail') {
       throw new Error(geo.message || 'IP lookup failed — no data available');
@@ -199,7 +201,7 @@ document.addEventListener('DOMContentLoaded', fetchIP);
   </div>
 </section>
 
-</div>
+</div></div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -269,7 +271,7 @@ document.addEventListener('DOMContentLoaded', fetchIP);
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -317,6 +319,5 @@ document.addEventListener('DOMContentLoaded', fetchIP);
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

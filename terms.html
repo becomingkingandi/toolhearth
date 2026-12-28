@@ -91,7 +91,7 @@
 
 <div id="cookie-consent" style="position:fixed;bottom:0;left:0;right:0;background:#ffffff;color:#fff;padding:16px;z-index:10000;border-top:1px solid #333;font-size:13px;display:none">
   <div style="max-width:1200px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <span>We use cookies for analytics and ads. By continuing, you agree to our <a href="/privacy.html" style="color:#d97706">Privacy Policy</a>.</span>
+    <span>We use a cookie to remember this choice. By continuing, you agree to our <a href="/privacy.html" style="color:#d97706">Privacy Policy</a>.</span>
     <button id="cookie-accept" style="padding:6px 16px;background:#d97706;border:none;color:#fff;border-radius:4px;cursor:pointer;font-size:13px;white-space:nowrap">Accept All</button>
 <script>
 const emailForm = document.getElementById("email-form");
@@ -108,7 +108,7 @@ if (emailForm) {
         body: JSON.stringify({email: this.email.value, source: "toolhearth"})
       });
       if (r.ok) {
-        btn.textContent = "Check your email!";
+        btn.textContent = "You are on the list";
         this.email.value = "";
         setTimeout(function() { btn.disabled = false; btn.textContent = "Subscribe"; }, 3000);
       } else {
@@ -145,8 +145,15 @@ if (contactForm) {
       });
 
       if (r.ok) {
-        if (status) status.textContent = "Message sent! We'll reply within 24 hours.";
-        this.reset();
+        var data = await r.json().catch(function () { return {}; });
+        if (data.emailFallback) {
+          var link = "mailto:" + data.emailFallback + "?subject=" + encodeURIComponent(this.subject.value) + "&body=" + encodeURIComponent(this.message.value + "\n\n" + this.name.value);
+          if (status) { status.textContent = "One more step: your email app is opening with this message. Press send there. "; var a = document.createElement("a"); a.href = link; a.textContent = "Open it again"; status.appendChild(a); }
+          window.location.href = link;
+        } else {
+          if (status) status.textContent = "Message sent. We will reply by email.";
+          this.reset();
+        }
         btn.textContent = "Send Message";
         btn.disabled = false;
       } else {
@@ -244,7 +251,7 @@ if (cookieConsent && cookieAccept && !document.cookie.includes("consent=yes")) {
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -292,6 +299,5 @@ if (cookieConsent && cookieAccept && !document.cookie.includes("consent=yes")) {
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

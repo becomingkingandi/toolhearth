@@ -1,39 +1,28 @@
-// /api/subscribe.js — add email signups to a configured Resend audience.
+// /api/subscribe.js: save email signups to the shared CRM (Nyvolz lead service).
+async function saveLead({ email, name, source, tags }) {
+  const response = await fetch("https://api.nyvolz.com/api/v1/public/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, source, tags: (tags || []).filter(Boolean).map((t) => String(t).slice(0, 100)).slice(0, 10), ...(name ? { name: String(name).slice(0, 200) } : {}) }),
+    signal: AbortSignal.timeout(8000),
+  });
+  return response.ok;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
-
-  const { email, company } = req.body || {};
-
-  if (company) {
-    return res.status(200).json({ success: true });
-  }
+  const { email, company, source } = req.body || {};
+  if (company) return res.status(200).json({ success: true });
   if (!/^\S+@\S+\.\S+$/.test(email || "")) {
     return res.status(400).json({ error: "Valid email required" });
   }
-
-  const apiKey = process.env.RESEND_API_KEY;
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
-  if (!apiKey || !audienceId) {
-    return res.status(503).json({ error: "Newsletter signup is not configured" });
+  try {
+    const ok = await saveLead({ email: String(email).trim().toLowerCase(), source: "toolhearth.com", tags: [String(source || "newsletter")] });
+    if (!ok) return res.status(502).json({ error: "Signup could not be saved" });
+    return res.status(200).json({ success: true, message: "You are on the list." });
+  } catch {
+    return res.status(502).json({ error: "Signup could not be saved" });
   }
-
-  const response = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: String(email).trim().toLowerCase(),
-      unsubscribed: false,
-    }),
-  });
-
-  if (!response.ok && response.status !== 409) {
-    return res.status(502).json({ error: "Newsletter signup failed" });
-  }
-
-  return res.status(200).json({
-    success: true,
-    message: "Subscribed successfully."
-  });
 }

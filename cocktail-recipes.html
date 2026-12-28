@@ -102,7 +102,7 @@ async function fetchDrink(url){
 function renderDrink(d){
   drinkName.textContent=d.strDrink;
   drinkCategory.textContent=[d.strCategory,d.strAlcoholic,d.strGlass].filter(Boolean).join(' · ');
-  drinkImg.src=d.strDrinkThumb?d.strDrinkThumb+'/preview':'';
+  if(d.strDrinkThumb){drinkImg.src=d.strDrinkThumb+'/preview';drinkImg.hidden=false}else{drinkImg.hidden=true}
   drinkImg.alt=d.strDrink;
   ingList.innerHTML='';
   for(let i=1;i<=15;i++){
@@ -141,7 +141,7 @@ fetchDrink('https://www.thecocktaildb.com/api/json/v1/1/random.php');
   </div>
 </section>
 
-</div>
+</div></div></div>
 </div><!-- /container -->
 <footer class="site-footer">
   <div class="footer-inner">
@@ -211,7 +211,7 @@ fetchDrink('https://www.thecocktaildb.com/api/json/v1/1/random.php');
     <a href="/sleep-calculator.html">Sleep Calculator</a>
   </div>
   <div class="footer-col">
-    <h4>Money Pages</h4>
+    <h4>Guides</h4>
     <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
     <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
     <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
@@ -259,6 +259,5 @@ fetchDrink('https://www.thecocktaildb.com/api/json/v1/1/random.php');
   }));
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>

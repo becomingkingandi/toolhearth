@@ -1,4 +1,14 @@
-// /api/contact.js — deliver contact form submissions through Resend.
+// /api/contact.js: save the enquiry to the CRM, then email the message through Resend.
+// Without Resend configured, the page opens the visitor's email app with the message filled in.
+async function saveLead({ email, name, source, tags }) {
+  const response = await fetch("https://api.nyvolz.com/api/v1/public/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, source, tags: (tags || []).filter(Boolean).map((t) => String(t).slice(0, 100)).slice(0, 10), ...(name ? { name: String(name).slice(0, 200) } : {}) }),
+    signal: AbortSignal.timeout(8000),
+  });
+  return response.ok;
+}
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -17,7 +27,11 @@ export default async function handler(req, res) {
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL || "ToolHearth <contact@toolhearth.com>";
   if (!apiKey || !to) {
-    return res.status(503).json({ error: "Contact delivery is not configured" });
+    let saved = false;
+    try {
+      saved = await saveLead({ email: String(email).trim().toLowerCase(), name, source: "toolhearth.com", tags: ["contact", `subject: ${String(subject || "").slice(0, 80)}`] });
+    } catch { /* the email fallback still works */ }
+    return res.status(200).json({ success: true, saved, emailFallback: "support@toolhearth.com" });
   }
 
   const clean = (value, fallback = "") => String(value || fallback).replace(/[<>]/g, "").trim();

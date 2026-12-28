@@ -286,7 +286,7 @@ if (emailForm) {
         body: JSON.stringify({email: this.email.value, source: "toolhearth"})
       });
       if (r.ok) {
-        btn.textContent = "Check your email!";
+        btn.textContent = "You are on the list";
         this.email.value = "";
         setTimeout(function() { btn.disabled = false; btn.textContent = "Subscribe"; }, 3000);
       } else {
@@ -323,8 +323,15 @@ if (contactForm) {
       });
 
       if (r.ok) {
-        if (status) status.textContent = "Message sent! We'll reply within 24 hours.";
-        this.reset();
+        var data = await r.json().catch(function () { return {}; });
+        if (data.emailFallback) {
+          var link = "mailto:" + data.emailFallback + "?subject=" + encodeURIComponent(this.subject.value) + "&body=" + encodeURIComponent(this.message.value + "\\n\\n" + this.name.value);
+          if (status) { status.textContent = "One more step: your email app is opening with this message. Press send there. "; var a = document.createElement("a"); a.href = link; a.textContent = "Open it again"; status.appendChild(a); }
+          window.location.href = link;
+        } else {
+          if (status) status.textContent = "Message sent. We will reply by email.";
+          this.reset();
+        }
         btn.textContent = "Send Message";
         btn.disabled = false;
       } else {
@@ -564,7 +571,7 @@ def make_footer_links():
             lines.append(f'    <a href="/{fname}">{display_name(t)}</a>')
         lines.append(f'  </div>')
     lines.append('  <div class="footer-col">')
-    lines.append('    <h4>Money Pages</h4>')
+    lines.append('    <h4>Guides</h4>')
     for slug, label in MONEY_FOOTER_PAGES:
         lines.append(f'    <a href="/{slug}.html">{label}</a>')
     lines.append('  </div>')
@@ -744,7 +751,7 @@ def build_homepage():
 </section>
 
 <section class="cat-section" data-category="money-pages">
-  <h2 id="money-pages">High-Intent Money Pages</h2>
+  <h2 id="money-pages">Guides and picks</h2>
   <div class="cat-grid">
 '''
     for slug, label in MONEY_PAGES:
@@ -1014,7 +1021,8 @@ def generate_sitemap():
 
 def main():
     # Build homepage
-    homepage = build_homepage()
+    # Homepage is designed by hand (index.html). Keep it unless REBUILD_HOMEPAGE=1 is set.
+    homepage = build_homepage() if os.environ.get("REBUILD_HOMEPAGE") == "1" else open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     with open(os.path.join(ROOT, "index.html"), 'w', encoding='utf-8') as f:
         f.write(homepage)
     print("[OK] index.html — homepage built")
