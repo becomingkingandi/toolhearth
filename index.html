@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8a4b2c">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- toolhearth.com -->
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/hc-design.css">
-<link rel="stylesheet" href="/tool-suite.css">
+<meta name="theme-color" content="#F2EFE9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<!-- toolhearth.com — DESIGN.md v1.3.0 (linen and bronze) -->
 <title>toolhearth.com — Free Online Tools, Calculators &amp; Utilities</title>
 <meta name="description" content="Free online tools, calculators, converters, and utilities. BMI calculator, currency converter, password generator, and 100+ more tools.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -27,378 +25,1059 @@
 <meta name="twitter:description" content="Free online tools, calculators, converters, and utilities. BMI calculator, currency converter, password generator, and 100+ more tools.">
 <meta name="twitter:image" content="https://toolhearth.com/social-preview.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"toolhearth.com","url":"https://toolhearth.com/","description":"Free online tools, calculators, converters, and utilities. BMI calculator, currency converter, password generator, and 100+ more tools.","potentialAction":{"@type":"SearchAction","target":"https://toolhearth.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ToolHearth — DESIGN.md v1.3.0 (linen and bronze)
+   Ground #F2EFE9 · panels #EAE5DC · hairline rgba(18,18,17,.14)
+   Ink #121211 · muted #5C5A55 · accent bronze #9C7E54
+   Motif: chronometer face, calibrated instruments.
+   ============================================================ */
+:root{
+  --bg:#F2EFE9;
+  --panel:#EAE5DC;
+  --elev:#EAE5DC;
+  --hair:rgba(18,18,17,.14);
+  --ink:#121211;
+  --muted:#5C5A55;
+  --steel:#9C7E54;
+  --bronze:#9C7E54;
+  --bronze-hi:#B59467;
+  --nav-h:72px;
+  --rhythm:140px;
+  --cell:40px;
+  --wrap:min(1360px, calc(100% - 48px));
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,system-ui;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:96px;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1;
+  overflow-x:hidden;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-weight:600}
+.wrap{width:var(--wrap);margin-inline:auto}
+.mono{font-family:var(--font-mono);font-size:14px;line-height:1.4;font-weight:400;font-variant-numeric:tabular-nums}
+a:focus-visible,input:focus-visible{outline:2px solid var(--steel);outline-offset:4px;border-radius:2px}
+::selection{background:var(--steel);color:var(--bg)}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--bg);color:var(--ink);
+  border:1px solid var(--hair);border-radius:2px;
+  padding:12px 16px;
+  font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+}
+.skip-link:focus{left:16px;top:16px}
 
+/* ---------- Nav (72px) ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;
+  height:var(--nav-h);
+  background:var(--bg);
+  border-bottom:1px solid var(--hair);
+}
+.nav-inner{
+  height:100%;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:24px;
+}
+.brand{
+  justify-self:start;
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15px;line-height:1;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  white-space:nowrap;
+  transition:color .18s ease;
+}
+.brand:hover{color:var(--steel)}
+.brand-mark{width:20px;height:20px;flex:none;display:block}
+.nav-links{display:flex;align-items:center;gap:24px;justify-self:center}
+.nav-link{
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:8px 0;
+  transition:color .18s ease;
+}
+.nav-link:hover{color:var(--ink)}
+.nav-mail{
+  justify-self:end;
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  white-space:nowrap;
+  padding-bottom:4px;
+  border-bottom:1px solid var(--hair);
+  transition:color .18s ease,border-color .18s ease;
+}
+.nav-mail:hover{color:var(--steel);border-color:var(--steel)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;border-bottom:1px solid var(--hair);overflow:hidden}
+.hero-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center;
+  gap:40px;
+  min-height:clamp(620px,calc(100vh - var(--nav-h)),840px);
+  padding-block:56px;
+}
+.hero-copy{position:relative;z-index:2;min-width:0}
+.hero-title{
+  font-size:clamp(40px,8vw,64px);
+  line-height:1.02;
+  font-weight:700;
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+.hero-tag{
+  margin-top:24px;
+  font-size:clamp(18px,2vw,24px);
+  line-height:1.25;
+  font-weight:500;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  max-width:24ch;
+}
+.hero-kicker{
+  margin-top:20px;
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-search{position:relative;margin-top:28px;max-width:440px}
+.hero-search svg{
+  position:absolute;left:16px;top:50%;
+  width:16px;height:16px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  color:var(--muted);
+}
+.hero-search input{
+  width:100%;height:48px;
+  padding:0 16px 0 44px;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--hair);
+  border-radius:2px;
+  font-family:var(--font-mono);
+  font-size:14px;line-height:1.4;font-weight:400;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .18s ease;
+}
+.hero-search input::placeholder{color:var(--muted);opacity:1}
+.hero-search input:focus{outline:2px solid var(--steel);outline-offset:2px;border-color:var(--steel)}
+.hero-links{
+  margin-top:36px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;
+}
+.arrow-link{
+  font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);
+  padding-bottom:6px;
+  border-bottom:1px solid var(--hair);
+  transition:color .18s ease,border-color .18s ease;
+}
+.arrow-link:hover{color:var(--steel);border-color:var(--steel)}
+.hero-instr{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:0;
+}
+.chrono-cap{
+  position:relative;z-index:1;
+  margin-top:10px;
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ===== CHRONOMETER-RULES-START =====
+   The only region where gradients are permitted:
+   hero bronze wash (radial) and the hairline grid floor (repeating-linear). */
+.hero-light{
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:radial-gradient(52% 62% at 68% 0%, rgba(156,126,84,.16) 0%, rgba(156,126,84,.06) 38%, rgba(156,126,84,0) 72%);
+}
+.instr-floor{
+  position:absolute;left:50%;top:50%;
+  width:min(620px,100%);height:540px;
+  transform:translate(-50%,-47%);
+  clip-path:ellipse(48% 48% at 50% 50%);
+  background-color:transparent;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(18,18,17,.10) 0, rgba(18,18,17,.10) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(0deg, rgba(18,18,17,.10) 0, rgba(18,18,17,.10) 1px, transparent 1px, transparent 40px);
+  opacity:.9;
+  pointer-events:none;
+}
+.chrono{display:block;position:relative;z-index:1;width:100%;max-width:480px;height:auto;margin-inline:auto}
+.chrono .d-plate{fill:var(--panel);stroke:var(--hair);stroke-width:1}
+.chrono .d-ring{fill:none;stroke:var(--hair);stroke-width:1}
+.chrono .d-tick{stroke:rgba(18,18,17,.38);stroke-width:1}
+.chrono .d-tick-major{stroke:var(--ink);stroke-width:1.6}
+.chrono .d-tick-quarter{stroke:var(--bronze);stroke-width:2.2}
+.chrono .d-num{font-family:var(--font-mono);font-size:15px;font-weight:400;fill:var(--muted)}
+.chrono .d-num-major{font-size:18px;font-weight:500;fill:var(--ink)}
+.chrono .d-brand{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.18em;fill:var(--ink)}
+.chrono .d-brand-2{font-family:var(--font-mono);font-size:11px;font-weight:400;fill:var(--muted)}
+.chrono .d-sub{fill:var(--bg);stroke:var(--hair);stroke-width:1}
+.chrono .d-subtick{stroke:var(--muted);stroke-width:1}
+.chrono .d-subtick-q{stroke:var(--ink);stroke-width:1.4}
+.chrono .hand-h{stroke:var(--ink);stroke-width:8;stroke-linecap:butt}
+.chrono .hand-m{stroke:var(--ink);stroke-width:4.5;stroke-linecap:butt}
+.chrono .hand-s{stroke:var(--bronze);stroke-width:2}
+.chrono .hand-sub{stroke:var(--ink);stroke-width:1.6}
+.chrono .hub-ink{fill:var(--ink)}
+.chrono .hub-bronze{fill:var(--bronze)}
+/* ===== CHRONOMETER-RULES-END ===== */
+
+/* ---------- Sections ---------- */
+.sec{margin-top:var(--rhythm)}
+.sec-last{margin-bottom:var(--rhythm)}
+.sec-head-row{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px 24px;flex-wrap:wrap;
+}
+.sec-head h2{
+  font-size:clamp(28px,4vw,40px);
+  line-height:1.10;
+  font-weight:600;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+.sec-range{color:var(--muted);white-space:nowrap}
+.sec-kicker{
+  margin-top:16px;
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+}
+.sec-kicker a{
+  display:inline-block;
+  padding-bottom:4px;
+  border-bottom:1px solid var(--hair);
+  transition:color .18s ease,border-color .18s ease;
+}
+.sec-kicker a:hover{color:var(--steel);border-color:var(--steel)}
+
+/* ---------- Tool matrix (1px hairline gutter, 40px cell padding) ---------- */
+.tool-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  background:var(--hair);
+  border:1px solid var(--hair);
+}
+.tool{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:24px;
+  min-height:148px;
+  padding:var(--cell);
+  background:var(--bg);
+  min-width:0;
+  transition:background-color .18s ease;
+}
+.tool:hover{background:var(--panel)}
+.tool:focus-visible{outline-offset:-3px}
+.tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tool-num{
+  font-family:var(--font-mono);
+  font-size:14px;line-height:1.4;font-weight:400;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.tool-go{
+  font-family:var(--font-mono);
+  font-size:14px;line-height:1.4;
+  color:var(--muted);
+  transition:color .18s ease,transform .18s ease;
+}
+.tool:hover .tool-go{color:var(--steel);transform:translateX(3px)}
+.tool-name{
+  display:block;
+  font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.tool-fill{display:none;background:var(--bg)}
+
+/* ---------- Sub-blocks inside a numbered section ---------- */
+.subblock{margin-top:72px}
+.sub-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px 24px;flex-wrap:wrap;
+}
+.sub-head h3{
+  font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.sub-range{color:var(--muted);white-space:nowrap}
+.sub-head + .tool-grid{margin-top:24px}
+
+/* ---------- Statement band ---------- */
+.strip{
+  margin-top:var(--rhythm);
+  background:var(--panel);
+  border-top:1px solid var(--hair);
+  border-bottom:1px solid var(--hair);
+}
+.strip-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:24px 64px;
+  align-items:start;
+  padding-block:64px;
+}
+.strip-mark{display:block;width:32px;height:32px;margin-bottom:20px}
+.strip h2{
+  font-size:clamp(28px,4vw,40px);
+  line-height:1.10;
+  font-weight:600;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+.strip-body p{max-width:65ch;color:var(--ink)}
+.strip-body p + p{margin-top:16px;color:var(--muted)}
+
+/* ---------- Footer directory ---------- */
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  background:var(--hair);
+  border:1px solid var(--hair);
+}
+.footer-col{
+  background:var(--bg);
+  padding:36px 40px 40px;
+  min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.foot-head{
+  width:100%;
+  padding-bottom:16px;margin-bottom:10px;
+  border-bottom:1px solid var(--hair);
+  font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);
+}
+.footer-col a{
+  font-family:var(--font-mono);
+  font-size:14px;line-height:1.4;font-weight:400;
+  color:var(--muted);
+  padding:5px 0;
+  overflow-wrap:anywhere;
+  transition:color .18s ease;
+}
+.footer-col a:hover{color:var(--steel)}
+.footer-fill{justify-content:space-between;gap:24px}
+.fill-dial{display:block;width:64px;height:64px}
+.fill-tag{
+  font-size:11px;line-height:1.6;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+  max-width:32ch;
+}
+
+/* ---------- Footer ledger ---------- */
+.ledger{margin-top:64px;border-top:1px solid var(--hair)}
+.ledger-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 32px;
+  padding-block:28px;
+}
+.ledger-item{
+  font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.18em;
+  color:var(--muted);
+}
+.ledger-trust{display:flex;flex-wrap:wrap;gap:10px 24px;text-transform:uppercase}
+.ledger-trust a{padding-bottom:4px;border-bottom:1px solid var(--hair);transition:color .18s ease,border-color .18s ease}
+.ledger-trust a:hover{color:var(--ink);border-color:var(--ink)}
+.ledger-right{text-transform:uppercase;text-align:right}
+.ledger a:hover{color:var(--ink)}
+.ledger-right a{border-bottom:1px solid var(--hair);transition:color .18s ease,border-color .18s ease}
+.ledger-right a:hover{border-color:var(--ink)}
+
+/* ---------- Mobile dock (shown ≤640px) ---------- */
+.mobile-dock{display:none}
+
+/* ---------- Responsive ---------- */
+@media (min-width:1181px){
+  .tool-fill.f4{display:block}
+}
+@media (min-width:861px) and (max-width:1180px){
+  .tool-fill.f3{display:block}
+}
+@media (min-width:641px) and (max-width:860px){
+  .tool-fill.f2{display:block}
+}
+@media (max-width:1320px){
+  .nav-inner{grid-template-columns:auto 1fr;gap:16px}
+  .nav-links{display:none}
+  .brand{font-size:14px;letter-spacing:.12em}
+  .nav-mail{font-size:10px;letter-spacing:.14em}
+}
+@media (max-width:1180px){
+  .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding-block:48px 32px}
+  .hero-instr{order:2}
+  .chrono{max-width:400px}
+  .instr-floor{height:420px}
+  .strip-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:48px}
+  .sec{margin-top:96px}
+  .sec-last{margin-bottom:96px}
+  .strip{margin-top:96px}
+  .ledger-inner{flex-direction:column;align-items:flex-start}
+  .ledger-right{text-align:left}
+}
+@media (max-width:860px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--wrap:calc(100% - 32px)}
+  .sec{margin-top:72px}
+  .sec-last{margin-bottom:72px}
+  .strip{margin-top:72px}
+  .hero-grid{padding-block:40px 28px}
+  .hero-tag{margin-top:20px}
+  .hero-links{margin-top:32px;gap:14px 28px}
+  .chrono{max-width:300px}
+  .instr-floor{height:320px}
+  .tool-grid{grid-template-columns:minmax(0,1fr)}
+  .tool{padding:24px;min-height:0;gap:16px}
+  .subblock{margin-top:56px}
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-col{padding:28px 24px 32px}
+  .footer-fill{gap:20px}
+  .ledger{margin-top:48px}
+  .ledger-inner{padding-block:24px}
+  .ledger-item{letter-spacing:.14em}
+  .mobile-dock{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    background:var(--panel);
+    border-top:1px solid var(--hair);
+  }
+  .mobile-dock a{
+    font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+    text-align:center;
+    padding:18px 4px;
+    border-left:1px solid var(--hair);
+    white-space:nowrap;
+    transition:color .18s ease;
+  }
+  .mobile-dock a:first-child{border-left:0}
+  .mobile-dock a:hover{color:var(--ink)}
+}
+@media (max-width:400px){
+  .brand{font-size:13px;letter-spacing:.10em}
+  .nav-mail{font-size:9.5px;letter-spacing:.10em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header">
-  <div class="site-announcement">Free tools. No accounts. Browser-first processing.</div>
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="ToolHearth home">Tool<span>Hearth</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">☰</button>
-    <nav class="header-nav" id="primary-navigation" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/#calculators">Calculators</a>
-      <a href="/#converters">Converters</a>
-      <a href="/#developer-tools">Dev Tools</a>
-      <a href="/blog/">Blog</a>
-      <a href="/contact.html">Contact</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="ToolHearth home"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="12.00" y1="4.60" x2="12.00" y2="2.80" stroke="currentColor" stroke-width="1.2"/><line x1="19.40" y1="12.00" x2="21.20" y2="12.00" stroke="currentColor" stroke-width="1.2"/><line x1="12.00" y1="19.40" x2="12.00" y2="21.20" stroke="currentColor" stroke-width="1.2"/><line x1="4.60" y1="12.00" x2="2.80" y2="12.00" stroke="currentColor" stroke-width="1.2"/><g transform="rotate(57.6 12 12)"><line x1="12" y1="12" x2="12" y2="4.6" stroke="#9C7E54" stroke-width="1.6"/></g><line x1="12" y1="12" x2="15.6" y2="14.2" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>ToolHearth</span></a>
+    <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+      <a class="nav-link" href="#popular">I. POPULAR RIGHT NOW</a>
+      <a class="nav-link" href="#calculators">II. CALCULATORS</a>
+      <a class="nav-link" href="#developer-tools">III. DEVELOPER TOOLS</a>
+      <a class="nav-link" href="#generators">IV. GENERATORS</a>
+      <a class="nav-link" href="#money-pages">V. HIGH-INTENT MONEY PAGES</a>
     </nav>
+    <a class="nav-mail" href="/contact.html">CONTACT →</a>
   </div>
 </header>
-<div class="container" id="main-content">
 
-<section class="hero">
-  <h1>Free Online Tools</h1>
-  <p>Calculators, converters, generators, and utilities — all free, no sign-up required.</p>
-  <div class="hero-search">
-    <input type="text" id="toolSearch" placeholder="Search tools..." oninput="filterTools(this.value)">
-  </div>
-</section>
+<main id="main-content">
 
-<section style="margin: 48px 0; padding: 32px; background: var(--color-cream-200); border-radius: 8px; text-align: center;">
-  <h2 style="margin-top: 0;">Popular Right Now</h2>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 24px;">
-    <a href="/bmi-calculator.html" class="cat-link" style="padding: 16px; background: white; border-radius: 6px; text-decoration: none; color: inherit;">BMI Calculator</a>
-    <a href="/currency-converter.html" class="cat-link" style="padding: 16px; background: white; border-radius: 6px; text-decoration: none; color: inherit;">Currency Converter</a>
-    <a href="/password-generator.html" class="cat-link" style="padding: 16px; background: white; border-radius: 6px; text-decoration: none; color: inherit;">Password Generator</a>
-    <a href="/qr-generator.html" class="cat-link" style="padding: 16px; background: white; border-radius: 6px; text-decoration: none; color: inherit;">QR Code Generator</a>
-  </div>
-</section>
-
-<div id="toolContainer">
-<section class="cat-section" data-category="calculators">
-  <h2 id="calculators">Calculators</h2>
-  <div class="cat-grid">
-    <a href="/bmi-calculator.html" class="cat-link" data-tool="bmi-calculator">BMI Calculator</a>
-    <a href="/body-fat-calculator.html" class="cat-link" data-tool="body-fat-calculator">Body Fat Calculator</a>
-    <a href="/bmr-calculator.html" class="cat-link" data-tool="bmr-calculator">BMR Calculator</a>
-    <a href="/calorie-calculator.html" class="cat-link" data-tool="calorie-calculator">Calorie Calculator</a>
-    <a href="/macro-calculator.html" class="cat-link" data-tool="macro-calculator">Macro Calculator</a>
-    <a href="/ideal-weight-calculator.html" class="cat-link" data-tool="ideal-weight-calculator">Ideal Weight Calculator</a>
-    <a href="/water-intake-calculator.html" class="cat-link" data-tool="water-intake-calculator">Water Intake Calculator</a>
-    <a href="/sleep-calculator.html" class="cat-link" data-tool="sleep-calculator">Sleep Calculator</a>
-    <a href="/blood-alcohol-calculator.html" class="cat-link" data-tool="blood-alcohol-calculator">Blood Alcohol Calculator</a>
-    <a href="/running-pace-calculator.html" class="cat-link" data-tool="running-pace-calculator">Running Pace Calculator</a>
-    <a href="/due-date-calculator.html" class="cat-link" data-tool="due-date-calculator">Due Date Calculator</a>
-    <a href="/ovulation-calculator.html" class="cat-link" data-tool="ovulation-calculator">Ovulation Calculator</a>
-    <a href="/pregnancy-week-calculator.html" class="cat-link" data-tool="pregnancy-week-calculator">Pregnancy Week Calculator</a>
-    <a href="/mortgage-calculator.html" class="cat-link" data-tool="mortgage-calculator">Mortgage Calculator</a>
-    <a href="/compound-interest-calculator.html" class="cat-link" data-tool="compound-interest-calculator">Compound Interest Calculator</a>
-    <a href="/investment-calculator.html" class="cat-link" data-tool="investment-calculator">Investment Calculator</a>
-    <a href="/investment-returns-calculator.html" class="cat-link" data-tool="investment-returns-calculator">Investment Returns Calculator</a>
-    <a href="/retirement-calculator.html" class="cat-link" data-tool="retirement-calculator">Retirement Calculator</a>
-    <a href="/salary-calculator.html" class="cat-link" data-tool="salary-calculator">Salary Calculator</a>
-    <a href="/budget-calculator.html" class="cat-link" data-tool="budget-calculator">Budget Calculator</a>
-    <a href="/savings-goal-calculator.html" class="cat-link" data-tool="savings-goal-calculator">Savings Goal Calculator</a>
-    <a href="/debt-payoff-calculator.html" class="cat-link" data-tool="debt-payoff-calculator">Debt Payoff Calculator</a>
-    <a href="/tip-calculator.html" class="cat-link" data-tool="tip-calculator">Tip Calculator</a>
-    <a href="/discount-calculator.html" class="cat-link" data-tool="discount-calculator">Discount Calculator</a>
-    <a href="/fuel-cost-calculator.html" class="cat-link" data-tool="fuel-cost-calculator">Fuel Cost Calculator</a>
-    <a href="/gpa-calculator.html" class="cat-link" data-tool="gpa-calculator">Gpa Calculator</a>
-    <a href="/grade-calculator.html" class="cat-link" data-tool="grade-calculator">Grade Calculator</a>
-    <a href="/birthday-countdown.html" class="cat-link" data-tool="birthday-countdown">Birthday Countdown</a>
-    <a href="/event-countdown.html" class="cat-link" data-tool="event-countdown">Event Countdown</a>
-    <a href="/christmas-planning.html" class="cat-link" data-tool="christmas-planning">Christmas Planning</a>
-  </div>
-</section>
-<section class="cat-section" data-category="converters">
-  <h2 id="converters">Converters</h2>
-  <div class="cat-grid">
-    <a href="/unit-converter.html" class="cat-link" data-tool="unit-converter">Unit Converter</a>
-    <a href="/currency-converter.html" class="cat-link" data-tool="currency-converter">Currency Converter</a>
-    <a href="/inches-to-feet.html" class="cat-link" data-tool="inches-to-feet">Inches to Feet</a>
-    <a href="/km-to-miles.html" class="cat-link" data-tool="km-to-miles">KM to Miles</a>
-    <a href="/mm-to-inches.html" class="cat-link" data-tool="mm-to-inches">MM to Inches</a>
-    <a href="/temperature-converter.html" class="cat-link" data-tool="temperature-converter">Temperature Converter</a>
-    <a href="/timezone-converter.html" class="cat-link" data-tool="timezone-converter">Timezone Converter</a>
-    <a href="/text-case-converter.html" class="cat-link" data-tool="text-case-converter">Text Case Converter</a>
-    <a href="/binary-translator.html" class="cat-link" data-tool="binary-translator">Binary Translator</a>
-    <a href="/morse-code.html" class="cat-link" data-tool="morse-code">Morse Code</a>
-    <a href="/roman-numeral.html" class="cat-link" data-tool="roman-numeral">Roman Numeral Converter</a>
-    <a href="/base64.html" class="cat-link" data-tool="base64">Base64</a>
-    <a href="/url-encoder.html" class="cat-link" data-tool="url-encoder">URL Encoder / Decoder</a>
-    <a href="/color-converter.html" class="cat-link" data-tool="color-converter">Color Converter</a>
-    <a href="/html-entities.html" class="cat-link" data-tool="html-entities">HTML Entities</a>
-    <a href="/yaml-json-converter.html" class="cat-link" data-tool="yaml-json-converter">YAML to JSON Converter</a>
-    <a href="/json-formatter.html" class="cat-link" data-tool="json-formatter">JSON Formatter</a>
-    <a href="/sql-formatter.html" class="cat-link" data-tool="sql-formatter">SQL Formatter</a>
-    <a href="/markdown-preview.html" class="cat-link" data-tool="markdown-preview">Markdown Preview</a>
-    <a href="/cron-expression-generator.html" class="cat-link" data-tool="cron-expression-generator">Cron Expression Generator</a>
-  </div>
-</section>
-<section class="cat-section" data-category="developer-tools">
-  <h2 id="developer-tools">Developer Tools</h2>
-  <div class="cat-grid">
-    <a href="/ascii-table.html" class="cat-link" data-tool="ascii-table">ASCII Table</a>
-    <a href="/regex-tester.html" class="cat-link" data-tool="regex-tester">Regex Tester</a>
-    <a href="/uuid-generator.html" class="cat-link" data-tool="uuid-generator">UUID Generator</a>
-    <a href="/jwt-decoder.html" class="cat-link" data-tool="jwt-decoder">JWT Decoder</a>
-    <a href="/html-preview.html" class="cat-link" data-tool="html-preview">HTML Preview</a>
-    <a href="/diff-checker.html" class="cat-link" data-tool="diff-checker">Diff Checker</a>
-    <a href="/csv-viewer.html" class="cat-link" data-tool="csv-viewer">CSV Viewer</a>
-    <a href="/mime-types.html" class="cat-link" data-tool="mime-types">MIME Types Reference</a>
-    <a href="/seo-meta-generator.html" class="cat-link" data-tool="seo-meta-generator">SEO Meta Tag Generator</a>
-    <a href="/password-strength.html" class="cat-link" data-tool="password-strength">Password Strength Checker</a>
-    <a href="/color-picker.html" class="cat-link" data-tool="color-picker">Color Picker</a>
-    <a href="/color-palette.html" class="cat-link" data-tool="color-palette">Color Palette Generator</a>
-    <a href="/gradient-builder.html" class="cat-link" data-tool="gradient-builder">Gradient Builder</a>
-    <a href="/box-shadow.html" class="cat-link" data-tool="box-shadow">Box Shadow Generator</a>
-    <a href="/typography-tester.html" class="cat-link" data-tool="typography-tester">Typography Tester</a>
-    <a href="/grid-layout.html" class="cat-link" data-tool="grid-layout">Grid Layout Generator</a>
-    <a href="/emoji-picker.html" class="cat-link" data-tool="emoji-picker">Emoji Picker</a>
-    <a href="/lorem-ipsum.html" class="cat-link" data-tool="lorem-ipsum">Lorem Ipsum Generator</a>
-    <a href="/browser-info.html" class="cat-link" data-tool="browser-info">Browser Info</a>
-    <a href="/what-is-my-ip.html" class="cat-link" data-tool="what-is-my-ip">What Is My IP</a>
-    <a href="/word-counter.html" class="cat-link" data-tool="word-counter">Word Counter</a>
-    <a href="/character-counter.html" class="cat-link" data-tool="character-counter">Character Counter</a>
-    <a href="/accessibility-checker.html" class="cat-link" data-tool="accessibility-checker">Accessibility Checker</a>
-    <a href="/pagespeed-analyzer.html" class="cat-link" data-tool="pagespeed-analyzer">PageSpeed Analyzer</a>
-    <a href="/broken-link-checker.html" class="cat-link" data-tool="broken-link-checker">Broken Link Checker</a>
-    <a href="/redirect-checker.html" class="cat-link" data-tool="redirect-checker">Redirect Checker</a>
-    <a href="/domain-inspector.html" class="cat-link" data-tool="domain-inspector">Domain Inspector</a>
-    <a href="/dns-lookup.html" class="cat-link" data-tool="dns-lookup">DNS Lookup</a>
-    <a href="/whois-lookup.html" class="cat-link" data-tool="whois-lookup">WHOIS Lookup</a>
-    <a href="/ssl-inspector.html" class="cat-link" data-tool="ssl-inspector">SSL Inspector</a>
-    <a href="/sitemap-generator.html" class="cat-link" data-tool="sitemap-generator">Sitemap Generator</a>
-    <a href="/http-status-checker.html" class="cat-link" data-tool="http-status-checker">HTTP Status Checker</a>
-    <a href="/responsive-checker.html" class="cat-link" data-tool="responsive-checker">Responsive Checker</a>
-    <a href="/open-graph-generator.html" class="cat-link" data-tool="open-graph-generator">Open Graph Generator</a>
-    <a href="/keyword-density-checker.html" class="cat-link" data-tool="keyword-density-checker">Keyword Density Checker</a>
-    <a href="/html-to-pdf.html" class="cat-link" data-tool="html-to-pdf">HTML to PDF</a>
-    <a href="/image-compressor.html" class="cat-link" data-tool="image-compressor">Image Compressor</a>
-    <a href="/favicon-downloader.html" class="cat-link" data-tool="favicon-downloader">Favicon Downloader</a>
-    <a href="/anagram-solver.html" class="cat-link" data-tool="anagram-solver">Anagram Solver</a>
-    <a href="/word-unscrambler.html" class="cat-link" data-tool="word-unscrambler">Word Unscrambler</a>
-    <a href="/wordle-solver.html" class="cat-link" data-tool="wordle-solver">Wordle Solver</a>
-    <a href="/random-word-generator.html" class="cat-link" data-tool="random-word-generator">Random Word Generator</a>
-    <a href="/accessibility-checker.html" class="cat-link" data-tool="accessibility-checker">Accessibility Checker</a>
-    <a href="/website-performance-analyzer.html" class="cat-link" data-tool="website-performance-analyzer">Website Performance Analyzer</a>
-    <a href="/broken-link-checker.html" class="cat-link" data-tool="broken-link-checker">Broken Link Checker</a>
-    <a href="/domain-inspector.html" class="cat-link" data-tool="domain-inspector">Domain Inspector</a>
-    <a href="/sitemap-generator.html" class="cat-link" data-tool="sitemap-generator">Sitemap Generator</a>
-    <a href="/http-status-checker.html" class="cat-link" data-tool="http-status-checker">HTTP Status & Headers Checker</a>
-    <a href="/responsive-website-checker.html" class="cat-link" data-tool="responsive-website-checker">Responsive Website Checker</a>
-    <a href="/open-graph-image-generator.html" class="cat-link" data-tool="open-graph-image-generator">Open Graph Image Generator</a>
-    <a href="/keyword-density-checker.html" class="cat-link" data-tool="keyword-density-checker">Keyword Density Checker</a>
-    <a href="/html-to-pdf.html" class="cat-link" data-tool="html-to-pdf">HTML to PDF</a>
-    <a href="/image-compressor.html" class="cat-link" data-tool="image-compressor">Image Compressor</a>
-    <a href="/favicon-extractor.html" class="cat-link" data-tool="favicon-extractor">Favicon Extractor</a>
-  </div>
-</section>
-<section class="cat-section" data-category="generators">
-  <h2 id="generators">Generators</h2>
-  <div class="cat-grid">
-    <a href="/qr-generator.html" class="cat-link" data-tool="qr-generator">QR Code Generator</a>
-    <a href="/random-number.html" class="cat-link" data-tool="random-number">Random Number Generator</a>
-    <a href="/random-quote.html" class="cat-link" data-tool="random-quote">Random Quote Generator</a>
-    <a href="/random-fact.html" class="cat-link" data-tool="random-fact">Random Fact Generator</a>
-    <a href="/random-name-generator.html" class="cat-link" data-tool="random-name-generator">Random Name Generator</a>
-    <a href="/password-generator.html" class="cat-link" data-tool="password-generator">Password Generator</a>
-    <a href="/list-randomizer.html" class="cat-link" data-tool="list-randomizer">List Randomizer</a>
-    <a href="/decision-maker.html" class="cat-link" data-tool="decision-maker">Decision Maker</a>
-    <a href="/dice-roller.html" class="cat-link" data-tool="dice-roller">Dice Roller</a>
-    <a href="/joke-generator.html" class="cat-link" data-tool="joke-generator">Joke Generator</a>
-    <a href="/programming-jokes.html" class="cat-link" data-tool="programming-jokes">Programming Jokes</a>
-    <a href="/cat-facts.html" class="cat-link" data-tool="cat-facts">Cat Facts</a>
-    <a href="/dog-pics.html" class="cat-link" data-tool="dog-pics">Dog Pics</a>
-    <a href="/anime-quotes.html" class="cat-link" data-tool="anime-quotes">Anime Quotes</a>
-    <a href="/trivia.html" class="cat-link" data-tool="trivia">Trivia</a>
-    <a href="/cocktail-recipes.html" class="cat-link" data-tool="cocktail-recipes">Cocktail Recipes</a>
-    <a href="/bible-verse.html" class="cat-link" data-tool="bible-verse">Bible Verse Generator</a>
-    <a href="/nasa-apod.html" class="cat-link" data-tool="nasa-apod">NASA Astronomy Picture</a>
-    <a href="/hacker-news.html" class="cat-link" data-tool="hacker-news">Hacker News Reader</a>
-    <a href="/weather.html" class="cat-link" data-tool="weather">Weather Lookup</a>
-    <a href="/country-lookup.html" class="cat-link" data-tool="country-lookup">Country Lookup</a>
-  </div>
-</section>
-<section class="cat-section" data-category="timers-clocks">
-  <h2 id="timers-clocks">Timers & Clocks</h2>
-  <div class="cat-grid">
-    <a href="/pomodoro-timer.html" class="cat-link" data-tool="pomodoro-timer">Pomodoro Timer</a>
-    <a href="/timer.html" class="cat-link" data-tool="timer">Timer</a>
-    <a href="/stopwatch.html" class="cat-link" data-tool="stopwatch">Stopwatch</a>
-    <a href="/metronome.html" class="cat-link" data-tool="metronome">Metronome</a>
-    <a href="/world-clock.html" class="cat-link" data-tool="world-clock">World Clock</a>
-    <a href="/countdown-timer.html" class="cat-link" data-tool="countdown-timer">Countdown Timer</a>
-  </div>
-</section>
-<section class="cat-section" data-category="health-fitness">
-  <h2 id="health-fitness">Health & Fitness</h2>
-  <div class="cat-grid">
-    <a href="/bmi-calculator.html" class="cat-link" data-tool="bmi-calculator">BMI Calculator</a>
-    <a href="/calorie-calculator.html" class="cat-link" data-tool="calorie-calculator">Calorie Calculator</a>
-    <a href="/body-fat-calculator.html" class="cat-link" data-tool="body-fat-calculator">Body Fat Calculator</a>
-    <a href="/bmr-calculator.html" class="cat-link" data-tool="bmr-calculator">BMR Calculator</a>
-    <a href="/ideal-weight-calculator.html" class="cat-link" data-tool="ideal-weight-calculator">Ideal Weight Calculator</a>
-    <a href="/macro-calculator.html" class="cat-link" data-tool="macro-calculator">Macro Calculator</a>
-    <a href="/water-intake-calculator.html" class="cat-link" data-tool="water-intake-calculator">Water Intake Calculator</a>
-    <a href="/sleep-calculator.html" class="cat-link" data-tool="sleep-calculator">Sleep Calculator</a>
-    <a href="/blood-alcohol-calculator.html" class="cat-link" data-tool="blood-alcohol-calculator">Blood Alcohol Calculator</a>
-    <a href="/running-pace-calculator.html" class="cat-link" data-tool="running-pace-calculator">Running Pace Calculator</a>
-    <a href="/food-nutrition.html" class="cat-link" data-tool="food-nutrition">Food Nutrition Lookup</a>
-  </div>
-</section>
-
-</div>
-
-<section class="homepage-about" aria-labelledby="why-toolhearth">
-  <h2 id="why-toolhearth">Useful answers without the friction</h2>
-  <p>toolhearth brings practical calculators, converters, generators, and browser-based utilities into one fast, free collection. Tools run directly in your browser and do not require an account.</p>
-  <p>Use the categories above to find everyday health, finance, developer, writing, and time tools. Important decisions should always be checked against qualified professional advice and authoritative sources.</p>
-</section>
-
-<section class="cat-section" data-category="money-pages">
-  <h2 id="money-pages">High-Intent Money Pages</h2>
-  <div class="cat-grid">
-    <a href="/affiliate-best-web-hosting.html" class="cat-link" data-tool="affiliate-best-web-hosting">Best Web Hosting</a>
-    <a href="/affiliate-best-email-tools.html" class="cat-link" data-tool="affiliate-best-email-tools">Best Email Tools</a>
-    <a href="/affiliate-best-crm-software.html" class="cat-link" data-tool="affiliate-best-crm-software">Best CRM Software</a>
-    <a href="/affiliate-best-ai-writing.html" class="cat-link" data-tool="affiliate-best-ai-writing">Best AI Writing</a>
-    <a href="/affiliate-best-ai-marketing-tools.html" class="cat-link" data-tool="affiliate-best-ai-marketing-tools">Best AI Marketing Tools</a>
-    <a href="/virtual-assistant-agency.html" class="cat-link" data-tool="virtual-assistant-agency">Virtual Assistant Agency</a>
-    <a href="/template-marketplace.html" class="cat-link" data-tool="template-marketplace">Template Marketplace</a>
-    <a href="/pdf-compress.html" class="cat-link" data-tool="pdf-compress">PDF Compress</a>
-    <a href="/pdf-to-word.html" class="cat-link" data-tool="pdf-to-word">PDF to Word</a>
-    <a href="/pdf-to-jpeg.html" class="cat-link" data-tool="pdf-to-jpeg">PDF to JPEG</a>
-    <a href="/compound-interest-calculator.html" class="cat-link" data-tool="compound-interest-calculator">Compound Interest</a>
-    <a href="/investment-returns-calculator.html" class="cat-link" data-tool="investment-returns-calculator">Investment Returns</a>
-    <a href="/retirement-calculator.html" class="cat-link" data-tool="retirement-calculator">Retirement Calculator</a>
-    <a href="/debt-payoff-calculator.html" class="cat-link" data-tool="debt-payoff-calculator">Debt Payoff</a>
-    <a href="/remote-ai-jobs-board.html" class="cat-link" data-tool="remote-ai-jobs-board">Remote AI Jobs Board</a>
-
-  </div>
-</section>
-
-<script>
-function filterTools(q) {
-  q = q.toLowerCase();
-  document.querySelectorAll('.cat-link').forEach(el => {
-    el.style.display = el.textContent.toLowerCase().includes(q) ? 'block' : 'none';
-  });
-  document.querySelectorAll('.cat-section').forEach(section => {
-    const visible = [...section.querySelectorAll('.cat-link')].some(el => el.style.display !== 'none');
-    section.style.display = visible ? 'block' : 'none';
-  });
-}
-</script>
-</div><!-- /container -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-grid">
-  <div class="footer-col">
-    <h4>Calculators</h4>
-    <a href="/bmi-calculator.html">BMI Calculator</a>
-    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
-    <a href="/bmr-calculator.html">BMR Calculator</a>
-    <a href="/calorie-calculator.html">Calorie Calculator</a>
-    <a href="/macro-calculator.html">Macro Calculator</a>
-    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
-    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
-    <a href="/sleep-calculator.html">Sleep Calculator</a>
-  </div>
-  <div class="footer-col">
-    <h4>Converters</h4>
-    <a href="/unit-converter.html">Unit Converter</a>
-    <a href="/currency-converter.html">Currency Converter</a>
-    <a href="/inches-to-feet.html">Inches to Feet</a>
-    <a href="/km-to-miles.html">KM to Miles</a>
-    <a href="/mm-to-inches.html">MM to Inches</a>
-    <a href="/temperature-converter.html">Temperature Converter</a>
-    <a href="/timezone-converter.html">Timezone Converter</a>
-    <a href="/text-case-converter.html">Text Case Converter</a>
-  </div>
-  <div class="footer-col">
-    <h4>Developer Tools</h4>
-    <a href="/ascii-table.html">ASCII Table</a>
-    <a href="/regex-tester.html">Regex Tester</a>
-    <a href="/uuid-generator.html">UUID Generator</a>
-    <a href="/jwt-decoder.html">JWT Decoder</a>
-    <a href="/html-preview.html">HTML Preview</a>
-    <a href="/diff-checker.html">Diff Checker</a>
-    <a href="/csv-viewer.html">CSV Viewer</a>
-    <a href="/mime-types.html">MIME Types Reference</a>
-  </div>
-  <div class="footer-col">
-    <h4>Generators</h4>
-    <a href="/qr-generator.html">QR Code Generator</a>
-    <a href="/random-number.html">Random Number Generator</a>
-    <a href="/random-quote.html">Random Quote Generator</a>
-    <a href="/random-fact.html">Random Fact Generator</a>
-    <a href="/random-name-generator.html">Random Name Generator</a>
-    <a href="/password-generator.html">Password Generator</a>
-    <a href="/list-randomizer.html">List Randomizer</a>
-    <a href="/decision-maker.html">Decision Maker</a>
-  </div>
-  <div class="footer-col">
-    <h4>Timers & Clocks</h4>
-    <a href="/pomodoro-timer.html">Pomodoro Timer</a>
-    <a href="/timer.html">Timer</a>
-    <a href="/stopwatch.html">Stopwatch</a>
-    <a href="/metronome.html">Metronome</a>
-    <a href="/world-clock.html">World Clock</a>
-    <a href="/countdown-timer.html">Countdown Timer</a>
-  </div>
-  <div class="footer-col">
-    <h4>Health & Fitness</h4>
-    <a href="/bmi-calculator.html">BMI Calculator</a>
-    <a href="/calorie-calculator.html">Calorie Calculator</a>
-    <a href="/body-fat-calculator.html">Body Fat Calculator</a>
-    <a href="/bmr-calculator.html">BMR Calculator</a>
-    <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
-    <a href="/macro-calculator.html">Macro Calculator</a>
-    <a href="/water-intake-calculator.html">Water Intake Calculator</a>
-    <a href="/sleep-calculator.html">Sleep Calculator</a>
-  </div>
-  <div class="footer-col">
-    <h4>Money Pages</h4>
-    <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
-    <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
-    <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
-    <a href="/template-marketplace.html">Template Marketplace</a>
-    <a href="/pdf-compress.html">PDF Compress</a>
-    <a href="/pdf-to-word.html">PDF to Word</a>
-    <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
-    <a href="/retirement-calculator.html">Retirement Calculator</a>
-  </div>
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title">Free Online Tools</h1>
+        <p class="hero-tag">Calculators, converters, generators, and utilities — all free, no sign-up required.</p>
+        <p class="hero-kicker">Free tools. No accounts. Browser-first processing.</p>
+        <div class="hero-search">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="10.4" y1="10.4" x2="14" y2="14" stroke="currentColor" stroke-width="1.4"/></svg>
+          <input type="text" id="toolSearch" placeholder="Search tools..." oninput="filterTools(this.value)" aria-label="Search tools...">
+        </div>
+        <div class="hero-links">
+          <a class="arrow-link" href="#popular">POPULAR RIGHT NOW →</a>
+          <a class="arrow-link" href="#why-toolhearth">USEFUL ANSWERS WITHOUT THE FRICTION</a>
+        </div>
+      </div>
+      <!-- hero-instr carries id="monoStage" / chrono carries id="monoScene" so the shared build/shot.mjs screenshot check can locate the stage -->
+      <div class="hero-instr" id="monoStage">
+        <div class="instr-floor" aria-hidden="true"></div>
+        <svg class="chrono" id="monoScene" viewBox="0 0 520 520" role="img" aria-label="Calibrated chronometer face showing local time">
+        <circle class="d-plate" cx="260" cy="260" r="238"/>
+        <circle class="d-ring" cx="260" cy="260" r="230"/>
+        <line class="d-tick-quarter" x1="260.00" y1="60.00" x2="260.00" y2="36.00"/>
+        <line class="d-tick" x1="282.37" y1="47.17" x2="283.41" y2="37.23"/>
+        <line class="d-tick" x1="304.49" y1="50.68" x2="306.57" y2="40.89"/>
+        <line class="d-tick" x1="326.13" y1="56.47" x2="329.22" y2="46.96"/>
+        <line class="d-tick" x1="347.04" y1="64.50" x2="351.11" y2="55.37"/>
+        <line class="d-tick-major" x1="362.00" y1="83.33" x2="372.00" y2="66.01"/>
+        <line class="d-tick" x1="385.79" y1="86.87" x2="391.66" y2="78.78"/>
+        <line class="d-tick" x1="403.19" y1="100.97" x2="409.89" y2="93.54"/>
+        <line class="d-tick" x1="419.03" y1="116.81" x2="426.46" y2="110.11"/>
+        <line class="d-tick" x1="433.13" y1="134.21" x2="441.22" y2="128.34"/>
+        <line class="d-tick-major" x1="436.67" y1="158.00" x2="453.99" y2="148.00"/>
+        <line class="d-tick" x1="455.50" y1="172.96" x2="464.63" y2="168.89"/>
+        <line class="d-tick" x1="463.53" y1="193.87" x2="473.04" y2="190.78"/>
+        <line class="d-tick" x1="469.32" y1="215.51" x2="479.11" y2="213.43"/>
+        <line class="d-tick" x1="472.83" y1="237.63" x2="482.77" y2="236.59"/>
+        <line class="d-tick-quarter" x1="460.00" y1="260.00" x2="484.00" y2="260.00"/>
+        <line class="d-tick" x1="472.83" y1="282.37" x2="482.77" y2="283.41"/>
+        <line class="d-tick" x1="469.32" y1="304.49" x2="479.11" y2="306.57"/>
+        <line class="d-tick" x1="463.53" y1="326.13" x2="473.04" y2="329.22"/>
+        <line class="d-tick" x1="455.50" y1="347.04" x2="464.63" y2="351.11"/>
+        <line class="d-tick-major" x1="436.67" y1="362.00" x2="453.99" y2="372.00"/>
+        <line class="d-tick" x1="433.13" y1="385.79" x2="441.22" y2="391.66"/>
+        <line class="d-tick" x1="419.03" y1="403.19" x2="426.46" y2="409.89"/>
+        <line class="d-tick" x1="403.19" y1="419.03" x2="409.89" y2="426.46"/>
+        <line class="d-tick" x1="385.79" y1="433.13" x2="391.66" y2="441.22"/>
+        <line class="d-tick-major" x1="362.00" y1="436.67" x2="372.00" y2="453.99"/>
+        <line class="d-tick" x1="347.04" y1="455.50" x2="351.11" y2="464.63"/>
+        <line class="d-tick" x1="326.13" y1="463.53" x2="329.22" y2="473.04"/>
+        <line class="d-tick" x1="304.49" y1="469.32" x2="306.57" y2="479.11"/>
+        <line class="d-tick" x1="282.37" y1="472.83" x2="283.41" y2="482.77"/>
+        <line class="d-tick-quarter" x1="260.00" y1="460.00" x2="260.00" y2="484.00"/>
+        <line class="d-tick" x1="237.63" y1="472.83" x2="236.59" y2="482.77"/>
+        <line class="d-tick" x1="215.51" y1="469.32" x2="213.43" y2="479.11"/>
+        <line class="d-tick" x1="193.87" y1="463.53" x2="190.78" y2="473.04"/>
+        <line class="d-tick" x1="172.96" y1="455.50" x2="168.89" y2="464.63"/>
+        <line class="d-tick-major" x1="158.00" y1="436.67" x2="148.00" y2="453.99"/>
+        <line class="d-tick" x1="134.21" y1="433.13" x2="128.34" y2="441.22"/>
+        <line class="d-tick" x1="116.81" y1="419.03" x2="110.11" y2="426.46"/>
+        <line class="d-tick" x1="100.97" y1="403.19" x2="93.54" y2="409.89"/>
+        <line class="d-tick" x1="86.87" y1="385.79" x2="78.78" y2="391.66"/>
+        <line class="d-tick-major" x1="83.33" y1="362.00" x2="66.01" y2="372.00"/>
+        <line class="d-tick" x1="64.50" y1="347.04" x2="55.37" y2="351.11"/>
+        <line class="d-tick" x1="56.47" y1="326.13" x2="46.96" y2="329.22"/>
+        <line class="d-tick" x1="50.68" y1="304.49" x2="40.89" y2="306.57"/>
+        <line class="d-tick" x1="47.17" y1="282.37" x2="37.23" y2="283.41"/>
+        <line class="d-tick-quarter" x1="60.00" y1="260.00" x2="36.00" y2="260.00"/>
+        <line class="d-tick" x1="47.17" y1="237.63" x2="37.23" y2="236.59"/>
+        <line class="d-tick" x1="50.68" y1="215.51" x2="40.89" y2="213.43"/>
+        <line class="d-tick" x1="56.47" y1="193.87" x2="46.96" y2="190.78"/>
+        <line class="d-tick" x1="64.50" y1="172.96" x2="55.37" y2="168.89"/>
+        <line class="d-tick-major" x1="83.33" y1="158.00" x2="66.01" y2="148.00"/>
+        <line class="d-tick" x1="86.87" y1="134.21" x2="78.78" y2="128.34"/>
+        <line class="d-tick" x1="100.97" y1="116.81" x2="93.54" y2="110.11"/>
+        <line class="d-tick" x1="116.81" y1="100.97" x2="110.11" y2="93.54"/>
+        <line class="d-tick" x1="134.21" y1="86.87" x2="128.34" y2="78.78"/>
+        <line class="d-tick-major" x1="158.00" y1="83.33" x2="148.00" y2="66.01"/>
+        <line class="d-tick" x1="172.96" y1="64.50" x2="168.89" y2="55.37"/>
+        <line class="d-tick" x1="193.87" y1="56.47" x2="190.78" y2="46.96"/>
+        <line class="d-tick" x1="215.51" y1="50.68" x2="213.43" y2="40.89"/>
+        <line class="d-tick" x1="237.63" y1="47.17" x2="236.59" y2="37.23"/>
+        <text class="d-num" x="348.00" y="113.08" text-anchor="middle">1</text>
+        <text class="d-num" x="412.42" y="177.50" text-anchor="middle">2</text>
+        <text class="d-num d-num-major" x="436.00" y="265.50" text-anchor="middle">3</text>
+        <text class="d-num" x="412.42" y="353.50" text-anchor="middle">4</text>
+        <text class="d-num" x="348.00" y="417.92" text-anchor="middle">5</text>
+        <text class="d-num d-num-major" x="260.00" y="441.50" text-anchor="middle">6</text>
+        <text class="d-num" x="172.00" y="417.92" text-anchor="middle">7</text>
+        <text class="d-num" x="107.58" y="353.50" text-anchor="middle">8</text>
+        <text class="d-num d-num-major" x="84.00" y="265.50" text-anchor="middle">9</text>
+        <text class="d-num" x="107.58" y="177.50" text-anchor="middle">10</text>
+        <text class="d-num" x="172.00" y="113.08" text-anchor="middle">11</text>
+        <text class="d-num d-num-major" x="260.00" y="89.50" text-anchor="middle">12</text>
+        <circle class="d-ring" cx="260" cy="260" r="148"/>
+        <text class="d-brand" x="260" y="180" text-anchor="middle" letter-spacing="2">TOOLHEARTH</text>
+        <text class="d-brand-2" x="260" y="201" text-anchor="middle" letter-spacing="1.6">CALIBRATED INSTRUMENTS</text>
+        <circle class="d-sub" cx="260" cy="354" r="40"/>
+        <line class="d-subtick-q" x1="260.00" y1="326.00" x2="260.00" y2="318.00"/>
+        <line class="d-subtick" x1="275.50" y1="327.15" x2="278.00" y2="322.82"/>
+        <line class="d-subtick" x1="286.85" y1="338.50" x2="291.18" y2="336.00"/>
+        <line class="d-subtick-q" x1="288.00" y1="354.00" x2="296.00" y2="354.00"/>
+        <line class="d-subtick" x1="286.85" y1="369.50" x2="291.18" y2="372.00"/>
+        <line class="d-subtick" x1="275.50" y1="380.85" x2="278.00" y2="385.18"/>
+        <line class="d-subtick-q" x1="260.00" y1="382.00" x2="260.00" y2="390.00"/>
+        <line class="d-subtick" x1="244.50" y1="380.85" x2="242.00" y2="385.18"/>
+        <line class="d-subtick" x1="233.15" y1="369.50" x2="228.82" y2="372.00"/>
+        <line class="d-subtick-q" x1="232.00" y1="354.00" x2="224.00" y2="354.00"/>
+        <line class="d-subtick" x1="233.15" y1="338.50" x2="228.82" y2="336.00"/>
+        <line class="d-subtick" x1="244.50" y1="327.15" x2="242.00" y2="322.82"/>
+        <g id="handSub" transform="rotate(216 260 354)"><line class="hand-sub" x1="260" y1="363" x2="260" y2="326"/><circle class="hub-ink" cx="260" cy="354" r="2.4"/></g>
+        <g id="handHour" transform="rotate(304.5 260 260)"><line class="hand-h" x1="260" y1="270" x2="260" y2="164"/></g>
+        <g id="handMin" transform="rotate(57.6 260 260)"><line class="hand-m" x1="260" y1="276" x2="260" y2="104"/></g>
+        <g id="handSec" transform="rotate(216 260 260)"><line class="hand-s" x1="260" y1="302" x2="260" y2="86"/><circle class="hub-bronze" cx="260" cy="292" r="6"/><circle class="hub-bronze" cx="260" cy="86" r="2.6"/></g>
+        <circle class="hub-ink" cx="260" cy="260" r="8"/>
+        <circle class="hub-bronze" cx="260" cy="260" r="3.6"/>
+        </svg>
+        <p class="chrono-cap" id="chronoCap">LOCAL TIME // 10:09:36</p>
+      </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> &mdash; Free online tools, calculators, and utilities.
+  </section>
 
-      <nav class="footer-trust" aria-label="Company and legal">
+  <div class="wrap" id="toolContainer">
+
+    <!-- i. Popular Right Now -->
+    <section class="sec" id="popular" aria-labelledby="popular-title">
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <h2 id="popular-title">i. Popular Right Now</h2>
+          <span class="sec-range mono">01 — 04</span>
+        </div>
+        <p class="sec-kicker">BMI CALCULATOR · CURRENCY CONVERTER · PASSWORD GENERATOR · QR CODE GENERATOR</p>
+      </div>
+      <div class="cat-section" data-category="popular">
+        <div class="tool-grid">
+            <a href="/bmi-calculator.html" class="cat-link tool"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">BMI Calculator</span></a>
+            <a href="/currency-converter.html" class="cat-link tool"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Currency Converter</span></a>
+            <a href="/password-generator.html" class="cat-link tool"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Password Generator</span></a>
+            <a href="/qr-generator.html" class="cat-link tool"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">QR Code Generator</span></a>
+            <span class="tool-fill f3" aria-hidden="true"></span>
+            <span class="tool-fill f3" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ii. Calculators (with Converters) -->
+    <section class="sec" id="calculators" aria-labelledby="calculators-title">
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <h2 id="calculators-title">ii. Calculators</h2>
+          <span class="sec-range mono">01 — 50</span>
+        </div>
+        <p class="sec-kicker"><a href="#calculators">CALCULATORS</a> · <a href="#converters">CONVERTERS</a></p>
+      </div>
+      <div class="cat-section" data-category="calculators">
+        <div class="tool-grid">
+            <a href="/bmi-calculator.html" class="cat-link tool" data-tool="bmi-calculator"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">BMI Calculator</span></a>
+            <a href="/body-fat-calculator.html" class="cat-link tool" data-tool="body-fat-calculator"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Body Fat Calculator</span></a>
+            <a href="/bmr-calculator.html" class="cat-link tool" data-tool="bmr-calculator"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">BMR Calculator</span></a>
+            <a href="/calorie-calculator.html" class="cat-link tool" data-tool="calorie-calculator"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Calorie Calculator</span></a>
+            <a href="/macro-calculator.html" class="cat-link tool" data-tool="macro-calculator"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Macro Calculator</span></a>
+            <a href="/ideal-weight-calculator.html" class="cat-link tool" data-tool="ideal-weight-calculator"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Ideal Weight Calculator</span></a>
+            <a href="/water-intake-calculator.html" class="cat-link tool" data-tool="water-intake-calculator"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Water Intake Calculator</span></a>
+            <a href="/sleep-calculator.html" class="cat-link tool" data-tool="sleep-calculator"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Sleep Calculator</span></a>
+            <a href="/blood-alcohol-calculator.html" class="cat-link tool" data-tool="blood-alcohol-calculator"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Blood Alcohol Calculator</span></a>
+            <a href="/running-pace-calculator.html" class="cat-link tool" data-tool="running-pace-calculator"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Running Pace Calculator</span></a>
+            <a href="/due-date-calculator.html" class="cat-link tool" data-tool="due-date-calculator"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Due Date Calculator</span></a>
+            <a href="/ovulation-calculator.html" class="cat-link tool" data-tool="ovulation-calculator"><span class="tool-top"><span class="tool-num">12</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Ovulation Calculator</span></a>
+            <a href="/pregnancy-week-calculator.html" class="cat-link tool" data-tool="pregnancy-week-calculator"><span class="tool-top"><span class="tool-num">13</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Pregnancy Week Calculator</span></a>
+            <a href="/mortgage-calculator.html" class="cat-link tool" data-tool="mortgage-calculator"><span class="tool-top"><span class="tool-num">14</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Mortgage Calculator</span></a>
+            <a href="/compound-interest-calculator.html" class="cat-link tool" data-tool="compound-interest-calculator"><span class="tool-top"><span class="tool-num">15</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Compound Interest Calculator</span></a>
+            <a href="/investment-calculator.html" class="cat-link tool" data-tool="investment-calculator"><span class="tool-top"><span class="tool-num">16</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Investment Calculator</span></a>
+            <a href="/investment-returns-calculator.html" class="cat-link tool" data-tool="investment-returns-calculator"><span class="tool-top"><span class="tool-num">17</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Investment Returns Calculator</span></a>
+            <a href="/retirement-calculator.html" class="cat-link tool" data-tool="retirement-calculator"><span class="tool-top"><span class="tool-num">18</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Retirement Calculator</span></a>
+            <a href="/salary-calculator.html" class="cat-link tool" data-tool="salary-calculator"><span class="tool-top"><span class="tool-num">19</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Salary Calculator</span></a>
+            <a href="/budget-calculator.html" class="cat-link tool" data-tool="budget-calculator"><span class="tool-top"><span class="tool-num">20</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Budget Calculator</span></a>
+            <a href="/savings-goal-calculator.html" class="cat-link tool" data-tool="savings-goal-calculator"><span class="tool-top"><span class="tool-num">21</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Savings Goal Calculator</span></a>
+            <a href="/debt-payoff-calculator.html" class="cat-link tool" data-tool="debt-payoff-calculator"><span class="tool-top"><span class="tool-num">22</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Debt Payoff Calculator</span></a>
+            <a href="/tip-calculator.html" class="cat-link tool" data-tool="tip-calculator"><span class="tool-top"><span class="tool-num">23</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Tip Calculator</span></a>
+            <a href="/discount-calculator.html" class="cat-link tool" data-tool="discount-calculator"><span class="tool-top"><span class="tool-num">24</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Discount Calculator</span></a>
+            <a href="/fuel-cost-calculator.html" class="cat-link tool" data-tool="fuel-cost-calculator"><span class="tool-top"><span class="tool-num">25</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Fuel Cost Calculator</span></a>
+            <a href="/gpa-calculator.html" class="cat-link tool" data-tool="gpa-calculator"><span class="tool-top"><span class="tool-num">26</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Gpa Calculator</span></a>
+            <a href="/grade-calculator.html" class="cat-link tool" data-tool="grade-calculator"><span class="tool-top"><span class="tool-num">27</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Grade Calculator</span></a>
+            <a href="/birthday-countdown.html" class="cat-link tool" data-tool="birthday-countdown"><span class="tool-top"><span class="tool-num">28</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Birthday Countdown</span></a>
+            <a href="/event-countdown.html" class="cat-link tool" data-tool="event-countdown"><span class="tool-top"><span class="tool-num">29</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Event Countdown</span></a>
+            <a href="/christmas-planning.html" class="cat-link tool" data-tool="christmas-planning"><span class="tool-top"><span class="tool-num">30</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Christmas Planning</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="subblock cat-section" data-category="converters">
+        <div class="sub-head">
+          <h3 id="converters">Converters</h3>
+          <span class="sub-range mono">01 — 20</span>
+        </div>
+        <div class="tool-grid">
+            <a href="/unit-converter.html" class="cat-link tool" data-tool="unit-converter"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Unit Converter</span></a>
+            <a href="/currency-converter.html" class="cat-link tool" data-tool="currency-converter"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Currency Converter</span></a>
+            <a href="/inches-to-feet.html" class="cat-link tool" data-tool="inches-to-feet"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Inches to Feet</span></a>
+            <a href="/km-to-miles.html" class="cat-link tool" data-tool="km-to-miles"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">KM to Miles</span></a>
+            <a href="/mm-to-inches.html" class="cat-link tool" data-tool="mm-to-inches"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">MM to Inches</span></a>
+            <a href="/temperature-converter.html" class="cat-link tool" data-tool="temperature-converter"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Temperature Converter</span></a>
+            <a href="/timezone-converter.html" class="cat-link tool" data-tool="timezone-converter"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Timezone Converter</span></a>
+            <a href="/text-case-converter.html" class="cat-link tool" data-tool="text-case-converter"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Text Case Converter</span></a>
+            <a href="/binary-translator.html" class="cat-link tool" data-tool="binary-translator"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Binary Translator</span></a>
+            <a href="/morse-code.html" class="cat-link tool" data-tool="morse-code"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Morse Code</span></a>
+            <a href="/roman-numeral.html" class="cat-link tool" data-tool="roman-numeral"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Roman Numeral Converter</span></a>
+            <a href="/base64.html" class="cat-link tool" data-tool="base64"><span class="tool-top"><span class="tool-num">12</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Base64</span></a>
+            <a href="/url-encoder.html" class="cat-link tool" data-tool="url-encoder"><span class="tool-top"><span class="tool-num">13</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">URL Encoder / Decoder</span></a>
+            <a href="/color-converter.html" class="cat-link tool" data-tool="color-converter"><span class="tool-top"><span class="tool-num">14</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Color Converter</span></a>
+            <a href="/html-entities.html" class="cat-link tool" data-tool="html-entities"><span class="tool-top"><span class="tool-num">15</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTML Entities</span></a>
+            <a href="/yaml-json-converter.html" class="cat-link tool" data-tool="yaml-json-converter"><span class="tool-top"><span class="tool-num">16</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">YAML to JSON Converter</span></a>
+            <a href="/json-formatter.html" class="cat-link tool" data-tool="json-formatter"><span class="tool-top"><span class="tool-num">17</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">JSON Formatter</span></a>
+            <a href="/sql-formatter.html" class="cat-link tool" data-tool="sql-formatter"><span class="tool-top"><span class="tool-num">18</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">SQL Formatter</span></a>
+            <a href="/markdown-preview.html" class="cat-link tool" data-tool="markdown-preview"><span class="tool-top"><span class="tool-num">19</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Markdown Preview</span></a>
+            <a href="/cron-expression-generator.html" class="cat-link tool" data-tool="cron-expression-generator"><span class="tool-top"><span class="tool-num">20</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Cron Expression Generator</span></a>
+            <span class="tool-fill f3" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- iii. Developer Tools -->
+    <section class="sec" id="developer-tools" aria-labelledby="developer-tools-title">
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <h2 id="developer-tools-title">iii. Developer Tools</h2>
+          <span class="sec-range mono">01 — 54</span>
+        </div>
+      </div>
+      <div class="cat-section" data-category="developer-tools">
+        <div class="tool-grid">
+            <a href="/ascii-table.html" class="cat-link tool" data-tool="ascii-table"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">ASCII Table</span></a>
+            <a href="/regex-tester.html" class="cat-link tool" data-tool="regex-tester"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Regex Tester</span></a>
+            <a href="/uuid-generator.html" class="cat-link tool" data-tool="uuid-generator"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">UUID Generator</span></a>
+            <a href="/jwt-decoder.html" class="cat-link tool" data-tool="jwt-decoder"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">JWT Decoder</span></a>
+            <a href="/html-preview.html" class="cat-link tool" data-tool="html-preview"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTML Preview</span></a>
+            <a href="/diff-checker.html" class="cat-link tool" data-tool="diff-checker"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Diff Checker</span></a>
+            <a href="/csv-viewer.html" class="cat-link tool" data-tool="csv-viewer"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">CSV Viewer</span></a>
+            <a href="/mime-types.html" class="cat-link tool" data-tool="mime-types"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">MIME Types Reference</span></a>
+            <a href="/seo-meta-generator.html" class="cat-link tool" data-tool="seo-meta-generator"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">SEO Meta Tag Generator</span></a>
+            <a href="/password-strength.html" class="cat-link tool" data-tool="password-strength"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Password Strength Checker</span></a>
+            <a href="/color-picker.html" class="cat-link tool" data-tool="color-picker"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Color Picker</span></a>
+            <a href="/color-palette.html" class="cat-link tool" data-tool="color-palette"><span class="tool-top"><span class="tool-num">12</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Color Palette Generator</span></a>
+            <a href="/gradient-builder.html" class="cat-link tool" data-tool="gradient-builder"><span class="tool-top"><span class="tool-num">13</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Gradient Builder</span></a>
+            <a href="/box-shadow.html" class="cat-link tool" data-tool="box-shadow"><span class="tool-top"><span class="tool-num">14</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Box Shadow Generator</span></a>
+            <a href="/typography-tester.html" class="cat-link tool" data-tool="typography-tester"><span class="tool-top"><span class="tool-num">15</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Typography Tester</span></a>
+            <a href="/grid-layout.html" class="cat-link tool" data-tool="grid-layout"><span class="tool-top"><span class="tool-num">16</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Grid Layout Generator</span></a>
+            <a href="/emoji-picker.html" class="cat-link tool" data-tool="emoji-picker"><span class="tool-top"><span class="tool-num">17</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Emoji Picker</span></a>
+            <a href="/lorem-ipsum.html" class="cat-link tool" data-tool="lorem-ipsum"><span class="tool-top"><span class="tool-num">18</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Lorem Ipsum Generator</span></a>
+            <a href="/browser-info.html" class="cat-link tool" data-tool="browser-info"><span class="tool-top"><span class="tool-num">19</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Browser Info</span></a>
+            <a href="/what-is-my-ip.html" class="cat-link tool" data-tool="what-is-my-ip"><span class="tool-top"><span class="tool-num">20</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">What Is My IP</span></a>
+            <a href="/word-counter.html" class="cat-link tool" data-tool="word-counter"><span class="tool-top"><span class="tool-num">21</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Word Counter</span></a>
+            <a href="/character-counter.html" class="cat-link tool" data-tool="character-counter"><span class="tool-top"><span class="tool-num">22</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Character Counter</span></a>
+            <a href="/accessibility-checker.html" class="cat-link tool" data-tool="accessibility-checker"><span class="tool-top"><span class="tool-num">23</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Accessibility Checker</span></a>
+            <a href="/pagespeed-analyzer.html" class="cat-link tool" data-tool="pagespeed-analyzer"><span class="tool-top"><span class="tool-num">24</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">PageSpeed Analyzer</span></a>
+            <a href="/broken-link-checker.html" class="cat-link tool" data-tool="broken-link-checker"><span class="tool-top"><span class="tool-num">25</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Broken Link Checker</span></a>
+            <a href="/redirect-checker.html" class="cat-link tool" data-tool="redirect-checker"><span class="tool-top"><span class="tool-num">26</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Redirect Checker</span></a>
+            <a href="/domain-inspector.html" class="cat-link tool" data-tool="domain-inspector"><span class="tool-top"><span class="tool-num">27</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Domain Inspector</span></a>
+            <a href="/dns-lookup.html" class="cat-link tool" data-tool="dns-lookup"><span class="tool-top"><span class="tool-num">28</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">DNS Lookup</span></a>
+            <a href="/whois-lookup.html" class="cat-link tool" data-tool="whois-lookup"><span class="tool-top"><span class="tool-num">29</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">WHOIS Lookup</span></a>
+            <a href="/ssl-inspector.html" class="cat-link tool" data-tool="ssl-inspector"><span class="tool-top"><span class="tool-num">30</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">SSL Inspector</span></a>
+            <a href="/sitemap-generator.html" class="cat-link tool" data-tool="sitemap-generator"><span class="tool-top"><span class="tool-num">31</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Sitemap Generator</span></a>
+            <a href="/http-status-checker.html" class="cat-link tool" data-tool="http-status-checker"><span class="tool-top"><span class="tool-num">32</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTTP Status Checker</span></a>
+            <a href="/responsive-checker.html" class="cat-link tool" data-tool="responsive-checker"><span class="tool-top"><span class="tool-num">33</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Responsive Checker</span></a>
+            <a href="/open-graph-generator.html" class="cat-link tool" data-tool="open-graph-generator"><span class="tool-top"><span class="tool-num">34</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Open Graph Generator</span></a>
+            <a href="/keyword-density-checker.html" class="cat-link tool" data-tool="keyword-density-checker"><span class="tool-top"><span class="tool-num">35</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Keyword Density Checker</span></a>
+            <a href="/html-to-pdf.html" class="cat-link tool" data-tool="html-to-pdf"><span class="tool-top"><span class="tool-num">36</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTML to PDF</span></a>
+            <a href="/image-compressor.html" class="cat-link tool" data-tool="image-compressor"><span class="tool-top"><span class="tool-num">37</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Image Compressor</span></a>
+            <a href="/favicon-downloader.html" class="cat-link tool" data-tool="favicon-downloader"><span class="tool-top"><span class="tool-num">38</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Favicon Downloader</span></a>
+            <a href="/anagram-solver.html" class="cat-link tool" data-tool="anagram-solver"><span class="tool-top"><span class="tool-num">39</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Anagram Solver</span></a>
+            <a href="/word-unscrambler.html" class="cat-link tool" data-tool="word-unscrambler"><span class="tool-top"><span class="tool-num">40</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Word Unscrambler</span></a>
+            <a href="/wordle-solver.html" class="cat-link tool" data-tool="wordle-solver"><span class="tool-top"><span class="tool-num">41</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Wordle Solver</span></a>
+            <a href="/random-word-generator.html" class="cat-link tool" data-tool="random-word-generator"><span class="tool-top"><span class="tool-num">42</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Random Word Generator</span></a>
+            <a href="/accessibility-checker.html" class="cat-link tool" data-tool="accessibility-checker"><span class="tool-top"><span class="tool-num">43</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Accessibility Checker</span></a>
+            <a href="/website-performance-analyzer.html" class="cat-link tool" data-tool="website-performance-analyzer"><span class="tool-top"><span class="tool-num">44</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Website Performance Analyzer</span></a>
+            <a href="/broken-link-checker.html" class="cat-link tool" data-tool="broken-link-checker"><span class="tool-top"><span class="tool-num">45</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Broken Link Checker</span></a>
+            <a href="/domain-inspector.html" class="cat-link tool" data-tool="domain-inspector"><span class="tool-top"><span class="tool-num">46</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Domain Inspector</span></a>
+            <a href="/sitemap-generator.html" class="cat-link tool" data-tool="sitemap-generator"><span class="tool-top"><span class="tool-num">47</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Sitemap Generator</span></a>
+            <a href="/http-status-checker.html" class="cat-link tool" data-tool="http-status-checker"><span class="tool-top"><span class="tool-num">48</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTTP Status &amp; Headers Checker</span></a>
+            <a href="/responsive-website-checker.html" class="cat-link tool" data-tool="responsive-website-checker"><span class="tool-top"><span class="tool-num">49</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Responsive Website Checker</span></a>
+            <a href="/open-graph-image-generator.html" class="cat-link tool" data-tool="open-graph-image-generator"><span class="tool-top"><span class="tool-num">50</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Open Graph Image Generator</span></a>
+            <a href="/keyword-density-checker.html" class="cat-link tool" data-tool="keyword-density-checker"><span class="tool-top"><span class="tool-num">51</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Keyword Density Checker</span></a>
+            <a href="/html-to-pdf.html" class="cat-link tool" data-tool="html-to-pdf"><span class="tool-top"><span class="tool-num">52</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">HTML to PDF</span></a>
+            <a href="/image-compressor.html" class="cat-link tool" data-tool="image-compressor"><span class="tool-top"><span class="tool-num">53</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Image Compressor</span></a>
+            <a href="/favicon-extractor.html" class="cat-link tool" data-tool="favicon-extractor"><span class="tool-top"><span class="tool-num">54</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Favicon Extractor</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- iv. Generators (with Timers & Clocks and Health & Fitness) -->
+    <section class="sec" id="generators" aria-labelledby="generators-title">
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <h2 id="generators-title">iv. Generators</h2>
+          <span class="sec-range mono">01 — 38</span>
+        </div>
+        <p class="sec-kicker"><a href="#generators">GENERATORS</a> · <a href="#timers-clocks">TIMERS &amp; CLOCKS</a> · <a href="#health-fitness">HEALTH &amp; FITNESS</a></p>
+      </div>
+      <div class="cat-section" data-category="generators">
+        <div class="tool-grid">
+            <a href="/qr-generator.html" class="cat-link tool" data-tool="qr-generator"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">QR Code Generator</span></a>
+            <a href="/random-number.html" class="cat-link tool" data-tool="random-number"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Random Number Generator</span></a>
+            <a href="/random-quote.html" class="cat-link tool" data-tool="random-quote"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Random Quote Generator</span></a>
+            <a href="/random-fact.html" class="cat-link tool" data-tool="random-fact"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Random Fact Generator</span></a>
+            <a href="/random-name-generator.html" class="cat-link tool" data-tool="random-name-generator"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Random Name Generator</span></a>
+            <a href="/password-generator.html" class="cat-link tool" data-tool="password-generator"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Password Generator</span></a>
+            <a href="/list-randomizer.html" class="cat-link tool" data-tool="list-randomizer"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">List Randomizer</span></a>
+            <a href="/decision-maker.html" class="cat-link tool" data-tool="decision-maker"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Decision Maker</span></a>
+            <a href="/dice-roller.html" class="cat-link tool" data-tool="dice-roller"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Dice Roller</span></a>
+            <a href="/joke-generator.html" class="cat-link tool" data-tool="joke-generator"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Joke Generator</span></a>
+            <a href="/programming-jokes.html" class="cat-link tool" data-tool="programming-jokes"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Programming Jokes</span></a>
+            <a href="/cat-facts.html" class="cat-link tool" data-tool="cat-facts"><span class="tool-top"><span class="tool-num">12</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Cat Facts</span></a>
+            <a href="/dog-pics.html" class="cat-link tool" data-tool="dog-pics"><span class="tool-top"><span class="tool-num">13</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Dog Pics</span></a>
+            <a href="/anime-quotes.html" class="cat-link tool" data-tool="anime-quotes"><span class="tool-top"><span class="tool-num">14</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Anime Quotes</span></a>
+            <a href="/trivia.html" class="cat-link tool" data-tool="trivia"><span class="tool-top"><span class="tool-num">15</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Trivia</span></a>
+            <a href="/cocktail-recipes.html" class="cat-link tool" data-tool="cocktail-recipes"><span class="tool-top"><span class="tool-num">16</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Cocktail Recipes</span></a>
+            <a href="/bible-verse.html" class="cat-link tool" data-tool="bible-verse"><span class="tool-top"><span class="tool-num">17</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Bible Verse Generator</span></a>
+            <a href="/nasa-apod.html" class="cat-link tool" data-tool="nasa-apod"><span class="tool-top"><span class="tool-num">18</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">NASA Astronomy Picture</span></a>
+            <a href="/hacker-news.html" class="cat-link tool" data-tool="hacker-news"><span class="tool-top"><span class="tool-num">19</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Hacker News Reader</span></a>
+            <a href="/weather.html" class="cat-link tool" data-tool="weather"><span class="tool-top"><span class="tool-num">20</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Weather Lookup</span></a>
+            <a href="/country-lookup.html" class="cat-link tool" data-tool="country-lookup"><span class="tool-top"><span class="tool-num">21</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Country Lookup</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f2" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="subblock cat-section" data-category="timers-clocks">
+        <div class="sub-head">
+          <h3 id="timers-clocks">Timers &amp; Clocks</h3>
+          <span class="sub-range mono">01 — 06</span>
+        </div>
+        <div class="tool-grid">
+            <a href="/pomodoro-timer.html" class="cat-link tool" data-tool="pomodoro-timer"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Pomodoro Timer</span></a>
+            <a href="/timer.html" class="cat-link tool" data-tool="timer"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Timer</span></a>
+            <a href="/stopwatch.html" class="cat-link tool" data-tool="stopwatch"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Stopwatch</span></a>
+            <a href="/metronome.html" class="cat-link tool" data-tool="metronome"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Metronome</span></a>
+            <a href="/world-clock.html" class="cat-link tool" data-tool="world-clock"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">World Clock</span></a>
+            <a href="/countdown-timer.html" class="cat-link tool" data-tool="countdown-timer"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Countdown Timer</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="subblock cat-section" data-category="health-fitness">
+        <div class="sub-head">
+          <h3 id="health-fitness">Health &amp; Fitness</h3>
+          <span class="sub-range mono">01 — 11</span>
+        </div>
+        <div class="tool-grid">
+            <a href="/bmi-calculator.html" class="cat-link tool" data-tool="bmi-calculator"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">BMI Calculator</span></a>
+            <a href="/calorie-calculator.html" class="cat-link tool" data-tool="calorie-calculator"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Calorie Calculator</span></a>
+            <a href="/body-fat-calculator.html" class="cat-link tool" data-tool="body-fat-calculator"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Body Fat Calculator</span></a>
+            <a href="/bmr-calculator.html" class="cat-link tool" data-tool="bmr-calculator"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">BMR Calculator</span></a>
+            <a href="/ideal-weight-calculator.html" class="cat-link tool" data-tool="ideal-weight-calculator"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Ideal Weight Calculator</span></a>
+            <a href="/macro-calculator.html" class="cat-link tool" data-tool="macro-calculator"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Macro Calculator</span></a>
+            <a href="/water-intake-calculator.html" class="cat-link tool" data-tool="water-intake-calculator"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Water Intake Calculator</span></a>
+            <a href="/sleep-calculator.html" class="cat-link tool" data-tool="sleep-calculator"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Sleep Calculator</span></a>
+            <a href="/blood-alcohol-calculator.html" class="cat-link tool" data-tool="blood-alcohol-calculator"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Blood Alcohol Calculator</span></a>
+            <a href="/running-pace-calculator.html" class="cat-link tool" data-tool="running-pace-calculator"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Running Pace Calculator</span></a>
+            <a href="/food-nutrition.html" class="cat-link tool" data-tool="food-nutrition"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Food Nutrition Lookup</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f3" aria-hidden="true"></span>
+            <span class="tool-fill f2" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /toolContainer -->
+
+  <!-- Statement band -->
+  <section class="strip" aria-labelledby="why-toolhearth">
+    <div class="wrap strip-grid">
+      <div>
+        <svg class="strip-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#121211" stroke-width="1.2"/><line x1="16.00" y1="5.60" x2="16.00" y2="3.00" stroke="#121211" stroke-width="1.2"/><line x1="21.80" y1="5.95" x2="22.50" y2="4.74" stroke="#121211" stroke-width="0.8"/><line x1="26.05" y1="10.20" x2="27.26" y2="9.50" stroke="#121211" stroke-width="0.8"/><line x1="26.40" y1="16.00" x2="29.00" y2="16.00" stroke="#121211" stroke-width="1.2"/><line x1="26.05" y1="21.80" x2="27.26" y2="22.50" stroke="#121211" stroke-width="0.8"/><line x1="21.80" y1="26.05" x2="22.50" y2="27.26" stroke="#121211" stroke-width="0.8"/><line x1="16.00" y1="26.40" x2="16.00" y2="29.00" stroke="#121211" stroke-width="1.2"/><line x1="10.20" y1="26.05" x2="9.50" y2="27.26" stroke="#121211" stroke-width="0.8"/><line x1="5.95" y1="21.80" x2="4.74" y2="22.50" stroke="#121211" stroke-width="0.8"/><line x1="5.60" y1="16.00" x2="3.00" y2="16.00" stroke="#121211" stroke-width="1.2"/><line x1="5.95" y1="10.20" x2="4.74" y2="9.50" stroke="#121211" stroke-width="0.8"/><line x1="10.20" y1="5.95" x2="9.50" y2="4.74" stroke="#121211" stroke-width="0.8"/><g transform="rotate(304.5 16 16)"><line x1="16" y1="17" x2="16" y2="8.5" stroke="#121211" stroke-width="1.8"/></g><g transform="rotate(57.6 16 16)"><line x1="16" y1="17" x2="16" y2="5.5" stroke="#9C7E54" stroke-width="1.2"/></g><circle cx="16" cy="16" r="1.8" fill="#121211"/></svg>
+        <h2 id="why-toolhearth">Useful answers without the friction</h2>
+      </div>
+      <div class="strip-body">
+        <p>toolhearth brings practical calculators, converters, generators, and browser-based utilities into one fast, free collection. Tools run directly in your browser and do not require an account.</p>
+        <p>Use the categories above to find everyday health, finance, developer, writing, and time tools. Important decisions should always be checked against qualified professional advice and authoritative sources.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- v. High-Intent Money Pages -->
+    <section class="sec sec-last" id="money-pages" aria-labelledby="money-pages-title">
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <h2 id="money-pages-title">v. High-Intent Money Pages</h2>
+          <span class="sec-range mono">01 — 15</span>
+        </div>
+      </div>
+      <div class="cat-section" data-category="money-pages">
+        <div class="tool-grid">
+            <a href="/affiliate-best-web-hosting.html" class="cat-link tool" data-tool="affiliate-best-web-hosting"><span class="tool-top"><span class="tool-num">01</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Best Web Hosting</span></a>
+            <a href="/affiliate-best-email-tools.html" class="cat-link tool" data-tool="affiliate-best-email-tools"><span class="tool-top"><span class="tool-num">02</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Best Email Tools</span></a>
+            <a href="/affiliate-best-crm-software.html" class="cat-link tool" data-tool="affiliate-best-crm-software"><span class="tool-top"><span class="tool-num">03</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Best CRM Software</span></a>
+            <a href="/affiliate-best-ai-writing.html" class="cat-link tool" data-tool="affiliate-best-ai-writing"><span class="tool-top"><span class="tool-num">04</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Best AI Writing</span></a>
+            <a href="/affiliate-best-ai-marketing-tools.html" class="cat-link tool" data-tool="affiliate-best-ai-marketing-tools"><span class="tool-top"><span class="tool-num">05</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Best AI Marketing Tools</span></a>
+            <a href="/virtual-assistant-agency.html" class="cat-link tool" data-tool="virtual-assistant-agency"><span class="tool-top"><span class="tool-num">06</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Virtual Assistant Agency</span></a>
+            <a href="/template-marketplace.html" class="cat-link tool" data-tool="template-marketplace"><span class="tool-top"><span class="tool-num">07</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Template Marketplace</span></a>
+            <a href="/pdf-compress.html" class="cat-link tool" data-tool="pdf-compress"><span class="tool-top"><span class="tool-num">08</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">PDF Compress</span></a>
+            <a href="/pdf-to-word.html" class="cat-link tool" data-tool="pdf-to-word"><span class="tool-top"><span class="tool-num">09</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">PDF to Word</span></a>
+            <a href="/pdf-to-jpeg.html" class="cat-link tool" data-tool="pdf-to-jpeg"><span class="tool-top"><span class="tool-num">10</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">PDF to JPEG</span></a>
+            <a href="/compound-interest-calculator.html" class="cat-link tool" data-tool="compound-interest-calculator"><span class="tool-top"><span class="tool-num">11</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Compound Interest</span></a>
+            <a href="/investment-returns-calculator.html" class="cat-link tool" data-tool="investment-returns-calculator"><span class="tool-top"><span class="tool-num">12</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Investment Returns</span></a>
+            <a href="/retirement-calculator.html" class="cat-link tool" data-tool="retirement-calculator"><span class="tool-top"><span class="tool-num">13</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Retirement Calculator</span></a>
+            <a href="/debt-payoff-calculator.html" class="cat-link tool" data-tool="debt-payoff-calculator"><span class="tool-top"><span class="tool-num">14</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Debt Payoff</span></a>
+            <a href="/remote-ai-jobs-board.html" class="cat-link tool" data-tool="remote-ai-jobs-board"><span class="tool-top"><span class="tool-num">15</span><span class="tool-go" aria-hidden="true">→</span></span><span class="tool-name">Remote AI Jobs Board</span></a>
+            <span class="tool-fill f4" aria-hidden="true"></span>
+            <span class="tool-fill f2" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="foot-head">Calculators</h4>
+        <a href="/bmi-calculator.html">BMI Calculator</a>
+        <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+        <a href="/bmr-calculator.html">BMR Calculator</a>
+        <a href="/calorie-calculator.html">Calorie Calculator</a>
+        <a href="/macro-calculator.html">Macro Calculator</a>
+        <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+        <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+        <a href="/sleep-calculator.html">Sleep Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Converters</h4>
+        <a href="/unit-converter.html">Unit Converter</a>
+        <a href="/currency-converter.html">Currency Converter</a>
+        <a href="/inches-to-feet.html">Inches to Feet</a>
+        <a href="/km-to-miles.html">KM to Miles</a>
+        <a href="/mm-to-inches.html">MM to Inches</a>
+        <a href="/temperature-converter.html">Temperature Converter</a>
+        <a href="/timezone-converter.html">Timezone Converter</a>
+        <a href="/text-case-converter.html">Text Case Converter</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Developer Tools</h4>
+        <a href="/ascii-table.html">ASCII Table</a>
+        <a href="/regex-tester.html">Regex Tester</a>
+        <a href="/uuid-generator.html">UUID Generator</a>
+        <a href="/jwt-decoder.html">JWT Decoder</a>
+        <a href="/html-preview.html">HTML Preview</a>
+        <a href="/diff-checker.html">Diff Checker</a>
+        <a href="/csv-viewer.html">CSV Viewer</a>
+        <a href="/mime-types.html">MIME Types Reference</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Generators</h4>
+        <a href="/qr-generator.html">QR Code Generator</a>
+        <a href="/random-number.html">Random Number Generator</a>
+        <a href="/random-quote.html">Random Quote Generator</a>
+        <a href="/random-fact.html">Random Fact Generator</a>
+        <a href="/random-name-generator.html">Random Name Generator</a>
+        <a href="/password-generator.html">Password Generator</a>
+        <a href="/list-randomizer.html">List Randomizer</a>
+        <a href="/decision-maker.html">Decision Maker</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Timers &amp; Clocks</h4>
+        <a href="/pomodoro-timer.html">Pomodoro Timer</a>
+        <a href="/timer.html">Timer</a>
+        <a href="/stopwatch.html">Stopwatch</a>
+        <a href="/metronome.html">Metronome</a>
+        <a href="/world-clock.html">World Clock</a>
+        <a href="/countdown-timer.html">Countdown Timer</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Health &amp; Fitness</h4>
+        <a href="/bmi-calculator.html">BMI Calculator</a>
+        <a href="/calorie-calculator.html">Calorie Calculator</a>
+        <a href="/body-fat-calculator.html">Body Fat Calculator</a>
+        <a href="/bmr-calculator.html">BMR Calculator</a>
+        <a href="/ideal-weight-calculator.html">Ideal Weight Calculator</a>
+        <a href="/macro-calculator.html">Macro Calculator</a>
+        <a href="/water-intake-calculator.html">Water Intake Calculator</a>
+        <a href="/sleep-calculator.html">Sleep Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-head">Money Pages</h4>
+        <a href="/affiliate-best-web-hosting.html">Best Web Hosting</a>
+        <a href="/affiliate-best-email-tools.html">Best Email Tools</a>
+        <a href="/affiliate-best-crm-software.html">Best CRM Software</a>
+        <a href="/template-marketplace.html">Template Marketplace</a>
+        <a href="/pdf-compress.html">PDF Compress</a>
+        <a href="/pdf-to-word.html">PDF to Word</a>
+        <a href="/pdf-to-jpeg.html">PDF to JPEG</a>
+        <a href="/retirement-calculator.html">Retirement Calculator</a>
+      </div>
+      <div class="footer-col footer-fill" aria-hidden="true">
+        <svg class="fill-dial" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="28" fill="#EAE5DC" stroke="rgba(18,18,17,.14)" stroke-width="1"/><line x1="32.00" y1="12.00" x2="32.00" y2="7.00" stroke="#121211" stroke-width="1"/><line x1="43.25" y1="12.51" x2="44.50" y2="10.35" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="51.49" y1="20.75" x2="53.65" y2="19.50" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="52.00" y1="32.00" x2="57.00" y2="32.00" stroke="#121211" stroke-width="1"/><line x1="51.49" y1="43.25" x2="53.65" y2="44.50" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="43.25" y1="51.49" x2="44.50" y2="53.65" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="32.00" y1="52.00" x2="32.00" y2="57.00" stroke="#121211" stroke-width="1"/><line x1="20.75" y1="51.49" x2="19.50" y2="53.65" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="12.51" y1="43.25" x2="10.35" y2="44.50" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="12.00" y1="32.00" x2="7.00" y2="32.00" stroke="#121211" stroke-width="1"/><line x1="12.51" y1="20.75" x2="10.35" y2="19.50" stroke="rgba(18,18,17,.42)" stroke-width="1"/><line x1="20.75" y1="12.51" x2="19.50" y2="10.35" stroke="rgba(18,18,17,.42)" stroke-width="1"/><g transform="rotate(304.5 32 32)"><line x1="32" y1="33.5" x2="32" y2="18" stroke="#121211" stroke-width="2.4"/></g><g transform="rotate(57.6 32 32)"><line x1="32" y1="34" x2="32" y2="11.5" stroke="#121211" stroke-width="1.5"/></g><g transform="rotate(216 32 32)"><line x1="32" y1="38" x2="32" y2="9.5" stroke="#9C7E54" stroke-width="1"/><circle cx="32" cy="36.5" r="2.2" fill="#9C7E54"/></g><circle cx="32" cy="32" r="2.6" fill="#121211"/></svg>
+        <p class="fill-tag">Free tools. No accounts. Browser-first processing.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ledger">
+    <div class="wrap ledger-inner">
+      <nav class="ledger-item ledger-trust" aria-label="Company and legal">
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </nav>
+      <span class="ledger-item ledger-right">&copy; 2026 <a href="https://toolhearth.com">toolhearth.com</a> — Free online tools, calculators, and utilities.</span>
     </div>
   </div>
 </footer>
+
 <nav class="mobile-dock" aria-label="Mobile navigation">
   <a href="/">Tools</a>
   <a href="/#calculators">Calc</a>
   <a href="/#generators">Generate</a>
   <a href="/blog/">Learn</a>
 </nav>
-<script src="/analytics.js" defer></script>
+
 <script>
-(() => {
-  const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".menu-toggle");
-  if (!header || !toggle) return;
-  toggle.addEventListener("click", () => {
-    const open = header.dataset.menuOpen !== "true";
-    header.dataset.menuOpen = String(open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+function filterTools(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.cat-link').forEach(el => {
+    el.style.display = (q === '' || el.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });
-  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    header.dataset.menuOpen = "false";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open navigation");
-  }));
+  document.querySelectorAll('.cat-section').forEach(section => {
+    const visible = [...section.querySelectorAll('.cat-link')].some(el => el.style.display !== 'none');
+    section.style.display = visible ? '' : 'none';
+  });
+}
+
+(function () {
+  var hh = document.getElementById('handHour');
+  var mm = document.getElementById('handMin');
+  var ss = document.getElementById('handSec');
+  var sb = document.getElementById('handSub');
+  var cap = document.getElementById('chronoCap');
+  if (!hh || !mm || !ss) return;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function paint() {
+    var d = new Date();
+    var h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
+    hh.setAttribute('transform', 'rotate(' + ((h + m / 60) * 30).toFixed(2) + ' 260 260)');
+    mm.setAttribute('transform', 'rotate(' + ((m + s / 60) * 6).toFixed(2) + ' 260 260)');
+    ss.setAttribute('transform', 'rotate(' + (s * 6) + ' 260 260)');
+    if (sb) sb.setAttribute('transform', 'rotate(' + (s * 6) + ' 260 354)');
+    if (cap) cap.textContent = 'LOCAL TIME // ' + pad(h === 0 ? 12 : h) + ':' + pad(m) + ':' + pad(s);
+  }
+  paint();
+  setInterval(paint, 1000);
 })();
 </script>
-<script src="https://www.knolyz.com/knolyz-promo.js" defer></script>
 </body>
 </html>
